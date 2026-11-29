@@ -1985,6 +1985,86 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 @media (max-width: 760px) { .rem-top { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .push-card.off .push-ic { animation: none; } }
 
+/* =========================================================
+   SESI LIVE — tampil besar di ruang kelas & dashboard
+   ========================================================= */
+.live-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); margin: 1.1rem 0 1rem; border-radius: 24px; overflow: hidden; color: #fff; isolation: isolate;
+  background: radial-gradient(120% 120% at 100% 0%, rgba(192, 38, 211, .35), transparent 55%), linear-gradient(140deg, #2E1065, #1A0B3D 70%); box-shadow: 0 22px 50px rgba(46, 16, 101, .28); }
+.live-hero::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, .04) 45%, rgba(240, 171, 252, .35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.live-hero.is-live { box-shadow: 0 22px 50px rgba(220, 38, 38, .25), 0 0 0 3px rgba(248, 113, 113, .5); }
+.lh-media { position: relative; min-height: 240px; background-size: cover; background-position: center; background-color: #4C1D95; display: grid; place-items: center; }
+.lh-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, rgba(26, 11, 61, .9)); }
+.lh-ph { width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); }
+.lh-chip { position: absolute; z-index: 2; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: .4rem; padding: .38rem .8rem; border-radius: 99px; font-size: .74rem; font-weight: 800; letter-spacing: .04em; color: #4C1D95; background: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
+.lh-chip.today { color: #fff; background: linear-gradient(135deg, #F59E0B, #EA580C); }
+.lh-chip.live { color: #fff; background: linear-gradient(135deg, #EF4444, #DC2626); }
+.lh-chip.live i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: rcPulse 1.2s infinite; box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); }
+.lh-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem 1.6rem; }
+.lh-eye { display: inline-flex; align-items: center; gap: .4rem; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #E9D5FF; }
+.lh-body h3 { color: #fff; margin: 0; font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; }
+.lh-meta { display: flex; flex-direction: column; gap: .3rem; font-size: .88rem; color: #DDD3F7; }
+.lh-meta span { display: inline-flex; align-items: center; gap: .4rem; }
+.lh-desc { margin: 0; color: #E4DBFB; font-size: .9rem; line-height: 1.55; }
+.lh-cd { display: flex; gap: .5rem; margin: .2rem 0; }
+.lh-cd > div { min-width: 64px; padding: .55rem .5rem; border-radius: 14px; text-align: center; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); }
+.lh-cd b { display: block; font-size: 1.45rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.lh-cd small { font-size: .68rem; color: #CFC6EA; text-transform: uppercase; letter-spacing: .06em; }
+.lh-act { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .3rem; }
+.live-hero .btn-ghost { color: #fff !important; background: rgba(255, 255, 255, .1) !important; border: 1px solid rgba(255, 255, 255, .25) !important; }
+.live-hero .btn-ghost:hover { background: rgba(255, 255, 255, .2) !important; }
+.btn-live { color: #fff !important; border: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, #EF4444, #DC2626) !important; box-shadow: 0 10px 24px rgba(220, 38, 38, .45); animation: ctaGlow 2.2s ease-in-out infinite; }
+.lh-nolink { display: inline-flex; align-items: center; gap: .35rem; font-size: .84rem; color: #DDD3F7; padding: .5rem 0; }
+.lh-next { margin: -.2rem 0 1.2rem; }
+.lh-next-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; margin-top: .4rem; }
+.lh-mini { display: flex; align-items: center; gap: .7rem; padding: .55rem; border-radius: 16px; background: #fff; border: 1px solid #EEE8FB; box-shadow: 0 4px 14px rgba(76, 29, 149, .05); }
+.lh-mini b { display: block; font-size: .88rem; line-height: 1.3; }
+.lh-mini small { color: var(--muted); font-size: .76rem; }
+.lh-mini-th { flex: none; width: 56px; height: 42px; border-radius: 10px; background: #F3EEFF center / cover; display: grid; place-items: center; color: #7C3AED; }
+.live-hero.compact { grid-template-columns: 220px 1fr; margin-top: 0; }
+.live-hero.compact .lh-media { min-height: 200px; }
+.live-hero.compact h3 { font-size: 1.2rem; }
+.live-hero.compact .lh-cd > div { min-width: 54px; padding: .4rem; }
+.live-hero.compact .lh-cd b { font-size: 1.15rem; }
+@media (max-width: 760px) {
+  .live-hero, .live-hero.compact { grid-template-columns: 1fr; }
+  .lh-media { min-height: 170px; }
+  .lh-media::after { background: linear-gradient(180deg, transparent 50%, rgba(26, 11, 61, .85)); }
+  .lh-body { padding: 1.2rem; }
+  .lh-cd > div { min-width: 0; flex: 1; }
+  .lh-act .btn { flex: 1; justify-content: center; }
+}
+/* daftar sesi di modal admin */
+.sess-row .sess-th { flex: none; width: 64px; height: 44px; border-radius: 10px; background: #F3EEFF center / cover; display: grid; place-items: center; color: #7C3AED; }
+.sess-form { padding: 1rem; border-radius: 16px; background: #F8F6FD; border: 1px dashed #D8CCFB; }
+
+/* =========================================================
+   HARGA PROMO (harga coret)
+   ========================================================= */
+.pc-price.promo { display: inline-flex; gap: .35rem; align-items: baseline; max-width: 70%; }
+.pc-price.promo s { font-weight: 600; opacity: .75; font-size: .68rem; }
+.pc-disc { position: absolute; z-index: 3; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem .3rem .35rem; border-radius: 99px; color: #fff; font-size: .7rem; font-weight: 700;
+  background: linear-gradient(135deg, #EF4444, #DB2777); box-shadow: 0 6px 16px rgba(219, 39, 119, .4); }
+.pc-disc b { padding: .12rem .45rem; border-radius: 99px; background: #fff; color: #DC2626; font-weight: 900; }
+.pz { display: inline-flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.pz s { color: inherit; opacity: .65; font-size: .85em; }
+.pz em { font-style: normal; font-size: .72em; font-weight: 900; padding: .1rem .4rem; border-radius: 99px; color: #fff; background: linear-gradient(135deg, #EF4444, #DB2777); }
+.ad-price.pz { gap: .35rem; }
+.price-tag.promo { position: relative; overflow: hidden; background: linear-gradient(160deg, #FFF7ED, #F5F0FF) !important; border: 1px solid #FBCFE8 !important; }
+.price-tag.promo::before { content: ''; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 182, .25), transparent 70%); }
+.pt-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.pt-label { font-size: .72rem; font-weight: 800; color: #BE185D; background: #FCE7F3; padding: .25rem .6rem; border-radius: 99px; }
+.pt-row { display: flex; align-items: center; gap: .5rem; margin-top: .4rem; }
+.pt-row s { color: #9CA3AF; font-weight: 700; font-size: 1rem; text-decoration-thickness: 2px; text-decoration-color: #EF4444; }
+.pt-pct { font-size: .72rem; font-weight: 900; color: #fff; padding: .18rem .5rem; border-radius: 99px; background: linear-gradient(135deg, #EF4444, #DB2777); box-shadow: 0 4px 10px rgba(219, 39, 119, .3); }
+.price-tag.promo b { display: block; margin-top: .1rem; }
+.pt-save { display: block; margin-top: .3rem; color: #047857 !important; font-weight: 600; }
+.pay-old { color: #9CA3AF; font-weight: 700; } .pay-disc { font-style: normal; font-size: .75rem; font-weight: 800; color: #fff; background: #EF4444; padding: .1rem .45rem; border-radius: 99px; }
+.app-content > .live-hero { margin-top: 0; }
+.app-content > .lh-next { margin-top: -.2rem; }
+.pc-media:has(.pc-price.promo) .pc-cat { max-width: 38%; }
+@media (max-width: 760px) { .lh-act .btn { flex: 1 1 100%; } }
+
   </style>
 </head>
 <body>
@@ -2831,6 +2911,21 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     return 'Rp' + n.toLocaleString('id-ID');
   }
   function priceLabel(p) { return p && p.isFree === false ? (rupiah(p.priceAmount || p.price) || 'Berbayar') : 'Gratis'; }
+  /* Harga promo: harga normal dicoret → harga sekarang */
+  function promoOf(p) {
+    if (!p || p.isFree !== false) return null;
+    var now = Number(p.priceAmount || String(p.price || '').replace(/[^\d]/g, '')) || 0, old = Number(String(p.priceOld || '').replace(/[^\d]/g, '')) || 0;
+    if (!now || !old || old <= now) return null;
+    var today = new Date().toISOString().slice(0, 10);
+    if (p.promoUntil && p.promoUntil < today) return null;
+    var days = p.promoUntil ? Math.round((new Date(p.promoUntil + 'T23:59:59') - new Date()) / 864e5) : null;
+    return { now: now, old: old, pct: Math.round((1 - now / old) * 100), save: old - now, label: p.promoLabel || '', until: p.promoUntil || '', days: days };
+  }
+  function priceHTML(p, cls) {
+    var pr = promoOf(p);
+    if (!pr) return '<span class="pz ' + (cls || '') + '"><b>' + esc(priceLabel(p)) + '</b></span>';
+    return '<span class="pz promo ' + (cls || '') + '"><s>' + esc(rupiah(pr.old)) + '</s><b>' + esc(priceLabel(p)) + '</b><em>-' + pr.pct + '%</em></span>';
+  }
   function initials(n) { return String(n || '?').split(/\s+/).slice(0, 2).map(function (x) { return x[0] || ''; }).join('').toUpperCase(); }
 
   /* Markdown ringan (aman: di-escape dulu) */
@@ -3372,7 +3467,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   }
 
   window.UI = {
-    rupiah: rupiah, priceLabel: priceLabel,
+    rupiah: rupiah, priceLabel: priceLabel, promoOf: promoOf, priceHTML: priceHTML,
     $: $, $$: $$, esc: esc, safeUrl: safeUrl, fmtDate: fmtDate, toLocalInput: toLocalInput, md: md, icon: icon, toast: toast, modal: modal, closeModal: closeModal,
     confirm: confirmBox, formModal: formModal, fieldHTML: fieldHTML, readForm: readForm, readImage: readImage, storeFile: storeFile, openStoredFile: openStoredFile,
     badge: badge, statusBadge: statusBadge, progressBar: progressBar, avatar: avatar, empty: empty, stat: stat, logoHTML: logoHTML, programThumb: programThumb,
@@ -3404,7 +3499,11 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     return '<a class="card pcard pc2 hover" href="#/program/' + esc(p.id) + '">' +
       '<div class="pc-media">' + UI.programThumb(p) +
         '<span class="pc-cat">' + esc(cat ? cat.name : 'Umum') + '</span>' +
-        '<span class="pc-price ' + (paid ? 'paid' : 'free') + '">' + (paid ? icon('wallet', 12) + ' ' : '') + esc(UI.priceLabel(p)) + '</span></div>' +
+        (function () {
+          var pr = UI.promoOf(p);
+          return '<span class="pc-price ' + (paid ? 'paid' : 'free') + (pr ? ' promo' : '') + '">' + (pr ? '<s>' + esc(UI.rupiah(pr.old)) + '</s> ' : (paid ? icon('wallet', 12) + ' ' : '')) + esc(UI.priceLabel(p)) + '</span>' +
+            (pr ? '<span class="pc-disc"><b>-' + pr.pct + '%</b>' + (pr.label ? '<small>' + esc(pr.label) + '</small>' : '') + '</span>' : '');
+        })() + '</div>' +
       '<div class="pc-body">' +
         '<div class="pc-tags"><span class="pc-lv">' + icon('chart', 12) + ' ' + esc(p.level || 'Semua level') + '</span>' + (p.featured ? '<span class="pc-hot">★ Unggulan</span>' : '') + '</div>' +
         '<h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
@@ -3432,7 +3531,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     return '<a class="ad-card' + (big ? ' big' : '') + '" ' + adAttrs(a) + ' style="--ac:' + esc(a.color || '#6D28D9') + '">' + adVisual(a) +
       '<div class="ad-body">' + (a.badge ? '<span class="ad-badge"><i></i>' + esc(a.badge) + '</span>' : '') +
       '<h3>' + esc(a.title) + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
-      '<div class="ad-foot">' + (p ? '<span class="ad-price">' + esc(UI.priceLabel(p)) + '</span>' : '') + (a.endDate ? '<span class="ad-until">' + icon('clock', 13) + ' s.d. ' + UI.fmtDate(a.endDate) + '</span>' : '') +
+      '<div class="ad-foot">' + (p ? UI.priceHTML(p, 'ad-price') : '') + (a.endDate ? '<span class="ad-until">' + icon('clock', 13) + ' s.d. ' + UI.fmtDate(a.endDate) + '</span>' : '') +
       '<span class="ad-cta ' + (a.targetType === 'wa' ? 'wa' : '') + '">' + esc(a.cta || 'Lihat detail') + ' ' + adCtaIcon(a) + '</span></div></div></a>';
   }
   Pages.adCard = adCard;
@@ -3612,7 +3711,13 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     }).join('') : '<p class="muted">Belum ada jadwal kelas yang dibuka. Pantau terus halaman ini.</p>';
 
     var side = '<div class="card sticky">' +
-      (DB.isPaid(p) ? '<div class="price-tag"><small>Biaya program</small><b>' + esc(UI.priceLabel(p)) + '</b></div>' : '') +
+      (DB.isPaid(p) ? (function () {
+        var pr = UI.promoOf(p);
+        if (!pr) return '<div class="price-tag"><small>Biaya program</small><b>' + esc(UI.priceLabel(p)) + '</b></div>';
+        return '<div class="price-tag promo"><div class="pt-top"><small>Biaya program</small>' + (pr.label ? '<span class="pt-label">🔥 ' + esc(pr.label) + '</span>' : '<span class="pt-label">🔥 Harga promo</span>') + '</div>' +
+          '<div class="pt-row"><s>' + esc(UI.rupiah(pr.old)) + '</s><span class="pt-pct">Hemat ' + pr.pct + '%</span></div><b>' + esc(UI.priceLabel(p)) + '</b>' +
+          '<small class="pt-save">Anda hemat ' + esc(UI.rupiah(pr.save)) + (pr.until ? ' · promo berakhir ' + UI.fmtDate(pr.until) + (pr.days != null && pr.days <= 7 ? ' (<b>' + (pr.days <= 0 ? 'hari ini' : pr.days + ' hari lagi') + '</b>)' : '') : '') + '</small></div>';
+      })() : '') +
       (en && en.status === 'pending_payment' ? '<div class="notice warn mb">' + icon('clock', 16) + ' Bukti pembayaran Anda sedang diverifikasi admin.</div><a class="btn btn-primary" style="width:100%" href="#/learn/' + esc(p.id) + '">Lihat Status Pembayaran</a>' :
        en && en.status === 'payment_rejected' ? '<div class="notice mb" style="background:var(--red-bg);border-color:#F5C2BE">' + icon('x', 16) + ' Pembayaran ditolak. Silakan kirim ulang bukti pembayaran.</div><a class="btn btn-primary" style="width:100%" href="#/learn/' + esc(p.id) + '">Kirim Ulang Bukti</a>' :
        en ? '<div class="notice mb">' + icon('check', 16) + ' Anda sudah terdaftar di program ini.</div><a class="btn btn-primary" style="width:100%" href="#/learn/' + esc(p.id) + '">Masuk Ruang Kelas</a>' :
@@ -4041,6 +4146,66 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     }).join('') + '</div>';
   }
   Pages.sessionList = sessionList;
+  /* ---------- Sesi live: tampil besar di atas ruang kelas & dashboard ---------- */
+  function sessEnd(s) { return new Date(new Date(s.at).getTime() + (Number(s.duration) || 90) * 60000); }
+  function liveItems(classIds) {
+    var now = new Date(), out = [];
+    DB.all('classes').forEach(function (k) {
+      if (classIds && classIds.indexOf(k.id) === -1) return;
+      (k.sessions || []).forEach(function (s) { if (s.at && sessEnd(s) > now) out.push({ cls: k, s: s }); });
+    });
+    return out.sort(function (a, b) { return new Date(a.s.at) - new Date(b.s.at); });
+  }
+  Pages.liveItems = liveItems;
+  function gcal(x, p) {
+    var f = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.s.title + ' – ' + (p ? p.title : '')) +
+      '&dates=' + f(new Date(x.s.at)) + '/' + f(sessEnd(x.s)) + '&details=' + encodeURIComponent((x.s.desc || '') + '\n' + location.origin + location.pathname + '#/learn/' + x.cls.programId) +
+      '&location=' + encodeURIComponent(x.s.link || x.cls.meetingLink || x.cls.location || '');
+  }
+  Pages.liveHero = function (items, opts) {
+    opts = opts || {};
+    if (!items.length) return '';
+    var x = items[0], p = DB.find('programs', x.cls.programId), now = new Date(), start = new Date(x.s.at), end = sessEnd(x.s);
+    var live = now >= start && now < end, link = x.s.link || x.cls.meetingLink;
+    var today = start.toDateString() === now.toDateString(), tmr = new Date(now.getTime() + 864e5).toDateString() === start.toDateString();
+    var chip = live ? '<span class="lh-chip live"><i></i>LIVE SEKARANG</span>' : today ? '<span class="lh-chip today">Hari ini</span>' : tmr ? '<span class="lh-chip">Besok</span>' : '<span class="lh-chip">' + esc(start.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })) + '</span>';
+    var img = x.s.image || (p && p.thumbnail);
+    var when = start.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + start.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + '–' + end.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    var soon = (start - now) < 30 * 60000;
+    var html = '<div class="live-hero' + (live ? ' is-live' : '') + (opts.compact ? ' compact' : '') + '">' +
+      '<div class="lh-media"' + (img ? ' style="background-image:url(' + img + ')"' : '') + '>' + (img ? '' : '<span class="lh-ph">' + icon('video', 40) + '</span>') + chip + '</div>' +
+      '<div class="lh-body"><div class="lh-eye">' + icon('video', 14) + ' ' + (live ? 'Sesi live sedang berlangsung' : 'Sesi live berikutnya') + (opts.showProgram && p ? ' · ' + esc(p.title) : '') + '</div>' +
+      '<h3>' + esc(x.s.title) + '</h3>' +
+      '<div class="lh-meta"><span>' + icon('cal', 14) + ' ' + esc(when) + '</span><span>' + icon('users', 14) + ' ' + esc(x.cls.name) + (x.cls.location ? ' · ' + esc(x.cls.location) : '') + '</span></div>' +
+      (x.s.desc ? '<p class="lh-desc">' + esc(x.s.desc) + '</p>' : '') +
+      (live ? '' : '<div class="lh-cd" data-cd="' + esc(x.s.at) + '"><div><b data-u="d">0</b><small>hari</small></div><div><b data-u="h">0</b><small>jam</small></div><div><b data-u="m">0</b><small>menit</small></div><div><b data-u="s">0</b><small>detik</small></div></div>') +
+      '<div class="lh-act">' + (link ? '<a class="btn ' + (live || soon ? 'btn-live' : 'btn-primary') + '" target="_blank" rel="noopener" href="' + UI.safeUrl(link) + '">' + icon('video', 16) + ' ' + (live ? 'Gabung Sekarang' : 'Link Sesi Live') + '</a>' : '<span class="lh-nolink">' + icon('clock', 14) + ' Link akan dibagikan penyelenggara</span>') +
+      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + gcal(x, p) + '">' + icon('cal', 15) + ' Simpan ke Kalender</a>' +
+      (opts.showProgram ? '<a class="btn btn-ghost" href="#/learn/' + esc(x.cls.programId) + '">Buka kelas ' + icon('arrow', 14) + '</a>' : '') + '</div></div></div>';
+    var rest = items.slice(1, 4);
+    if (rest.length && !opts.compact) html += '<div class="lh-next"><small class="muted">Jadwal berikutnya</small><div class="lh-next-row">' + rest.map(function (y) {
+      var d = new Date(y.s.at), im = y.s.image;
+      return '<div class="lh-mini"><div class="lh-mini-th"' + (im ? ' style="background-image:url(' + im + ')"' : '') + '>' + (im ? '' : icon('video', 16)) + '</div><div><b>' + esc(y.s.title) + '</b><small>' + esc(d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' })) + ' · ' + esc(d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })) + '</small></div></div>';
+    }).join('') + '</div></div>';
+    return html;
+  };
+  /* hitung mundur */
+  var cdTimer = null;
+  Pages.bindCountdown = function () {
+    if (cdTimer) clearInterval(cdTimer);
+    var tick = function () {
+      var els = UI.$$('[data-cd]'); if (!els.length) { clearInterval(cdTimer); cdTimer = null; return; }
+      els.forEach(function (el) {
+        var ms = new Date(el.dataset.cd) - new Date();
+        if (ms <= 0) { if (!el.dataset.done) { el.dataset.done = 1; setTimeout(function () { App.refresh(); }, 800); } ms = 0; }
+        var t = Math.floor(ms / 1000), v = { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+        Object.keys(v).forEach(function (k) { var b = el.querySelector('[data-u="' + k + '"]'); var nv = String(v[k]).padStart(2, '0'); if (b && b.textContent !== nv) b.textContent = nv; });
+      });
+    };
+    tick(); cdTimer = setInterval(tick, 1000);
+  };
+
 
   /* ---------- Dispatcher dashboard ---------- */
   Pages.dashboard = function (p, q) {
@@ -4088,9 +4253,10 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       '<div class="card"><div class="card-title"><h3>Sertifikat Saya</h3><a href="#/certificates" class="btn btn-ghost btn-sm">Lihat semua</a></div>' +
       (certs.length ? '<div class="list">' + certs.map(function (c) { var p = DB.find('programs', c.programId); return '<div class="list-item"><div class="li-ic">' + icon('award') + '</div><div class="li-b"><b>' + esc(p ? p.title : '') + '</b><small>' + esc(c.number) + '</small></div><a class="btn btn-soft btn-sm" href="#/certificate/' + esc(c.id) + '">Lihat</a></div>'; }).join('') + '</div>' : UI.empty('Selesaikan program untuk mendapatkan sertifikat.')) + '</div></div>' +
       (rec.length ? '<div><h3>Rekomendasi Program</h3><div class="cards">' + rec.map(Pages.programCard).join('') + '</div></div>' : '');
-    html = Push.card(true) + html;
+    var liveIds = ens.filter(function (e) { return DB.accessOf(u.id, e.programId) === 'active'; }).map(function (e) { return e.classId; });
+    html = Push.card(true) + Pages.liveHero(liveItems(liveIds), { compact: true, showProgram: true }) + html;
     App.render(UI.appLayout(html, { title: 'Dashboard Peserta', subtitle: UI.fmtDate(new Date().toISOString()) }));
-    Push.bindCard();
+    Push.bindCard(); Pages.bindCountdown();
   };
 
   /* ---------- Kelas Saya ---------- */
@@ -4308,7 +4474,6 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         (cert ? '<div class="notice mb" style="border-color:var(--green);background:var(--green-bg)">' + icon('award', 16) + ' <b>Selamat!</b> Anda telah menyelesaikan program ini. <a href="#/certificate/' + esc(cert.id) + '">Lihat sertifikat</a></div>' : '') +
         '<div class="stats">' + UI.stat('Progres', pr + '%', 'chart') + UI.stat('Materi selesai', lessons.filter(function (x) { return DB.isDone(u.id, x.id); }).length + '/' + lessons.length, 'book') + UI.stat('Assessment wajib lulus', reqA.filter(function (a) { return DB.assessmentStatus(u.id, a).passed; }).length + '/' + reqA.length, 'quiz') + '</div>' +
         '<h3 class="mt2">Syarat kelulusan & sertifikat</h3><ul class="objectives"><li>' + icon('check') + '<span>Menyelesaikan seluruh materi wajib</span></li>' + reqA.map(function (a) { return '<li>' + icon('check') + '<span>Lulus ' + esc(a.title) + ' (nilai minimal ' + a.passingScore + ')</span></li>'; }).join('') + '</ul>' +
-        '<h3 class="mt2">Jadwal sesi</h3>' + sessionList(upcomingSessions([en.classId])) +
         (next ? '<a class="btn btn-primary btn-lg mt2" href="#/learn/' + esc(p.id) + '/' + esc(next.id) + '">' + icon('play', 16) + ' ' + (pr ? 'Lanjutkan' : 'Mulai') + ': ' + esc(next.title) + '</a>' : '') +
         (cert && !en.rating ? '<div class="card flat mt2"><h3>Beri penilaian program</h3><div class="row" id="rate">' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="btn btn-ghost btn-sm" data-r="' + n + '">' + n + ' ★</button>'; }).join('') + '</div></div>' : '') + '</div>';
     } else {
@@ -4321,7 +4486,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         '<div class="row">' + (done ? '' : '<button class="btn btn-primary" id="mark">' + icon('check', 16) + ' Tandai Selesai</button>') +
         (nxt ? '<a class="btn ' + (done ? 'btn-primary' : 'btn-ghost') + '" href="#/learn/' + esc(p.id) + '/' + esc(nxt.id) + '">Berikutnya →</a>' : '') + '</div></div></div>';
     }
-    App.render(UI.appLayout('<div class="classroom">' + syllabus(p, u, l && l.id) + view + '</div>', { title: 'Ruang Kelas', subtitle: p.title }));
+    App.render(UI.appLayout((l ? '' : Pages.liveHero(liveItems([en.classId]), { top: true })) + '<div class="classroom">' + syllabus(p, u, l && l.id) + view + '</div>', { title: 'Ruang Kelas', subtitle: p.title }));
     if (l) {
       mountLessonFile(l);
       var mb = UI.$('#mark');
@@ -4333,7 +4498,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         location.hash = n2 ? '#/learn/' + p.id + '/' + n2.id : '#/learn/' + p.id;
       };
     }
-    if (!l) { var rs = UI.$('.res-sec'); if (rs) Pages.bindResources(rs, p); }
+    if (!l) { var rs = UI.$('.res-sec'); if (rs) Pages.bindResources(rs, p); Pages.bindCountdown(); }
     var rate = UI.$('#rate');
     if (rate) rate.onclick = function (e) { var b = e.target.closest('[data-r]'); if (!b) return; en.rating = Number(b.dataset.r); DB.save(); UI.toast('Terima kasih atas penilaian Anda!'); App.refresh(); };
   };
@@ -5158,27 +5323,56 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     });
   }
   function sessionsModal(k) {
+    var editIdx = -1, pendingImg = null;
     function body() {
-      return '<div class="list">' + ((k.sessions || []).map(function (s, i) { return '<div class="list-item"><div class="li-ic">' + icon('cal') + '</div><div class="li-b"><b>' + esc(s.title) + '</b><small>' + UI.fmtDate(s.at, true) + '</small></div><button class="btn btn-ghost btn-xs" data-dels="' + i + '" aria-label="Hapus sesi">' + icon('trash', 13) + '</button></div>'; }).join('') || '<p class="muted">Belum ada sesi.</p>') + '</div>' +
-        '<form id="sf" class="form-grid mt" novalidate>' + UI.fieldHTML({ name: 'title', label: 'Judul sesi', required: true }) + UI.fieldHTML({ name: 'at', label: 'Waktu', type: 'datetime-local', required: true }) + '<div class="field full"><button class="btn btn-primary btn-sm">' + icon('plus', 14) + ' Tambah Sesi</button></div></form>';
+      var list = (k.sessions || []).map(function (s, i) {
+        return '<div class="list-item sess-row"><div class="sess-th"' + (s.image ? ' style="background-image:url(' + s.image + ')"' : '') + '>' + (s.image ? '' : icon('video', 18)) + '</div><div class="li-b"><b>' + esc(s.title) + '</b><small>' + UI.fmtDate(s.at, true) + (s.duration ? ' · ' + s.duration + ' menit' : '') + (s.link ? ' · link khusus' : '') + '</small></div>' +
+          '<button class="btn btn-ghost btn-xs" data-edits="' + i + '">' + icon('edit', 13) + '</button><button class="btn btn-ghost btn-xs" data-dels="' + i + '" aria-label="Hapus sesi">' + icon('trash', 13) + '</button></div>';
+      }).join('') || '<p class="muted">Belum ada sesi.</p>';
+      var s = editIdx > -1 ? k.sessions[editIdx] : {};
+      return '<div class="list">' + list + '</div>' +
+        '<form id="sf" class="form-grid mt sess-form" novalidate><h4 class="full" style="margin:0">' + (editIdx > -1 ? 'Ubah sesi' : 'Tambah sesi live / workshop') + '</h4>' +
+        UI.fieldHTML({ name: 'title', label: 'Judul sesi', value: s.title || '', required: true, full: true, placeholder: 'contoh: Live Q&A: Rumus 4P' }) +
+        UI.fieldHTML({ name: 'at', label: 'Tanggal & jam mulai', type: 'datetime-local', value: s.at ? UI.toLocalInput(s.at) : '', required: true }) +
+        UI.fieldHTML({ name: 'duration', label: 'Durasi (menit)', type: 'number', value: s.duration || 90 }) +
+        UI.fieldHTML({ name: 'link', label: 'Link Zoom/Meet khusus sesi ini (opsional)', type: 'url', value: s.link || '', placeholder: k.meetingLink ? 'Kosongkan = pakai link kelas' : 'https://zoom.us/j/…', full: true }) +
+        UI.fieldHTML({ name: 'desc', label: 'Keterangan singkat (opsional)', type: 'textarea', rows: 2, value: s.desc || '', full: true, placeholder: 'Apa yang dibahas, apa yang perlu disiapkan peserta…' }) +
+        UI.fieldHTML({ name: 'image', label: 'Gambar / poster sesi (opsional)', type: 'file', accept: 'image/*', current: s.image ? 'Gambar sudah terpasang' : '', full: true, help: 'Tampil besar di ruang kelas peserta. Rasio 16:9 disarankan.' }) +
+        (s.image ? UI.fieldHTML({ name: 'removeImage', label: 'Hapus gambar', type: 'checkbox', value: false }) : '') +
+        '<div class="field full row"><button class="btn btn-primary btn-sm">' + icon(editIdx > -1 ? 'check' : 'plus', 14) + ' ' + (editIdx > -1 ? 'Simpan Perubahan' : 'Tambah Sesi') + '</button>' + (editIdx > -1 ? '<button type="button" class="btn btn-ghost btn-sm" id="scancel">Batal</button>' : '') + '</div></form>';
     }
     UI.modal({
       title: 'Sesi Live / Workshop – ' + k.name, size: 'lg', body: '<div id="sbody">' + body() + '</div>',
       onOpen: function (w) {
+        var rerender = function () { w.querySelector('#sbody').innerHTML = body(); bind(); };
         var bind = function () {
-          w.querySelector('#sf').onsubmit = function (e) {
-            e.preventDefault(); var f = e.target; if (!f.title.value || !f.at.value) return UI.toast('Lengkapi judul dan waktu.', 'error');
-            k.sessions = k.sessions || []; k.sessions.push({ title: f.title.value, at: new Date(f.at.value).toISOString() }); k.sessions.sort(function (a, b) { return new Date(a.at) - new Date(b.at); }); DB.save();
-            DB.where('enrollments', function (en) { return en.classId === k.id; }).forEach(function (en) { DB.notify(en.userId, 'Jadwal baru: ' + f.title.value + ' (' + UI.fmtDate(new Date(f.at.value).toISOString(), true) + ')', '#/dashboard'); });
-            UI.toast('Sesi ditambahkan & peserta diberi notifikasi.'); w.querySelector('#sbody').innerHTML = body(); bind();
+          var f = w.querySelector('#sf');
+          f.onsubmit = function (e) {
+            e.preventDefault();
+            if (!f.title.value.trim() || !f.at.value) return UI.toast('Lengkapi judul dan waktu.', 'error');
+            if (f.link.value && !/^https:\/\//i.test(f.link.value)) return UI.toast('Link harus diawali https://', 'error');
+            var btn = f.querySelector('button.btn-primary'); btn.disabled = true;
+            UI.readImage(f.image.files[0], 1280, 'image/jpeg').then(function (img) {
+              var old = editIdx > -1 ? k.sessions[editIdx] : {};
+              var s = { title: f.title.value.trim(), at: new Date(f.at.value).toISOString(), duration: Math.max(15, Math.min(600, Number(f.duration.value) || 90)), link: f.link.value.trim(), desc: f.desc.value.trim(), image: img || (f.removeImage && f.removeImage.checked ? null : old.image || null) };
+              k.sessions = k.sessions || [];
+              if (editIdx > -1) k.sessions[editIdx] = s; else k.sessions.push(s);
+              k.sessions.sort(function (a, b) { return new Date(a.at) - new Date(b.at); }); DB.save();
+              if (editIdx < 0) DB.where('enrollments', function (en) { return en.classId === k.id; }).forEach(function (en) { DB.notify(en.userId, 'Jadwal baru: ' + s.title + ' (' + UI.fmtDate(s.at, true) + ')', '#/learn/' + k.programId); });
+              UI.toast(editIdx > -1 ? 'Sesi diperbarui.' : 'Sesi ditambahkan & peserta diberi notifikasi.');
+              editIdx = -1; rerender();
+            }).catch(function (err) { btn.disabled = false; UI.toast(err.message, 'error'); });
           };
-          UI.$$('[data-dels]', w).forEach(function (b) { b.onclick = function () { k.sessions.splice(Number(b.dataset.dels), 1); DB.save(); w.querySelector('#sbody').innerHTML = body(); bind(); }; });
+          var c = w.querySelector('#scancel'); if (c) c.onclick = function () { editIdx = -1; rerender(); };
+          UI.$$('[data-edits]', w).forEach(function (b) { b.onclick = function () { editIdx = Number(b.dataset.edits); rerender(); w.querySelector('#sf').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+          UI.$$('[data-dels]', w).forEach(function (b) { b.onclick = function () { UI.confirm('Hapus sesi ini?', function () { k.sessions.splice(Number(b.dataset.dels), 1); DB.save(); editIdx = -1; rerender(); }, 'Hapus'); }; });
         };
         bind();
         w.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) App.refresh(); });
       }
     });
   }
+
 
   /* ---------- Laporan & analitik ---------- */
   Pages.reports = function () {
@@ -5409,6 +5603,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         { name: 'status', label: 'Status', type: 'select', value: p ? p.status : 'draft', options: [['draft', 'Draft'], ['published', 'Published'], ['closed', 'Pendaftaran ditutup'], ['ongoing', 'Berlangsung'], ['completed', 'Selesai']] },
         { name: 'isFree', label: 'Biaya', type: 'select', value: p && p.isFree === false ? 'paid' : 'free', options: [['free', 'Gratis'], ['paid', 'Berbayar']] },
         { name: 'price', label: 'Harga (Rp)', value: p ? (p.priceAmount || String(p.price || '').replace(/[^\d]/g, '')) : '', placeholder: 'contoh: 150000', required: true, help: 'Angka saja. Peserta wajib membayar & diverifikasi sebelum bisa masuk kelas.', show: function (v) { return v.isFree === 'paid'; } },
+        { name: 'priceOld', label: 'Harga normal sebelum diskon (opsional)', value: p && p.priceOld ? String(p.priceOld) : '', placeholder: 'contoh: 100000', help: 'Jika diisi & lebih besar dari harga, tampil dicoret: Rp100.000 → Rp20.000 (-80%).', show: function (v) { return v.isFree === 'paid'; } },
+        { name: 'promoLabel', label: 'Nama promo (opsional)', value: p ? p.promoLabel || '' : '', placeholder: 'contoh: Promo Akhir Tahun', show: function (v) { return v.isFree === 'paid'; } },
+        { name: 'promoUntil', label: 'Promo berakhir (opsional)', type: 'date', value: p ? p.promoUntil || '' : '', help: 'Setelah tanggal ini, harga coret otomatis hilang.', show: function (v) { return v.isFree === 'paid'; } },
         { name: 'payVerify', label: 'Akses kelas setelah bayar', type: 'select', value: p && p.payVerify ? p.payVerify : 'auto', options: [['auto', 'Langsung terbuka setelah peserta mengirim bukti bayar'], ['manual', 'Terbuka setelah disetujui Admin/Coach']], full: true, help: 'Mode "langsung": admin tetap bisa mengecek & menolak di menu Pembayaran (akses peserta akan dicabut).', show: function (v) { return v.isFree === 'paid'; } },
         { name: 'qrisFile', label: 'QRIS khusus program ini (opsional)', type: 'file', accept: 'image/png,image/jpeg,image/webp', current: p && p.payQris ? 'QRIS sudah terpasang' : '', help: 'Kosongkan untuk memakai QRIS umum di Pengaturan Website › Pembayaran.', show: function (v) { return v.isFree === 'paid'; } },
         { name: 'removeQris', label: 'Hapus QRIS khusus program ini', type: 'checkbox', value: false, show: function (v) { return v.isFree === 'paid' && !!(p && p.payQris); } },
@@ -5470,6 +5667,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
           if (v.isFree === 'paid' && !amount) { UI.toast('Isi harga program berbayar (angka, contoh 150000).', 'error'); return false; }
           if (v.isFree === 'paid' && !qrisImg && !(p && p.payQris && !v.removeQris) && !DB.settings().payQris && !['payDana', 'payOvo', 'payGopay', 'payShopeepay', 'payLinkaja', 'payBankAccount'].some(function (k) { return DB.settings()[k]; })) UI.toast('Ingat: isi QRIS / nomor e-wallet di Pengaturan Website › Pembayaran.', 'info');
           var patch = { title: v.title, categoryId: v.categoryId, trainerId: v.trainerId, level: v.level, duration: v.duration, summary: v.summary, description: v.description, objectives: v.objectives.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), status: v.status, isFree: v.isFree === 'free', price: v.isFree === 'paid' ? UI.rupiah(amount) : '', priceAmount: v.isFree === 'paid' ? amount : 0, payVerify: v.payVerify || 'auto', waGroup: v.waGroup || '', coTrainers: co, certTemplate: v.certTemplate || '', notice: v.notice || '', accessInfo: v.accessInfo || '', thumbRatio: v.thumbRatio || '16:9', thumbPos: v.thumbPos || 'center', gformLink: v.gformLink || '', gformLabel: v.gformLabel || 'Formulir Peserta', color: v.color, featured: v.featured };
+          var oldP = Number(String(v.priceOld || '').replace(/[^\d]/g, '')) || 0;
+          if (v.isFree === 'paid' && oldP && oldP <= amount) { UI.toast('Harga normal (dicoret) harus lebih besar dari harga promo.', 'error'); return false; }
+          patch.priceOld = v.isFree === 'paid' && oldP ? oldP : null; patch.promoLabel = v.isFree === 'paid' ? (v.promoLabel || '').trim() : ''; patch.promoUntil = v.isFree === 'paid' ? (v.promoUntil || '') : '';
           patch.resources = resources;
           patch.resCount = { video: resources.filter(function (r) { return r.kind === 'video'; }).length, pdf: resources.filter(function (r) { return r.kind === 'pdf'; }).length };
           if (img) patch.thumbnail = img; else if (v.removeThumb) patch.thumbnail = null;
@@ -5987,7 +6187,8 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     if (s.payBankAccount) rows += '<div class="pay-row"><span class="pay-name">' + esc(s.payBankName || 'Bank') + '</span><b class="pay-num">' + esc(s.payBankAccount) + '</b><button type="button" class="btn btn-ghost btn-xs" data-copy="' + esc(s.payBankAccount) + '">' + icon('file', 12) + ' Salin</button>' + (s.payBankHolder ? '<small class="muted" style="flex-basis:100%">a.n. ' + esc(s.payBankHolder) + '</small>' : '') + '</div>';
     var qris = p.payQris || s.payQris;
     var none = !qris && !rows;
-    return '<div class="pay-amount"><small>Total yang harus dibayar</small><b>' + esc(UI.priceLabel(p)) + '</b><span>' + esc(p.title) + '</span></div>' +
+    var pr = UI.promoOf(p);
+    return '<div class="pay-amount"><small>Total yang harus dibayar</small>' + (pr ? '<s class="pay-old">' + esc(UI.rupiah(pr.old)) + '</s> <em class="pay-disc">Hemat ' + pr.pct + '%</em>' : '') + '<b>' + esc(UI.priceLabel(p)) + '</b><span>' + esc(p.title) + '</span></div>' +
       (none ? '<div class="notice warn">Admin belum mengatur metode pembayaran. Hubungi ' + esc(s.email) + '.</div>' :
         '<div class="pay-grid">' +
         (qris ? '<div class="qris-box"><img src="' + qris + '" alt="QRIS ' + esc(s.payHolder || '') + '"><a class="btn btn-ghost btn-xs mt" href="' + qris + '" download="QRIS-' + esc((s.siteName || 'pembayaran').replace(/\s+/g, '-')) + '.png">' + icon('download', 12) + ' Unduh QRIS</a></div>' : '') +
