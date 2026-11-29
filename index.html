@@ -7,6 +7,11 @@
   <meta name="theme-color" content="#6D28D9">
   <meta name="color-scheme" content="light only">
   <title>InsanAsia LMS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#6D28D9">
   <link id="favicon" rel="icon" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1924,6 +1929,62 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 @media (prefers-reduced-motion: reduce) { .ad-slide, .ad-card, .ad-img { transition: none !important; } .ad-dots button.on i { animation: none; width: 100%; } }
 .field[hidden] { display: none !important; }
 
+/* =========================================================
+   NOTIFIKASI PUSH & PENGINGAT
+   ========================================================= */
+.push-card { display: flex !important; align-items: center; gap: 1rem; margin-bottom: 1.2rem; padding: 1rem 1.2rem !important; }
+.push-card.compact.on { display: none !important; }
+.push-ic { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 55%), var(--grad); box-shadow: 0 8px 20px rgba(124, 58, 237, .35); }
+.push-card.off .push-ic { animation: bellRing 2.8s ease-in-out 1s infinite; transform-origin: 50% 10%; }
+.push-card.on .push-ic { background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, #10B981, #059669); box-shadow: 0 8px 20px rgba(16, 185, 129, .35); }
+.push-card.warn .push-ic { background: linear-gradient(135deg, #A78BFA, #8B5CF6); opacity: .85; }
+@keyframes bellRing { 0%, 70%, 100% { rotate: 0deg; } 74% { rotate: 14deg; } 78% { rotate: -12deg; } 82% { rotate: 8deg; } 86% { rotate: -5deg; } 90% { rotate: 0deg; } }
+.push-b { flex: 1; min-width: 0; }
+.push-b b { display: block; }
+.push-b small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.push-act { flex: none; }
+@media (max-width: 560px) { .push-card { flex-wrap: wrap; } .push-act { width: 100%; } .push-act .btn { width: 100%; justify-content: center; } }
+/* admin: langkah-langkah */
+.push-step { display: flex; gap: 1rem; margin-top: 1rem; }
+.ps-n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #6D28D9; background: #F3EEFF; border: 1px solid #E4D9FD; }
+.push-step.done .ps-n { color: #fff; background: linear-gradient(135deg, #10B981, #059669); border-color: transparent; }
+.ps-b { flex: 1; min-width: 0; }
+.ps-b h3 { margin: .3rem 0 .5rem; font-size: 1.05rem; }
+.steps-ol { margin: .3rem 0 .8rem; padding-left: 1.2rem; display: grid; gap: .4rem; font-size: .92rem; }
+.steps-ol code, .ps-b p code { background: #F3EEFF; color: #5B21B6; padding: .1rem .4rem; border-radius: 6px; font-size: .84em; }
+.copybox { display: flex; gap: .5rem; align-items: flex-start; margin: .35rem 0 .7rem; padding: .55rem .6rem .55rem .8rem; border-radius: 12px; background: #1B1033; color: #E9E3FF; }
+.copybox code { flex: 1; min-width: 0; font-size: .78rem; line-height: 1.5; white-space: pre-wrap; word-break: break-all; max-height: 320px; overflow: auto; }
+.copybox.secret { background: #3B0A1E; border: 1px solid #F43F5E; }
+.codebox summary { cursor: pointer; font-weight: 700; color: #6D28D9; display: inline-flex; gap: .35rem; align-items: center; }
+.push-keys { border: 2px solid #F59E0B !important; margin-top: 1rem; }
+.push-keys label { display: block; font-weight: 700; font-size: .82rem; margin-top: .4rem; }
+.d-block { display: block; margin-top: .4rem; }
+.push-stat { margin-top: 1rem; }
+.ps-dot { width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, .18); }
+.ps-dot.on { background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .18); }
+.ps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: .9rem; }
+.ps-grid > div { padding: .7rem .8rem; border-radius: 14px; background: #F8F6FD; border: 1px solid #F0EBFA; }
+.ps-grid b { display: block; font-size: 1.3rem; color: #4C1D95; }
+.ps-grid small { color: var(--muted); font-size: .76rem; }
+.ps-warn { display: flex; gap: .35rem; align-items: center; margin-top: .8rem; color: #B45309; font-weight: 600; }
+.ps-err { margin-top: .7rem; } .ps-err small { display: block; color: #B91C1C; }
+@media (max-width: 700px) { .ps-grid { grid-template-columns: repeat(2, 1fr); } }
+/* halaman pengingat */
+.rem-top { display: grid; grid-template-columns: minmax(240px, 1fr) auto; gap: 1rem; align-items: end; margin-bottom: 1.2rem; }
+.rem-meta { display: flex; flex-direction: column; gap: .3rem; font-size: .86rem; color: var(--muted); }
+.rem-meta span { display: inline-flex; gap: .35rem; align-items: center; }
+.rem-tpl { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.rem-tpl .chip.on { background: var(--grad); color: #fff; border-color: transparent; }
+.rem-actions .btn { width: 100%; justify-content: center; }
+.rem-prog { display: flex; align-items: center; gap: .7rem; margin-bottom: .6rem; font-size: .84rem; font-weight: 700; color: #4C1D95; }
+.rem-prog i { flex: 1; height: 8px; border-radius: 99px; background: #EEE8FB; overflow: hidden; }
+.rem-prog i b { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #22C55E, #16A34A); transition: width .5s cubic-bezier(.22, 1, .36, 1); }
+.rem-list { max-height: 560px; overflow: auto; }
+.rem-list .list-item.done { opacity: .7; }
+.rem-list .list-item.done .btn-wa { background: #DCFCE7 !important; color: #166534 !important; box-shadow: none; }
+@media (max-width: 760px) { .rem-top { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .push-card.off .push-ic { animation: none; } }
+
   </style>
 </head>
 <body>
@@ -2135,7 +2196,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     ];
     var names = ['Budi Santoso', 'Citra Maharani', 'Eko Saputro', 'Fitri Handayani', 'Gilang Ramadhan', 'Hana Pertiwi', 'Indra Kurniawan', 'Joko Susilo', 'Kartika Dewi', 'Lukman Hakim', 'Maya Anggraini', 'Nanda Pratama', 'Oktavia Sari', 'Putra Wibowo'];
     names.forEach(function (n, i) {
-      users.push(U('u_l' + i, 'peserta' + (i + 1), n, 'peserta' + (i + 1) + '@contoh.id', 'learner', 'Peserta123', { createdAt: monthsAgo(5 - (i % 6), 3 + i) }));
+      users.push(U('u_l' + i, 'peserta' + (i + 1), n, 'peserta' + (i + 1) + '@contoh.id', 'learner', 'Peserta123', { phone: '0812345601' + String(10 + i), createdAt: monthsAgo(5 - (i % 6), 3 + i) }));
     });
 
     var categories = [
@@ -2484,6 +2545,8 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     online: ONLINE, needsInit: false,
     get data() { return data; },
     load: load, save: save, flush: flush, initOnline: initOnline,
+    rpc: function (fn, args) { return Cloud.rpc(fn, Object.assign({ p_token: getToken() }, args || {})); },
+    apiUrl: API,
     /* Muat ulang dari server bila data sudah lebih dari 30 detik */
     refreshIfStale: function () {
       if (!ONLINE || Date.now() - lastLoad < 30000) return Promise.resolve(false);
@@ -2801,7 +2864,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     bell: 'M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0', logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
     plus: 'M12 5v14M5 12h14', edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z', trash: 'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14', eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 100-6 3 3 0 000 6z',
     link: 'M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1', video: 'M23 7l-7 5 7 5zM1 5h15v14H1z', text: 'M4 6h16M4 12h16M4 18h10',
-    check: 'M20 6L9 17l-5-5', chevronL: 'M15 18l-6-6 6-6', mega: 'M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13', at: 'M16 12a4 4 0 10-8 0 4 4 0 008 0zM16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-3.6 7.2', brief: 'M3 7h18v13H3zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18', eyeOff: 'M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A10 10 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.7 9.7 0 005.4-1.6', chevronR: 'M9 18l6-6-6-6', x: 'M18 6L6 18M6 6l12 12', menu: 'M3 6h18M3 12h18M3 18h18', search: 'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3',
+    check: 'M20 6L9 17l-5-5', chevronL: 'M15 18l-6-6 6-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', refresh: 'M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5', alert: 'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z', mega: 'M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13', at: 'M16 12a4 4 0 10-8 0 4 4 0 008 0zM16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-3.6 7.2', brief: 'M3 7h18v13H3zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18', eyeOff: 'M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A10 10 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.7 9.7 0 005.4-1.6', chevronR: 'M9 18l6-6-6-6', x: 'M18 6L6 18M6 6l12 12', menu: 'M3 6h18M3 12h18M3 18h18', search: 'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3',
     clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', upload: 'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12',
     download: 'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3', shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', mail: 'M4 4h16v16H4zM22 6l-10 7L2 6',
     phone: 'M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z',
@@ -3081,9 +3144,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   /* ---------- Layout aplikasi (setelah login) ---------- */
   var MENUS = {
     learner: [['#/dashboard', 'Dashboard', 'grid'], ['#/my-learning', 'Kelas Saya', 'book'], ['#/my-assessments', 'Kuis & Tugas', 'quiz'], ['#/results', 'Hasil Belajar', 'chart'], ['#/certificates', 'Sertifikat Saya', 'award'], ['#/programs', 'Jelajahi Program', 'search']],
-    trainer: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Progres Peserta', 'users'], ['#/schedule', 'Jadwal Mengajar', 'cal']],
-    coach: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Peserta & Progres', 'users'], ['#/payments', 'Pembayaran', 'wallet'], ['#/reports', 'Laporan', 'chart']],
-    admin: [['#/dashboard', 'Dashboard', 'grid'], ['#/admin/users', 'Pengguna & Role', 'users'], ['#/admin/programs', 'Program & Kategori', 'book'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/payments', 'Pembayaran', 'wallet'], ['#/admin/certificates', 'Sertifikat', 'award'], ['#/admin/cms', 'Konten Website', 'news'], ['#/admin/ads', 'Iklan & Promo', 'mega'], ['#/reports', 'Laporan & Analitik', 'chart'], ['#/admin/logs', 'Log Aktivitas', 'activity'], ['#/admin/settings', 'Pengaturan Website', 'cog']],
+    trainer: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Progres Peserta', 'users'], ['#/schedule', 'Jadwal Mengajar', 'cal'], ['#/reminders', 'Pengingat Peserta', 'bell']],
+    coach: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Peserta & Progres', 'users'], ['#/payments', 'Pembayaran', 'wallet'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan', 'chart']],
+    admin: [['#/dashboard', 'Dashboard', 'grid'], ['#/admin/users', 'Pengguna & Role', 'users'], ['#/admin/programs', 'Program & Kategori', 'book'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/payments', 'Pembayaran', 'wallet'], ['#/admin/certificates', 'Sertifikat', 'award'], ['#/admin/cms', 'Konten Website', 'news'], ['#/admin/ads', 'Iklan & Promo', 'mega'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan & Analitik', 'chart'], ['#/admin/logs', 'Log Aktivitas', 'activity'], ['#/admin/settings', 'Pengaturan Website', 'cog']],
     executive: [['#/dashboard', 'Executive Dashboard', 'grid'], ['#/reports', 'Laporan Kinerja', 'chart']]
   };
   /* Sidebar: badge angka per menu (pembayaran menunggu, tugas belum dinilai) */
@@ -4025,7 +4088,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       '<div class="card"><div class="card-title"><h3>Sertifikat Saya</h3><a href="#/certificates" class="btn btn-ghost btn-sm">Lihat semua</a></div>' +
       (certs.length ? '<div class="list">' + certs.map(function (c) { var p = DB.find('programs', c.programId); return '<div class="list-item"><div class="li-ic">' + icon('award') + '</div><div class="li-b"><b>' + esc(p ? p.title : '') + '</b><small>' + esc(c.number) + '</small></div><a class="btn btn-soft btn-sm" href="#/certificate/' + esc(c.id) + '">Lihat</a></div>'; }).join('') + '</div>' : UI.empty('Selesaikan program untuk mendapatkan sertifikat.')) + '</div></div>' +
       (rec.length ? '<div><h3>Rekomendasi Program</h3><div class="cards">' + rec.map(Pages.programCard).join('') + '</div></div>' : '');
+    html = Push.card(true) + html;
     App.render(UI.appLayout(html, { title: 'Dashboard Peserta', subtitle: UI.fmtDate(new Date().toISOString()) }));
+    Push.bindCard();
   };
 
   /* ---------- Kelas Saya ---------- */
@@ -4451,13 +4516,15 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 
   /* ---------- Notifikasi ---------- */
   Pages.notifications = function () {
-    var u = me(), ns = DB.where('notifications', function (n) { return n.userId === u.id; });
+    var u = me(), ns = DB.where('notifications', function (n) { return n.userId === u.id; }).slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     var html = '<div class="card">' + (ns.length ? '<div class="list">' + ns.map(function (n) {
       return '<a class="list-item ' + (n.read ? '' : 'unread') + '" href="' + esc(n.link || '#/notifications') + '" data-n="' + esc(n.id) + '" style="color:inherit;text-decoration:none"><div class="li-ic">' + icon('bell') + '</div><div class="li-b"><b>' + esc(n.text) + '</b><small>' + UI.fmtDate(n.date, true) + '</small></div>' + (n.read ? '' : UI.badge('Baru', 'purple')) + '</a>';
     }).join('') + '</div>' : UI.empty('Belum ada notifikasi.')) + '</div>';
+    html = Push.card() + html;
     App.render(UI.appLayout(html, { title: 'Notifikasi', actions: ns.length ? '<button class="btn btn-ghost btn-sm" id="readall">' + icon('check', 14) + ' Tandai semua dibaca</button>' : '' }));
     UI.$$('[data-n]').forEach(function (a) { a.addEventListener('click', function () { var n = DB.find('notifications', a.dataset.n); if (n) { n.read = true; DB.save(); } }); });
     var ra = UI.$('#readall'); if (ra) ra.onclick = function () { ns.forEach(function (n) { n.read = true; }); DB.save(); App.refresh(); };
+    Push.bindCard();
   };
 })();
 
@@ -4488,6 +4555,106 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     var pids = scopePrograms(u).map(function (p) { return p.id; });
     return DB.where('classes', function (k) { return DB.classTrainers(k).indexOf(u.id) > -1 || pids.indexOf(k.programId) > -1; });
   }
+  /* ---------- Pengingat: notifikasi push + WhatsApp ---------- */
+  function waNum(p) { p = String(p || '').replace(/[^0-9]/g, ''); if (!p) return ''; if (p.charAt(0) === '0') p = '62' + p.slice(1); else if (p.charAt(0) === '8') p = '62' + p; return p.length >= 10 ? p : ''; }
+  function fmtWIB(iso) { try { return new Date(iso).toLocaleString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
+  Pages.reminders = function (params, q) {
+    var u = me(), cnt = function (c) { return DB.where('enrollments', function (e) { return e.classId === c.id && e.status === 'active'; }).length; };
+    var classes = scopeClasses(u).slice().sort(function (a, b) { return cnt(b) - cnt(a) || String(b.startAt || '').localeCompare(String(a.startAt || '')); });
+    if (!classes.length) return App.render(UI.appLayout('<div class="card">' + UI.empty('Belum ada kelas yang Anda kelola.') + '</div>', { title: 'Pengingat Peserta' }));
+    var k = DB.find('classes', q.k) || classes[0], p = DB.find('programs', k.programId) || {};
+    var ens = DB.where('enrollments', function (e) { return e.classId === k.id && e.status === 'active'; });
+    var people = ens.map(function (e) { return DB.find('users', e.userId); }).filter(Boolean);
+    var now = new Date().toISOString();
+    var next = (k.sessions || []).filter(function (s) { return s.at && s.at > now; }).sort(function (a, b) { return a.at.localeCompare(b.at); });
+    var ns = next[0];
+    var tpls = {
+      session: { t: ns ? 'Pengingat: ' + ns.title : 'Pengingat kelas ' + (p.title || ''), b: ns ? fmtWIB(ns.at) + ' WIB · ' + (k.location || k.mode || '') + (k.meetingLink ? ' — link ada di ruang kelas.' : '') : 'Jangan lupa lanjutkan materi Anda minggu ini.' },
+      task: { t: 'Jangan lupa tugas Anda', b: 'Kumpulkan tugas/kuis ' + (p.title || '') + ' sebelum tenggat. Semangat!' },
+      info: { t: 'Info kelas ' + (p.title || ''), b: '' }
+    };
+    var link = '#/learn/' + (p.id || '');
+    var siteUrl = location.origin + location.pathname;
+    var pushOK = DB.online && !!DB.settings().vapidPublic;
+    var html = '<div class="rem-top card"><div class="field" style="margin:0"><label>Kelas / batch</label><select id="remk">' + classes.map(function (c) {
+      var pp = DB.find('programs', c.programId); return '<option value="' + esc(c.id) + '"' + (c.id === k.id ? ' selected' : '') + '>' + esc((pp ? pp.title + ' — ' : '') + c.name) + '</option>';
+    }).join('') + '</select></div><div class="rem-meta"><span>' + icon('users', 14) + ' <b>' + people.length + '</b> peserta aktif</span><span>' + icon('cal', 14) + ' ' + (ns ? 'Sesi berikutnya: <b>' + esc(ns.title) + '</b>, ' + esc(fmtWIB(ns.at)) : 'Tidak ada sesi terjadwal') + '</span></div></div>' +
+      '<div class="grid2 rem-grid" style="align-items:start">' +
+      '<div class="card"><div class="card-title"><h3>' + icon('bell', 18) + ' Tulis pengingat</h3></div>' +
+      '<div class="chips rem-tpl"><button type="button" class="chip on" data-tpl="session">Sesi kelas</button><button type="button" class="chip" data-tpl="task">Tugas</button><button type="button" class="chip" data-tpl="info">Info umum</button></div>' +
+      '<form id="remf" class="form-grid" novalidate>' +
+      UI.fieldHTML({ name: 'title', label: 'Judul', value: tpls.session.t, required: true, full: true, maxlength: 120 }) +
+      UI.fieldHTML({ name: 'body', label: 'Pesan', type: 'textarea', rows: 3, value: tpls.session.b, full: true, maxlength: 500 }) +
+      UI.fieldHTML({ name: 'when', label: 'Waktu kirim notifikasi', type: 'select', value: 'now', options: [['now', 'Kirim sekarang'], ['later', 'Jadwalkan…']] }) +
+      UI.fieldHTML({ name: 'at', label: 'Tanggal & jam', type: 'datetime-local', value: '' }) +
+      '<div class="full rem-actions"><button class="btn btn-primary" id="rempush">' + icon('bell', 15) + ' Kirim notifikasi ke ' + people.length + ' peserta</button></div></form>' +
+      (pushOK ? '<small class="muted">Masuk ke lonceng notifikasi & langsung ke HP/laptop peserta yang sudah mengaktifkan notifikasi. Pengingat otomatis H-1 & 1 jam sebelum sesi juga berjalan sendiri.</small>'
+        : '<small class="muted">' + icon('alert', 13) + ' ' + (DB.online ? 'Notifikasi ke HP belum diaktifkan (Pengaturan Website › Notifikasi Push). Saat ini pesan masuk ke lonceng notifikasi peserta.' : 'Mode demo: pesan masuk ke lonceng notifikasi peserta. Notifikasi ke HP memerlukan Supabase.') + '</small>') +
+      '</div>' +
+      '<div class="card"><div class="card-title"><h3>' + Pages.waIcon(18) + ' Kirim lewat WhatsApp</h3><button class="btn btn-ghost btn-xs" id="remcopy">' + icon('copy', 13) + ' Salin semua nomor</button></div>' +
+      '<p class="muted" style="margin-top:0">Klik <b>Kirim</b> pada tiap peserta — WhatsApp terbuka dengan pesan yang sudah terisi nama peserta.</p>' +
+      '<div class="rem-prog"><span id="remcount">0</span> / ' + people.length + ' terkirim<i><b id="rembar"></b></i></div>' +
+      '<div class="list rem-list">' + (people.map(function (x) {
+        var n = waNum(x.phone);
+        return '<div class="list-item" data-uid="' + esc(x.id) + '">' + UI.avatar(x, 36) + '<div class="li-b"><b>' + esc(x.name) + '</b><small class="muted">' + (n ? '+' + esc(n) : 'No. WhatsApp belum diisi') + '</small></div>' +
+          (n ? '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-wa="' + esc(x.id) + '" href="#">' + Pages.waIcon(14) + ' Kirim</a>' : '<span class="badge gray">—</span>') + '</div>';
+      }).join('') || UI.empty('Belum ada peserta aktif di kelas ini.')) + '</div></div></div>';
+    App.render(UI.appLayout(html, { title: 'Pengingat Peserta', subtitle: 'Notifikasi ke HP peserta & pesan WhatsApp' }));
+    var f = UI.$('#remf'), sentKey = 'ia_wa_sent_' + k.id;
+    var sent = {}; try { sent = JSON.parse(sessionStorage.getItem(sentKey) || '{}'); } catch (e) { }
+    var atField = f.querySelector('[data-field="at"]'); atField.hidden = true;
+    f.when.onchange = function () { atField.hidden = f.when.value !== 'later'; };
+    UI.$('#remk').onchange = function () { location.hash = '#/reminders?k=' + encodeURIComponent(this.value); };
+    UI.$$('[data-tpl]').forEach(function (b) {
+      b.onclick = function () { UI.$$('[data-tpl]').forEach(function (x) { x.classList.toggle('on', x === b); }); var t = tpls[b.dataset.tpl]; f.title.value = t.t; f.body.value = t.b; draw(); };
+    });
+    var msgFor = function (x) {
+      return 'Halo ' + x.name.split(' ')[0] + ' 👋\n\n*' + f.title.value.trim() + '*' + (f.body.value.trim() ? '\n' + f.body.value.trim() : '') + '\n\nBuka kelas: ' + siteUrl + link + '\n\n— ' + DB.settings().siteName;
+    };
+    var draw = function () {
+      var c = 0;
+      people.forEach(function (x) {
+        var a = UI.$('[data-wa="' + x.id + '"]'); if (!a) return;
+        a.href = 'https://wa.me/' + waNum(x.phone) + '?text=' + encodeURIComponent(msgFor(x));
+        var row = a.closest('.list-item'); row.classList.toggle('done', !!sent[x.id]); if (sent[x.id]) { c++; a.innerHTML = icon('check', 14) + ' Terkirim'; } else a.innerHTML = Pages.waIcon(14) + ' Kirim';
+      });
+      var withNo = people.filter(function (x) { return waNum(x.phone); }).length;
+      UI.$('#remcount').textContent = c; UI.$('#rembar').style.width = (withNo ? Math.round(c / withNo * 100) : 0) + '%';
+    };
+    f.addEventListener('input', function () { draw(); });
+    UI.$$('[data-wa]').forEach(function (a) {
+      a.addEventListener('click', function () { sent[a.dataset.wa] = 1; try { sessionStorage.setItem(sentKey, JSON.stringify(sent)); } catch (e) { } setTimeout(draw, 50); });
+    });
+    UI.$('#remcopy').onclick = function () {
+      var nums = people.map(function (x) { return waNum(x.phone); }).filter(Boolean).join('\n');
+      if (!nums) return UI.toast('Belum ada nomor WhatsApp peserta.', 'error');
+      navigator.clipboard.writeText(nums).then(function () { UI.toast('Nomor disalin.'); });
+    };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var title = f.title.value.trim(), body = f.body.value.trim();
+      if (!title) return UI.toast('Isi judul pengingat.', 'error');
+      if (!people.length) return UI.toast('Belum ada peserta aktif.', 'error');
+      var at = null;
+      if (f.when.value === 'later') {
+        if (!f.at.value) return UI.toast('Pilih tanggal & jam kirim.', 'error');
+        at = new Date(f.at.value); if (isNaN(at) || at < new Date()) return UI.toast('Waktu kirim harus di masa depan.', 'error');
+      }
+      var btn = UI.$('#rempush'); btn.disabled = true;
+      var done = function (msg) { UI.toast(msg); DB.log('Mengirim pengingat "' + title + '" ke ' + people.length + ' peserta (' + k.name + ')', 'notify'); btn.disabled = false; };
+      if (DB.online) {
+        DB.rpc('lms_push_send', { p_user_ids: people.map(function (x) { return x.id; }), p_title: title, p_body: body, p_url: link, p_send_at: at ? at.toISOString() : null }).then(function (r) {
+          done(at ? 'Pengingat dijadwalkan untuk ' + r.queued + ' peserta.' : 'Terkirim ke ' + r.queued + ' peserta' + (r.devices ? ' (' + r.devices + ' punya notifikasi HP aktif).' : '. Belum ada peserta yang mengaktifkan notifikasi HP.'));
+        }).catch(function (err) { btn.disabled = false; UI.toast(err.message, 'error'); });
+      } else {
+        if (at) { btn.disabled = false; return UI.toast('Penjadwalan hanya tersedia di mode online (Supabase).', 'error'); }
+        people.forEach(function (x) { DB.notify(x.id, title + (body ? ' — ' + body : ''), link); });
+        done('Pengingat dikirim ke lonceng notifikasi ' + people.length + ' peserta.');
+      }
+    };
+    draw();
+  };
+
   function trainerNames(k) {
     var n = DB.classTrainers(k).map(function (id) { var x = DB.find('users', id); return x ? x.name : null; }).filter(Boolean);
     return n.length ? n.join(', ') : '-';
@@ -5518,10 +5685,98 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     App.render(UI.appLayout('<div class="card">' + logList(DB.all('logs').slice(0, 200)) + '</div>', { title: 'Log Aktivitas Sistem', subtitle: 'Catatan aktivitas penting untuk audit dan pemantauan' }));
   };
 
+  /* ---------- Pengaturan: Notifikasi Push ---------- */
+  Pages.pushSettings = function (tabsHTML) {
+    var s = DB.settings(), online = DB.online;
+    var ref = (DB.apiUrl || '').replace(/^https:\/\/([^.]+)\.supabase\.co.*$/, '$1');
+    var fnUrlGuess = /supabase\.co/.test(DB.apiUrl || '') ? 'https://' + ref + '.supabase.co/functions/v1/lms-push' : '';
+    var step = function (n, title, body, done) { return '<div class="card push-step' + (done ? ' done' : '') + '"><div class="ps-n">' + (done ? icon('check', 16) : n) + '</div><div class="ps-b"><h3>' + title + '</h3>' + body + '</div></div>'; };
+    var copyBox = function (id, val, secret) { return '<div class="copybox' + (secret ? ' secret' : '') + '"><code id="' + id + '">' + esc(val) + '</code><button type="button" class="btn btn-soft btn-xs" data-copy="' + id + '">' + icon('copy', 13) + ' Salin</button></div>'; };
+    var html = '<div class="notice">' + icon('bell', 16) + ' Notifikasi push mengirim <b>pengingat kelas otomatis</b> (H-1 & 1 jam sebelum sesi) dan <b>pesan dari admin/trainer</b> langsung ke HP/laptop peserta — meskipun website sedang tidak dibuka.</div>' + tabsHTML;
+    if (!online) {
+      App.render(UI.appLayout(html + '<div class="card">' + UI.empty('Fitur ini membutuhkan mode online (Supabase). Isi js/config.js terlebih dahulu.') + '</div>', { title: 'Pengaturan Website', subtitle: 'Notifikasi push ke perangkat' }));
+      return;
+    }
+    html += '<div id="pushStatus" class="push-stat card"><small class="muted">Memuat status…</small></div>' +
+      step(1, 'Buat kunci notifikasi (VAPID)', s.vapidPublic
+        ? '<p class="muted">Kunci publik sudah tersimpan. Kunci privat hanya ditampilkan sekali saat dibuat.</p>' + copyBox('vpub', s.vapidPublic) +
+          '<button class="btn btn-ghost btn-sm mt" id="vgen">' + icon('refresh', 14) + ' Buat ulang kunci</button><small class="muted d-block">Buat ulang hanya jika kunci privat hilang — semua peserta perlu menekan "Aktifkan" lagi.</small>'
+        : '<p class="muted">Klik tombol di bawah. Kunci dibuat di browser Anda dan tidak dikirim ke mana pun.</p><button class="btn btn-primary" id="vgen">' + icon('lock', 15) + ' Buat kunci sekarang</button>', !!s.vapidPublic) +
+      '<div id="vnew"></div>' +
+      step(2, 'Pasang fungsi pengirim di Supabase', '<ol class="steps-ol">' +
+        '<li>Buka <b>Supabase › Edge Functions › Deploy a new function › Via Editor</b>.</li>' +
+        '<li>Beri nama persis <code>lms-push</code>, hapus isi contoh, lalu tempel kode di bawah dan klik <b>Deploy</b>.</li>' +
+        '<li>Buka tab <b>Details</b> fungsi tersebut, matikan <b>Enforce JWT verification</b> (Verify JWT), lalu simpan.</li>' +
+        '<li>Buka <b>Edge Functions › Secrets</b>, tambahkan 4 secret: <code>VAPID_PUBLIC_KEY</code>, <code>VAPID_PRIVATE_KEY</code>, <code>VAPID_SUBJECT</code> (isi <code>mailto:' + esc(s.email || 'email@anda.id') + '</code>), dan <code>CRON_SECRET</code> (dari langkah 3).</li></ol>' +
+        '<details class="codebox"><summary>' + icon('file', 14) + ' Lihat / salin kode fungsi lms-push</summary>' + copyBox('fncode', window.PUSH_FN_CODE || '// kode tidak tersedia') + '</details>', false) +
+      step(3, 'Hubungkan website dengan fungsi', '<form id="pcf" class="form-grid" novalidate>' +
+        UI.fieldHTML({ name: 'url', label: 'URL fungsi', value: '', placeholder: fnUrlGuess || 'https://<project>.supabase.co/functions/v1/lms-push', full: true, help: 'Lihat di halaman fungsi lms-push (Endpoint URL).' }) +
+        '<div class="field full"><label>Kode rahasia (CRON_SECRET)</label><div class="row"><input id="csec" readonly placeholder="Klik Buat kode" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" id="cgen">Buat kode</button><button type="button" class="btn btn-soft btn-sm" data-copy="csec">' + icon('copy', 13) + '</button></div><small class="help">Simpan kode ini sebagai secret <b>CRON_SECRET</b> di Supabase. Kosongkan bila tidak ingin mengganti.</small></div>' +
+        UI.fieldHTML({ name: 'day', label: 'Kirim pengingat otomatis H-1 (24 jam sebelum sesi)', type: 'checkbox', value: true }) +
+        UI.fieldHTML({ name: 'hour', label: 'Kirim pengingat otomatis 1 jam sebelum sesi', type: 'checkbox', value: true }) +
+        '<div class="full"><button class="btn btn-primary">' + icon('check', 15) + ' Simpan & hubungkan</button></div></form>', false) +
+      step(4, 'Uji di perangkat Anda', Push.card() + '<button class="btn btn-ghost mt" id="ptest">' + icon('bell', 15) + ' Kirim notifikasi uji ke saya</button>', false);
+    App.render(UI.appLayout(html, { title: 'Pengaturan Website', subtitle: 'Notifikasi push ke perangkat' }));
+    Push.bindCard();
+    // salin
+    UI.$$('[data-copy]').forEach(function (b) {
+      b.onclick = function () {
+        var el = document.getElementById(b.dataset.copy), v = el.value != null && el.tagName === 'INPUT' ? el.value : el.textContent;
+        if (!v) return;
+        (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { UI.toast('Disalin.'); }).catch(function () {
+          var r = document.createRange(); r.selectNodeContents(el); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); UI.toast('Tekan Ctrl+C untuk menyalin.');
+        });
+      };
+    });
+    // status
+    var loadStatus = function () {
+      DB.rpc('lms_push_status').then(function (st) {
+        var f = UI.$('#pcf'); if (f) { if (st.fnUrl) f.url.value = st.fnUrl; else if (!f.url.value) f.url.value = fnUrlGuess; f.day.checked = st.remindDay !== false; f.hour.checked = st.remindHour !== false; }
+        var ok = st.configured && s.vapidPublic;
+        UI.$('#pushStatus').innerHTML = '<div class="row between"><div class="row"><span class="ps-dot ' + (ok ? 'on' : '') + '"></span><b>' + (ok ? 'Notifikasi push siap' : 'Belum lengkap') + '</b></div><button class="btn btn-ghost btn-xs" id="prf">' + icon('refresh', 13) + ' Muat ulang</button></div>' +
+          '<div class="ps-grid"><div><b>' + (st.users || 0) + '</b><small>peserta aktif notifikasi</small></div><div><b>' + (st.devices || 0) + '</b><small>perangkat</small></div><div><b>' + (st.sent24h || 0) + '</b><small>terkirim 24 jam</small></div><div><b>' + (st.pending || 0) + '</b><small>dalam antrean</small></div></div>' +
+          (st.cron === false ? '<small class="ps-warn">' + icon('alert', 13) + ' Jadwal otomatis (pg_cron) belum aktif — jalankan ulang supabase-setup.sql, atau aktifkan ekstensi pg_cron & pg_net di Database › Extensions.</small>' : '') +
+          ((st.errors || []).length ? '<details class="ps-err"><summary>Galat pengiriman terakhir</summary>' + st.errors.map(function (e) { return '<small>' + esc(e.title) + ': ' + esc(e.error || '') + '</small>'; }).join('') + '</details>' : '');
+        var r = UI.$('#prf'); if (r) r.onclick = loadStatus;
+      }).catch(function (err) { UI.$('#pushStatus').innerHTML = '<small class="err">' + esc(err.message) + '</small>'; });
+    };
+    loadStatus();
+    // langkah 1
+    UI.$('#vgen').onclick = function () {
+      var go = function () {
+        Push.makeVapid().then(function (k) {
+          DB.setSettings({ vapidPublic: k.publicKey });
+          UI.$('#vnew').innerHTML = '<div class="card push-keys"><h3>' + icon('lock', 16) + ' Simpan kunci ini sekarang</h3><p class="muted">Salin ke Supabase › Edge Functions › Secrets. Kunci privat <b>tidak akan ditampilkan lagi</b> dan jangan dibagikan ke siapa pun.</p>' +
+            '<label>VAPID_PUBLIC_KEY</label>' + copyBox('kpub', k.publicKey) + '<label>VAPID_PRIVATE_KEY (rahasia)</label>' + copyBox('kpriv', k.privateKey, true) + '</div>';
+          UI.$$('#vnew [data-copy]').forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(function () { UI.toast('Disalin.'); }); }; });
+          DB.log('Membuat kunci notifikasi push', 'system'); UI.toast('Kunci dibuat. Salin kunci privat sekarang.');
+        }).catch(function (err) { UI.toast('Gagal membuat kunci: ' + err.message, 'error'); });
+      };
+      if (s.vapidPublic) UI.confirm('Buat ulang kunci? Semua perangkat yang sudah aktif perlu mengaktifkan notifikasi lagi, dan secret di Supabase harus diganti.', go, 'Buat ulang'); else go();
+    };
+    // langkah 3
+    UI.$('#cgen').onclick = function () { UI.$('#csec').value = Push.randomSecret(24); };
+    UI.$('#pcf').onsubmit = function (e) {
+      e.preventDefault(); var f = e.target, url = f.url.value.trim();
+      if (url && !/^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\//.test(url)) return UI.toast('URL fungsi harus https://<project>.supabase.co/functions/v1/lms-push', 'error');
+      DB.rpc('lms_push_config', { p_url: url, p_secret: UI.$('#csec').value || null, p_day: f.day.checked, p_hour: f.hour.checked }).then(function () {
+        UI.toast('Pengaturan notifikasi disimpan.' + (UI.$('#csec').value ? ' Jangan lupa isi CRON_SECRET di Supabase.' : '')); loadStatus();
+      }).catch(function (err) { UI.toast(err.message, 'error'); });
+    };
+    // langkah 4
+    UI.$('#ptest').onclick = function () {
+      var b = this; b.disabled = true;
+      DB.rpc('lms_push_send', { p_user_ids: [me().id], p_title: 'Tes notifikasi ' + s.siteName, p_body: 'Berhasil! Notifikasi push sudah berjalan di perangkat ini.', p_url: '#/notifications', p_send_at: null }).then(function (r) {
+        UI.toast(r.devices ? 'Notifikasi uji dikirim — tunggu beberapa detik.' : 'Terkirim ke lonceng, tetapi perangkat Anda belum aktif. Klik "Aktifkan" dulu.', r.devices ? '' : 'error');
+        setTimeout(loadStatus, 4000);
+      }).catch(function (err) { UI.toast(err.message, 'error'); }).then(function () { b.disabled = false; });
+    };
+  };
+
   /* ---------- Pengaturan Website (khusus Admin) ---------- */
   Pages.adminSettings = function (params, q) {
     var tab = q.tab || 'identity', s = DB.settings();
-    var tabs = [['identity', 'Identitas & Logo'], ['contact', 'Kontak & Media Sosial'], ['profile', 'Profil Lembaga'], ['home', 'Beranda'], ['cert', 'Desain Sertifikat'], ['pay', 'Pembayaran'], ['system', 'Sistem & Data']];
+    var tabs = [['identity', 'Identitas & Logo'], ['contact', 'Kontak & Media Sosial'], ['profile', 'Profil Lembaga'], ['home', 'Beranda'], ['cert', 'Desain Sertifikat'], ['pay', 'Pembayaran'], ['push', 'Notifikasi Push'], ['system', 'Sistem & Data']];
     var F = {
       identity: [
         { name: 'siteName', label: 'Nama website', value: s.siteName, required: true },
@@ -5569,6 +5824,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         { name: 'certSigner', label: 'Jabatan penandatangan', value: s.certSigner }
       ]
     };
+    if (tab === 'push') {
+      return Pages.pushSettings('<div class="tabs">' + tabs.map(function (t) { return '<a class="tab ' + (tab === t[0] ? 'on' : '') + '" href="#/admin/settings?tab=' + t[0] + '">' + t[1] + '</a>'; }).join('') + '</div>');
+    }
     if (tab === 'cert') {
       return Pages.certEditor('<div class="notice">' + icon('lock', 16) + ' Halaman ini hanya dapat diakses oleh <b>Administrator System</b>.</div>' +
         '<div class="tabs">' + tabs.map(function (t) { return '<a class="tab ' + (tab === t[0] ? 'on' : '') + '" href="#/admin/settings?tab=' + t[0] + '">' + t[1] + '</a>'; }).join('') + '</div>');
@@ -6149,6 +6407,130 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 })();
 
   </script>
+  <script>/* push-fn.js */
+/* Kode Edge Function lms-push (ditampilkan di Pengaturan › Notifikasi Push) */
+window.PUSH_FN_CODE = "// =====================================================================\n//  InsanAsia LMS \u2013 Edge Function \"lms-push\"\n//  Mengirim notifikasi push (Web Push) ke HP/laptop peserta.\n//  Dipanggil otomatis tiap 5 menit oleh pg_cron (lihat supabase-setup.sql)\n//  dan langsung saat admin/trainer menekan \"Kirim sekarang\".\n//\n//  Secrets yang wajib diisi (Edge Functions \u203a Secrets):\n//    VAPID_PUBLIC_KEY   \u2013 dari menu Pengaturan Website \u203a Notifikasi Push\n//    VAPID_PRIVATE_KEY  \u2013 dari menu yang sama (RAHASIA, jangan dibagikan)\n//    VAPID_SUBJECT      \u2013 mailto:email-admin@domain-anda\n//    CRON_SECRET        \u2013 kode rahasia dari menu yang sama\n//  SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY sudah tersedia otomatis.\n//  Matikan \"Enforce JWT verification\" untuk fungsi ini.\n//  Tanpa library tambahan: enkripsi RFC 8291 (aes128gcm) + VAPID (RFC 8292)\n//  memakai WebCrypto bawaan.\n// =====================================================================\n\nconst enc = new TextEncoder();\n\nfunction b64uToBytes(s: string): Uint8Array {\n  s = s.replace(/-/g, \"+\").replace(/_/g, \"/\");\n  while (s.length % 4) s += \"=\";\n  const bin = atob(s);\n  const out = new Uint8Array(bin.length);\n  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);\n  return out;\n}\nfunction bytesToB64u(b: Uint8Array): string {\n  let s = \"\";\n  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);\n  return btoa(s).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\");\n}\nfunction concat(...parts: Uint8Array[]): Uint8Array {\n  const len = parts.reduce((n, p) => n + p.length, 0);\n  const out = new Uint8Array(len);\n  let o = 0;\n  for (const p of parts) { out.set(p, o); o += p.length; }\n  return out;\n}\nasync function hkdf(salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, len: number): Promise<Uint8Array> {\n  const key = await crypto.subtle.importKey(\"raw\", ikm, \"HKDF\", false, [\"deriveBits\"]);\n  const bits = await crypto.subtle.deriveBits({ name: \"HKDF\", hash: \"SHA-256\", salt, info }, key, len * 8);\n  return new Uint8Array(bits);\n}\n\n/** Enkripsi payload untuk satu langganan (RFC 8291, content-encoding aes128gcm). */\nexport async function encryptPayload(p256dh: string, auth: string, payload: Uint8Array): Promise<Uint8Array> {\n  const uaPublic = b64uToBytes(p256dh);\n  const authSecret = b64uToBytes(auth);\n  const as = await crypto.subtle.generateKey({ name: \"ECDH\", namedCurve: \"P-256\" }, true, [\"deriveBits\"]);\n  const asPublic = new Uint8Array(await crypto.subtle.exportKey(\"raw\", as.publicKey));\n  const uaKey = await crypto.subtle.importKey(\"raw\", uaPublic, { name: \"ECDH\", namedCurve: \"P-256\" }, false, []);\n  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: \"ECDH\", public: uaKey }, as.privateKey, 256));\n  const ikm = await hkdf(authSecret, ecdh, concat(enc.encode(\"WebPush: info\\0\"), uaPublic, asPublic), 32);\n  const salt = crypto.getRandomValues(new Uint8Array(16));\n  const cek = await hkdf(salt, ikm, enc.encode(\"Content-Encoding: aes128gcm\\0\"), 16);\n  const nonce = await hkdf(salt, ikm, enc.encode(\"Content-Encoding: nonce\\0\"), 12);\n  const key = await crypto.subtle.importKey(\"raw\", cek, \"AES-GCM\", false, [\"encrypt\"]);\n  const plain = concat(payload, new Uint8Array([2])); // 0x02 = penanda record terakhir\n  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: \"AES-GCM\", iv: nonce }, key, plain));\n  const header = new Uint8Array(16 + 4 + 1 + asPublic.length);\n  header.set(salt, 0);\n  new DataView(header.buffer).setUint32(16, 4096);\n  header[20] = asPublic.length;\n  header.set(asPublic, 21);\n  return concat(header, cipher);\n}\n\n/** Token VAPID (JWT ES256) untuk origin layanan push. */\nexport async function vapidAuth(endpoint: string, pub: string, priv: string, subject: string): Promise<string> {\n  const pubBytes = b64uToBytes(pub);\n  const jwk = { kty: \"EC\", crv: \"P-256\", d: priv, x: bytesToB64u(pubBytes.slice(1, 33)), y: bytesToB64u(pubBytes.slice(33, 65)), ext: true };\n  const key = await crypto.subtle.importKey(\"jwk\", jwk, { name: \"ECDSA\", namedCurve: \"P-256\" }, false, [\"sign\"]);\n  const aud = new URL(endpoint).origin;\n  const head = bytesToB64u(enc.encode(JSON.stringify({ typ: \"JWT\", alg: \"ES256\" })));\n  const body = bytesToB64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: subject })));\n  const sig = new Uint8Array(await crypto.subtle.sign({ name: \"ECDSA\", hash: \"SHA-256\" }, key, enc.encode(head + \".\" + body)));\n  return \"vapid t=\" + head + \".\" + body + \".\" + bytesToB64u(sig) + \", k=\" + pub;\n}\n\ntype Sub = { endpoint: string; p256dh: string; auth: string };\ntype Item = { id: number; title: string; body: string; url: string; tag: string; subs: Sub[] };\n\nasync function sendOne(sub: Sub, data: Uint8Array, env: Record<string, string>): Promise<{ ok: boolean; status: number; error?: string }> {\n  try {\n    const bodyBytes = await encryptPayload(sub.p256dh, sub.auth, data);\n    const res = await fetch(sub.endpoint, {\n      method: \"POST\",\n      headers: {\n        \"Content-Encoding\": \"aes128gcm\",\n        \"Content-Type\": \"application/octet-stream\",\n        \"TTL\": \"86400\",\n        \"Urgency\": \"high\",\n        \"Authorization\": await vapidAuth(sub.endpoint, env.pub, env.priv, env.subject),\n      },\n      body: bodyBytes,\n    });\n    const ok = res.status >= 200 && res.status < 300;\n    return { ok, status: res.status, error: ok ? undefined : (await res.text()).slice(0, 200) };\n  } catch (e) {\n    return { ok: false, status: 0, error: String(e).slice(0, 200) };\n  }\n}\n\nasync function rpc(fn: string, args: unknown) {\n  const url = Deno.env.get(\"SUPABASE_URL\") + \"/rest/v1/rpc/\" + fn;\n  const key = Deno.env.get(\"SUPABASE_SERVICE_ROLE_KEY\") ?? \"\";\n  const r = await fetch(url, { method: \"POST\", headers: { apikey: key, Authorization: \"Bearer \" + key, \"Content-Type\": \"application/json\" }, body: JSON.stringify(args) });\n  const t = await r.text();\n  if (!r.ok) throw new Error(fn + \": \" + r.status + \" \" + t);\n  return t ? JSON.parse(t) : null;\n}\n\nDeno.serve(async (req) => {\n  if (req.method === \"OPTIONS\") return new Response(null, { status: 204 });\n  const secret = Deno.env.get(\"CRON_SECRET\") ?? \"\";\n  if (!secret || req.headers.get(\"x-cron-secret\") !== secret) return new Response(\"forbidden\", { status: 403 });\n  const env = {\n    pub: Deno.env.get(\"VAPID_PUBLIC_KEY\") ?? \"\",\n    priv: Deno.env.get(\"VAPID_PRIVATE_KEY\") ?? \"\",\n    subject: Deno.env.get(\"VAPID_SUBJECT\") ?? \"mailto:admin@example.com\",\n  };\n  if (!env.pub || !env.priv) return new Response(\"VAPID keys belum diisi\", { status: 500 });\n\n  const items: Item[] = (await rpc(\"lms_push_claim\", { p_limit: 300 })) ?? [];\n  const results: unknown[] = [];\n  let sent = 0, failed = 0;\n  for (const it of items) {\n    const data = enc.encode(JSON.stringify({ title: it.title, body: it.body, url: it.url || \"#/notifications\", tag: it.tag || (\"ia-\" + it.id) }));\n    const dead: string[] = [];\n    let anyOk = false, lastErr = \"\";\n    for (const s of it.subs ?? []) {\n      const r = await sendOne(s, data, env);\n      if (r.ok) anyOk = true;\n      else {\n        lastErr = r.status + \" \" + (r.error ?? \"\");\n        if (r.status === 404 || r.status === 410) dead.push(s.endpoint);\n      }\n    }\n    if (anyOk) sent++; else failed++;\n    results.push({ id: it.id, ok: anyOk || (it.subs ?? []).length === 0, error: anyOk ? null : lastErr, dead });\n  }\n  if (results.length) await rpc(\"lms_push_done\", { p_results: results });\n  return new Response(JSON.stringify({ items: items.length, sent, failed }), { headers: { \"Content-Type\": \"application/json\" } });\n});\n";
+
+  </script>
+  <script>/* push.js */
+/* =====================================================================
+   InsanAsia LMS – Notifikasi push ke perangkat (Web Push)
+   ===================================================================== */
+(function () {
+  var esc = function (s) { return UI.esc(s); }, icon = function (n, s) { return UI.icon(n, s); };
+
+  function b64uToBytes(s) {
+    s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64u(b) {
+    var s = ''; b = new Uint8Array(b);
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function randomSecret(n) { return bytesToB64u(crypto.getRandomValues(new Uint8Array(n || 24))); }
+
+  var Push = {
+    supported: function () { return !!(window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); },
+    isIOS: function () { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); },
+    standalone: function () { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; },
+    key: function () { return (DB.settings() || {}).vapidPublic || ''; },
+    ready: function () { return !!(DB.online && Push.key()); },
+    reg: function () {
+      return navigator.serviceWorker.register('sw.js', { scope: './' }).then(function () { return navigator.serviceWorker.ready; });
+    },
+    current: function () {
+      if (!Push.supported()) return Promise.resolve(null);
+      return navigator.serviceWorker.getRegistration('./').then(function (r) { return r ? r.pushManager.getSubscription() : null; }).catch(function () { return null; });
+    },
+    /* Aktifkan notifikasi di perangkat ini */
+    enable: function () {
+      if (!Push.supported()) return Promise.reject(new Error(Push.isIOS() && !Push.standalone() ? 'Di iPhone/iPad, tambahkan website ini ke Layar Utama terlebih dahulu (tombol Bagikan › Tambah ke Layar Utama), lalu buka dari ikon tersebut.' : 'Browser ini belum mendukung notifikasi push. Gunakan Chrome, Edge, Firefox, atau Safari terbaru.'));
+      if (!DB.online) return Promise.reject(new Error('Notifikasi ke perangkat hanya tersedia saat website terhubung ke database online (Supabase).'));
+      if (!Push.key()) return Promise.reject(new Error('Admin belum mengaktifkan fitur notifikasi push.'));
+      return Notification.requestPermission().then(function (perm) {
+        if (perm !== 'granted') throw new Error('Izin notifikasi ditolak. Aktifkan lewat pengaturan situs di browser (ikon gembok di sebelah alamat web).');
+        return Push.reg();
+      }).then(function (reg) {
+        var appKey = b64uToBytes(Push.key());
+        return reg.pushManager.getSubscription().then(function (old) {
+          if (old && old.options && old.options.applicationServerKey && bytesToB64u(old.options.applicationServerKey) !== Push.key()) return old.unsubscribe().then(function () { return null; });
+          return old;
+        }).then(function (sub) { return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey }); });
+      }).then(function (sub) {
+        return DB.rpc('lms_push_subscribe', { p_sub: sub.toJSON(), p_ua: navigator.userAgent.slice(0, 180) }).then(function () {
+          try { localStorage.setItem('ia_push_on', '1'); } catch (e) { }
+          return sub;
+        });
+      });
+    },
+    disable: function () {
+      return Push.current().then(function (sub) {
+        if (!sub) return;
+        var ep = sub.endpoint;
+        return sub.unsubscribe().then(function () { return DB.online ? DB.rpc('lms_push_unsubscribe', { p_endpoint: ep }).catch(function () { }) : null; });
+      }).then(function () { try { localStorage.removeItem('ia_push_on'); } catch (e) { } });
+    },
+    /* Setelah login: pastikan langganan di perangkat ini tercatat di server */
+    resync: function () {
+      if (!Push.ready() || !Push.supported() || Notification.permission !== 'granted' || Push._synced) return;
+      Push._synced = true;
+      Push.current().then(function (sub) {
+        if (sub) DB.rpc('lms_push_subscribe', { p_sub: sub.toJSON(), p_ua: navigator.userAgent.slice(0, 180) }).catch(function () { });
+      });
+    },
+    /* Kartu "Notifikasi di perangkat ini" */
+    card: function (compact) {
+      return '<div class="card push-card' + (compact ? ' compact' : '') + '" id="pushCard"><div class="push-ic">' + icon('bell', 22) + '</div><div class="push-b"><b>Notifikasi di perangkat ini</b><small id="pushTxt">Memeriksa…</small></div><div class="push-act" id="pushAct"></div></div>';
+    },
+    bindCard: function (root) {
+      var card = (root || document).querySelector('#pushCard'); if (!card) return;
+      var txt = card.querySelector('#pushTxt'), act = card.querySelector('#pushAct');
+      var set = function (t, btn, cls) { txt.innerHTML = t; act.innerHTML = btn || ''; card.classList.remove('on', 'off', 'warn'); if (cls) card.classList.add(cls); };
+      var draw = function () {
+        if (!DB.online) return set('Pengingat tampil di lonceng notifikasi. Notifikasi ke HP aktif setelah website terhubung ke Supabase.', '', 'warn');
+        if (!Push.key()) return set('Fitur notifikasi ke HP belum diaktifkan admin. Pengingat tetap muncul di lonceng notifikasi.', '', 'warn');
+        if (!Push.supported()) {
+          if (Push.isIOS() && !Push.standalone()) return set('Di iPhone/iPad: ketuk <b>Bagikan</b> ' + icon('up', 13) + ' lalu <b>Tambah ke Layar Utama</b>, buka web dari ikon itu, lalu aktifkan notifikasi di sini.', '', 'warn');
+          return set('Browser ini belum mendukung notifikasi push. Coba Chrome/Edge/Firefox terbaru.', '', 'warn');
+        }
+        if (Notification.permission === 'denied') return set('Izin notifikasi diblokir di browser. Buka pengaturan situs (ikon gembok) › Notifikasi › Izinkan.', '', 'warn');
+        Push.current().then(function (sub) {
+          if (sub && Notification.permission === 'granted') set('Aktif — pengingat kelas akan masuk ke perangkat ini.', '<button class="btn btn-ghost btn-sm" data-push="off">Matikan</button>', 'on');
+          else set('Dapatkan pengingat jadwal kelas & info penting langsung di HP/laptop Anda.', '<button class="btn btn-primary btn-sm" data-push="on">' + icon('bell', 14) + ' Aktifkan</button>', 'off');
+        });
+      };
+      card.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-push]'); if (!b) return;
+        b.disabled = true; b.textContent = 'Memproses…';
+        (b.dataset.push === 'on' ? Push.enable() : Push.disable()).then(function () {
+          UI.toast(b.dataset.push === 'on' ? 'Notifikasi aktif di perangkat ini.' : 'Notifikasi dimatikan di perangkat ini.');
+          draw();
+        }).catch(function (err) { UI.toast(err.message || 'Gagal mengaktifkan notifikasi.', 'error'); draw(); });
+      });
+      draw();
+    },
+    b64u: bytesToB64u,
+    randomSecret: randomSecret,
+    /* Admin: buat pasangan kunci VAPID langsung di browser */
+    makeVapid: function () {
+      return crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']).then(function (k) {
+        return Promise.all([crypto.subtle.exportKey('raw', k.publicKey), crypto.subtle.exportKey('jwk', k.privateKey)]);
+      }).then(function (r) { return { publicKey: bytesToB64u(r[0]), privateKey: r[1].d }; });
+    }
+  };
+  window.Push = Push;
+
+  // Klik notifikasi saat web sudah terbuka → pindah ke halaman tujuan
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'open' && typeof e.data.url === 'string' && e.data.url.charAt(0) === '#') location.hash = e.data.url;
+  });
+})();
+
+  </script>
   <script>/* app.js */
 /* =========================================================
    Router & bootstrap
@@ -6206,6 +6588,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     ['/admin/certificates', function (p, q) { P.adminCertificates(p, q); }, ['admin']],
     ['/admin/cms', function (p, q) { P.adminCMS(p, q); }, ['admin']],
     ['/admin/ads', function (p, q) { P.adminAds(p, q); }, ['admin']],
+    ['/reminders', function (p, q) { P.reminders(p, q); }, ['admin', 'trainer', 'coach']],
     ['/admin/logs', function (p, q) { P.adminLogs(p, q); }, ['admin']],
     ['/admin/settings', function (p, q) { P.adminSettings(p, q); }, ['admin']]
   ];
@@ -6358,6 +6741,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       Motion.attach(root);
       UI.sidebarFx(root);
       UI.tabbarFx(root);
+      if (window.Push && Auth.user()) Push.resync();
       var s = DB.settings();
       document.title = s.siteName + ' – ' + s.tagline;
       var fav = document.getElementById('favicon');
