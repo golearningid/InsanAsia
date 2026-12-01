@@ -2232,6 +2232,55 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 @media (hover: none) { .ad-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ad-slide .ad-body > * { opacity: 1; translate: none; transition: none; } .ad-slide .ad-pic { transform: none; } }
 
+/* =========================================================
+   IKLAN v3 — poster menyesuaikan ukuran asli (otomatis)
+   ========================================================= */
+.ad-img { --ar: 1.7778; aspect-ratio: var(--ar); }
+.ad-pic { background-size: contain; }
+.ad-pic.crop { background-size: cover; }
+.ad-blur { opacity: .45; }
+/* kartu kecil (halaman Promo & admin): gambar setinggi rasio poster, tapi tidak terlalu tinggi */
+.ad-card:not(.big) .ad-img { max-height: 420px; width: 100%; }
+@media (min-width: 761px) {
+  .ad-card.big { display: flex; align-items: stretch; min-height: 0; }
+  .ad-card.big .ad-body { flex: 1 1 auto; min-width: 280px; }
+  .ad-card.big .ad-img { order: 2; flex: none; aspect-ratio: auto; height: clamp(280px, 30vw, 380px); width: min(calc(clamp(280px, 30vw, 380px) * var(--ar)), 60%); margin: 12px; border-radius: 20px; }
+}
+@media (max-width: 760px) {
+  .ad-card .ad-img { aspect-ratio: var(--ar); max-height: 72vh; width: auto; }
+}
+.ad-size { display: flex; align-items: center; gap: .3rem; margin-bottom: .5rem; color: #047857 !important; font-weight: 600; }
+.ad-live #adprev { max-width: none; }
+.ad-prev-big .ad-card { pointer-events: none; }
+.ad-prev-big .ad-card.big .ad-img { height: 220px; width: min(calc(220px * var(--ar)), 58%); }
+.ad-prev-big .ad-card.big .ad-body { padding: 1.3rem; min-width: 200px; }
+.ad-prev-big .ad-card.big h3 { font-size: 1.2rem; }
+
+/* =========================================================
+   IKLAN v4 — pinggiran poster lembut & membulat
+   ========================================================= */
+.ad-blur { display: none !important; }
+.ad-img { position: relative; isolation: isolate; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 7%, #fff), color-mix(in srgb, var(--ac) 14%, #F8F5FF));
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--ac) 18%, transparent), 0 2px 6px rgba(30, 16, 70, .06); }
+.ad-img::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.ad-pic { inset: 0; border-radius: inherit; background-size: cover; background-position: center; }
+.ad-pic:not(.crop) { background-size: contain; }
+.ad-img[data-src=""] .ad-pic, .ad-img[style*="--ar"] .ad-pic { background-size: cover; }
+.ad-img[data-src="measure"] .ad-pic { opacity: 0; }
+.ad-pic { transition: opacity .6s ease, transform 7s cubic-bezier(.2, .6, .2, 1); }
+/* kartu kecil: poster melayang dengan jarak & sudut bulat, bukan menempel kotak */
+.ad-card:not(.big) .ad-img { margin: 10px 10px 0; width: auto; }
+.ad-card:not(.big) .ad-body { padding-top: 1.1rem; }
+@media (min-width: 761px) { .ad-card.big .ad-img { border-radius: 22px; } }
+@media (max-width: 760px) { .ad-card .ad-img { margin: 10px 10px 0; border-radius: 20px; width: auto; } }
+.ad-card:hover .ad-img { box-shadow: 0 20px 44px color-mix(in srgb, var(--ac) 24%, transparent), 0 2px 6px rgba(30, 16, 70, .06); }
+.ad-card:not(.big) .ad-img { justify-self: center; max-width: calc(100% - 20px); }
+@media (max-width: 760px) { .ad-card .ad-img { justify-self: center; align-self: center; max-width: calc(100% - 20px); } .ad-card.big { display: grid; } }
+.ad-card:not(.big) .ad-img { max-height: none; width: min(calc(100% - 20px), calc(420px * var(--ar))); }
+@media (max-width: 760px) { .ad-card .ad-img, .ad-card.big .ad-img { max-height: none; width: min(calc(100% - 20px), calc(70vh * var(--ar))); height: auto; aspect-ratio: var(--ar); } }
+
   </style>
 </head>
 <body>
@@ -3707,7 +3756,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   function adVisual(a) {
     var p = a.targetType === 'program' ? DB.find('programs', a.programId) : null;
     var img = a.image || (p && p.thumbnail);
-    return img ? '<div class="ad-img"><i class="ad-blur" style="background-image:url(' + img + ')"></i><i class="ad-pic" style="background-image:url(' + img + ')"></i></div>'
+    var SH = { wide: 16 / 9, square: 1, portrait: 0.8 };
+    var ar = SH[a.imgShape] || (a.image ? a.imgRatio : 0) || 0;
+    return img ? '<div class="ad-img" data-src="' + (ar ? '' : 'measure') + '"' + (ar ? ' style="--ar:' + ar.toFixed(4) + '"' : '') + '><i class="ad-blur" style="background-image:url(' + img + ')"></i><i class="ad-pic' + (SH[a.imgShape] ? ' crop' : '') + '" style="background-image:url(' + img + ')"></i></div>'
       : '<div class="ad-img gen"><i class="ad-shape s1"></i><i class="ad-shape s2"></i><span>' + icon(a.targetType === 'wa' ? 'phone' : a.targetType === 'gform' ? 'task' : 'award', 42) + '</span></div>';
   }
   function adAttrs(a) {
@@ -3724,6 +3775,17 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       '<span class="ad-cta ' + (a.targetType === 'wa' ? 'wa' : '') + '">' + esc(a.cta || 'Lihat detail') + ' ' + adCtaIcon(a) + '</span></div></div></a>';
   }
   Pages.adCard = adCard;
+  /* Ukur poster yang belum punya rasio → tata letak menyesuaikan otomatis */
+  var arCache = {};
+  Pages.fitAdImages = function (root) {
+    UI.$$('.ad-img[data-src="measure"]', root || document).forEach(function (el) {
+      var pic = el.querySelector('.ad-pic'); if (!pic) return;
+      var url = (pic.style.backgroundImage || '').replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+      var set = function (r) { el.style.setProperty('--ar', r.toFixed(4)); el.dataset.src = ''; };
+      if (arCache[url]) return set(arCache[url]);
+      var im = new Image(); im.onload = function () { if (im.naturalWidth) { arCache[url] = im.naturalWidth / im.naturalHeight; set(arCache[url]); } }; im.src = url;
+    });
+  };
   /* Slider promo di beranda */
   function adSlider() {
     var list = DB.ads('slider'); if (!list.length) return '';
@@ -3762,6 +3824,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     setTimeout(function () {
       if (!/^#\/?$/.test(location.hash || '#/') || document.querySelector('.modal')) return;
       UI.modal({ title: 'Promo', size: 'ad', footer: false, body: '<div class="ad-pop">' + adCard(a, true) + '</div>' });
+      Pages.fitAdImages();
       var w = document.querySelector('.modal.ad'); if (w) w.addEventListener('click', function (e) { if (e.target.closest('[data-ad]')) setTimeout(UI.closeModal, 50); });
     }, 1800);
   }
@@ -3769,7 +3832,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     var list = DB.ads('page');
     var html = pageHero('Promo & Pendaftaran Pelatihan', 'Penawaran kelas terbaru dari ' + DB.settings().siteName + '. Klik promo untuk melihat detail atau langsung mendaftar.') +
       '<section class="section"><div class="container">' + (list.length ? '<div class="ad-grid">' + list.map(function (a, i) { return adCard(a, i === 0 && list.length > 2); }).join('') + '</div>' : UI.empty('Belum ada promo saat ini. Lihat semua program pelatihan kami.', '<a class="btn btn-primary" href="#/programs">Lihat Program</a>')) + '</div></section>';
-    App.render(UI.publicLayout(html, 'promo'));
+    App.render(UI.publicLayout(html, 'promo')); Pages.fitAdImages();
   };
 
   /* ---------- Pelatihan segera hadir + "Ingatkan saya" ---------- */
@@ -3896,7 +3959,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
           '</div></div></section>';
       })();
     App.render(UI.publicLayout(html, 'home'));
-    bindAdSlider(); adPopup(); Pages.bindCountdown();
+    bindAdSlider(); adPopup(); Pages.bindCountdown(); Pages.fitAdImages();
   };
 
   function articleCard(a) {
@@ -6103,7 +6166,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
           var amount = Number(String(v.price || '').replace(/[^\d]/g, ''));
           if (v.isFree === 'paid' && !amount) { UI.toast('Isi harga program berbayar (angka, contoh 150000).', 'error'); return false; }
           if (v.isFree === 'paid' && !qrisImg && !(p && p.payQris && !v.removeQris) && !DB.settings().payQris && !['payDana', 'payOvo', 'payGopay', 'payShopeepay', 'payLinkaja', 'payBankAccount'].some(function (k) { return DB.settings()[k]; })) UI.toast('Ingat: isi QRIS / nomor e-wallet di Pengaturan Website › Pembayaran.', 'info');
-          var patch = { title: v.title, categoryId: v.categoryId, trainerId: v.trainerId, level: v.level, duration: v.duration, summary: v.summary, description: v.description, objectives: v.objectives.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), status: v.status, isFree: v.isFree === 'free', price: v.isFree === 'paid' ? UI.rupiah(amount) : '', priceAmount: v.isFree === 'paid' ? amount : 0, payVerify: v.payVerify || 'auto', waGroup: v.waGroup || '', coTrainers: co, certTemplate: v.certTemplate || '', notice: v.notice || '', accessInfo: v.accessInfo || '', thumbRatio: v.thumbRatio || '16:9', thumbPos: v.thumbPos || 'center', gformLink: v.gformLink || '', gformLabel: v.gformLabel || 'Formulir Peserta', color: v.color, featured: v.featured };
+          var patch = { imgShape: v.imgShape || 'auto', title: v.title, categoryId: v.categoryId, trainerId: v.trainerId, level: v.level, duration: v.duration, summary: v.summary, description: v.description, objectives: v.objectives.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), status: v.status, isFree: v.isFree === 'free', price: v.isFree === 'paid' ? UI.rupiah(amount) : '', priceAmount: v.isFree === 'paid' ? amount : 0, payVerify: v.payVerify || 'auto', waGroup: v.waGroup || '', coTrainers: co, certTemplate: v.certTemplate || '', notice: v.notice || '', accessInfo: v.accessInfo || '', thumbRatio: v.thumbRatio || '16:9', thumbPos: v.thumbPos || 'center', gformLink: v.gformLink || '', gformLabel: v.gformLabel || 'Formulir Peserta', color: v.color, featured: v.featured };
           var oldP = Number(String(v.priceOld || '').replace(/[^\d]/g, '')) || 0;
           if (v.isFree === 'paid' && oldP && oldP <= amount) { UI.toast('Harga normal (dicoret) harus lebih besar dari harga promo.', 'error'); return false; }
           patch.priceOld = v.isFree === 'paid' && oldP ? oldP : null; patch.promoLabel = v.isFree === 'paid' ? (v.promoLabel || '').trim() : ''; patch.promoUntil = v.isFree === 'paid' ? (v.promoUntil || '') : '';
@@ -6270,7 +6333,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   };
   function adForm(a) {
     var progs = DB.all('programs').filter(function (p) { return p.status === 'published'; });
-    var s = DB.settings(), pendingImg = a ? a.image : null;
+    var s = DB.settings(), pendingImg = a ? a.image : null; var pendingRatio = a ? a.imgRatio || 0 : 0;
     UI.formModal({
       title: a ? 'Ubah Iklan' : 'Buat Iklan Baru', size: 'lg',
       fields: [
@@ -6284,7 +6347,8 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         { name: 'url', label: 'Link Google Form / link tujuan', type: 'url', value: a ? a.url : '', placeholder: 'https://forms.gle/…', full: true },
         { name: 'waNumber', label: 'Nomor WhatsApp pendaftaran', value: a ? a.waNumber : (s.whatsapp || ''), placeholder: '628123456789', help: 'Format 62…, tanpa spasi atau tanda +.' },
         { name: 'waText', label: 'Pesan otomatis WhatsApp', value: a ? a.waText : 'Halo admin, saya ingin mendaftar pelatihan ', full: true },
-        { name: 'image', label: 'Gambar / poster iklan (opsional)', type: 'file', accept: 'image/*', help: 'Disarankan rasio 16:9 atau 2:1. Jika kosong & tujuan pelatihan, thumbnail pelatihan dipakai.' },
+        { name: 'image', label: 'Gambar / poster iklan (opsional)', type: 'file', accept: 'image/*', full: true, help: 'Ukuran apa pun bisa — tata letak iklan menyesuaikan otomatis. Saran: 1600×900 (lebar), 1080×1080 (persegi), atau 1080×1350 (potret). Jika kosong & tujuan pelatihan, thumbnail pelatihan dipakai.' },
+        { name: 'imgShape', label: 'Bentuk poster', type: 'select', value: a ? a.imgShape || 'auto' : 'auto', options: [['auto', 'Otomatis — ikuti ukuran poster (disarankan)'], ['wide', 'Lebar 16:9 (dipotong rapi)'], ['square', 'Persegi 1:1 (dipotong rapi)'], ['portrait', 'Potret 4:5 (dipotong rapi)']], full: true },
         { name: 'removeImage', label: 'Hapus gambar saat ini', type: 'checkbox', value: false },
         { name: 'color', label: 'Warna aksen', type: 'color', value: a ? a.color : '#6D28D9' },
         { name: 'startDate', label: 'Mulai tayang (opsional)', type: 'date', value: a ? a.startDate : '' },
@@ -6298,17 +6362,21 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         var show = function (n, on) { var f = form.querySelector('[data-field="' + n + '"]'); if (f) f.hidden = !on; };
         var read = function () {
           var g = function (n) { var el = form.elements[n]; return el ? (el.type === 'checkbox' ? el.checked : el.value) : ''; };
-          return { id: 'prev', title: g('title') || 'Judul iklan', subtitle: g('subtitle'), badge: g('badge'), cta: g('cta') || 'Lihat detail', targetType: g('targetType'), programId: g('programId'), url: g('url'), waNumber: g('waNumber'), waText: g('waText'), color: g('color'), endDate: g('endDate'), image: g('removeImage') ? null : pendingImg, visible: true };
+          return { id: 'prev', imgShape: g('imgShape'), imgRatio: pendingRatio, title: g('title') || 'Judul iklan', subtitle: g('subtitle'), badge: g('badge'), cta: g('cta') || 'Lihat detail', targetType: g('targetType'), programId: g('programId'), url: g('url'), waNumber: g('waNumber'), waText: g('waText'), color: g('color'), endDate: g('endDate'), image: g('removeImage') ? null : pendingImg, visible: true };
         };
         var draw = function () {
           var t = form.elements.targetType.value;
           show('programId', t === 'program'); show('url', t === 'gform' || t === 'url'); show('waNumber', t === 'wa'); show('waText', t === 'wa');
           show('removeImage', !!(a && a.image));
           var lab = form.querySelector('[data-field="url"] label'); if (lab) lab.firstChild.textContent = t === 'gform' ? 'Link Google Form ' : 'Link tujuan ';
-          w.querySelector('#adprev').innerHTML = Pages.adCard(read()).replace(/<a /, '<div ').replace(/<\/a>$/, '</div>');
+          var info = pendingImg && pendingRatio ? '<small class="ad-size">' + icon('check', 12) + ' Poster terdeteksi ' + (pendingRatio > 1.25 ? 'lebar' : pendingRatio < 0.9 ? 'potret' : 'persegi') + ' (' + pendingRatio.toFixed(2) + ':1) — tata letak menyesuaikan otomatis.</small>' : '';
+          w.querySelector('#adprev').innerHTML = info + '<div class="ad-prev-big">' + Pages.adCard(read(), true).replace(/<a /, '<div ').replace(/<\/a>$/, '</div>') + '</div>';
+          Pages.fitAdImages(w);
         };
         form.addEventListener('input', draw); form.addEventListener('change', function (e) {
-          if (e.target.name === 'image' && e.target.files[0]) UI.readImage(e.target.files[0], 1600).then(function (img) { pendingImg = img; draw(); }).catch(function (err) { UI.toast(err.message, 'error'); });
+          if (e.target.name === 'image' && e.target.files[0]) UI.readImage(e.target.files[0], 1600).then(function (img) {
+            pendingImg = img; var im = new Image(); im.onload = function () { pendingRatio = im.naturalWidth / im.naturalHeight; draw(); }; im.src = img;
+          }).catch(function (err) { UI.toast(err.message, 'error'); });
           else draw();
         });
         draw();
@@ -6320,7 +6388,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         if (v.startDate && v.endDate && v.endDate < v.startDate) { UI.toast('Tanggal berakhir harus setelah tanggal mulai.', 'error'); return false; }
         return UI.readImage(v.image, 1600).then(function (img) {
           var patch = { title: v.title, subtitle: v.subtitle, badge: v.badge, cta: v.cta, targetType: v.targetType, programId: v.targetType === 'program' ? v.programId : '', url: v.url || '', waNumber: v.waNumber || '', waText: v.waText || '', color: v.color, startDate: v.startDate || '', endDate: v.endDate || '', slider: !!v.slider, popup: !!v.popup, page: !!v.page, visible: !!v.visible };
-          if (img) patch.image = img; else if (v.removeImage) patch.image = null;
+          if (img) { patch.image = img; patch.imgRatio = pendingRatio || 0; } else if (v.removeImage) { patch.image = null; patch.imgRatio = 0; }
           if (a) DB.update('ads', a.id, patch);
           else { patch.order = (DB.all('ads').length || 0) + 1; patch.createdAt = new Date().toISOString(); if (!('image' in patch)) patch.image = null; DB.insert('ads', patch); }
           DB.log((a ? 'Mengubah' : 'Membuat') + ' iklan: ' + v.title, 'content'); UI.toast('Iklan disimpan.'); App.refresh();
