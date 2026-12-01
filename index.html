@@ -2065,6 +2065,173 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 .pc-media:has(.pc-price.promo) .pc-cat { max-width: 38%; }
 @media (max-width: 760px) { .lh-act .btn { flex: 1 1 100%; } }
 
+/* =========================================================
+   PELATIHAN SEGERA HADIR + INGATKAN SAYA
+   ========================================================= */
+.soon-sec { padding-top: 1rem; }
+.soon-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.soon-card { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 26px; background: linear-gradient(180deg, #fff, #FDFBFF); border: 1px solid #EEE8FB;
+  box-shadow: 0 10px 28px rgba(76, 29, 149, .07); transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s; }
+.soon-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(76, 29, 149, .15); }
+.soon-media { position: relative; display: block; border-radius: 18px; overflow: hidden; }
+.soon-media .thumb { border-radius: 0; filter: saturate(.9); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.soon-card:hover .soon-media .thumb { transform: scale(1.05); }
+.soon-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 8, 40, .25), transparent 40%); pointer-events: none; }
+.soon-chip { position: absolute; z-index: 2; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: .4rem; padding: .32rem .7rem; border-radius: 99px; font-size: .68rem; font-weight: 900; letter-spacing: .08em; color: #fff;
+  background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 6px 16px rgba(234, 88, 12, .4); }
+.soon-chip i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: rcPulse 1.6s infinite; }
+.soon-body { display: flex; flex-direction: column; gap: .55rem; padding: 1rem .7rem .5rem; flex: 1; }
+.soon-cat { font-size: .74rem; font-weight: 700; color: #7C3AED; }
+.soon-body a { color: inherit; text-decoration: none; }
+.soon-body h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.soon-when { display: flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 600; color: #4A4362; }
+.soon-cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.soon-cd > div { text-align: center; padding: .45rem .2rem; border-radius: 12px; background: #F3EEFF; border: 1px solid #E9E0FD; }
+.soon-cd b { display: block; font-size: 1.15rem; color: #4C1D95; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.soon-cd small { font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.soon-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-top: auto; padding-top: .6rem; border-top: 1px dashed #ECE6F8; }
+.soon-price { font-size: .95rem; color: #4C1D95; }
+.btn-remind { color: #fff !important; border: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, #F59E0B, #EA580C) !important; box-shadow: 0 8px 20px rgba(234, 88, 12, .35); }
+.btn-remind:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(234, 88, 12, .45); }
+.btn-remind .ic { animation: bellRing 2.8s ease-in-out 1s infinite; transform-origin: 50% 10%; }
+.btn-reminded { color: #047857 !important; background: #ECFDF5 !important; border: 1px solid #A7F3D0 !important; }
+.pc-soon { position: absolute; z-index: 3; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border-radius: 99px; font-size: .7rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 6px 16px rgba(234, 88, 12, .4); }
+.pc-soon i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: rcPulse 1.6s infinite; }
+.soon-box { position: relative; display: flex; flex-direction: column; gap: .55rem; padding: 3rem 1.1rem 1.1rem; border-radius: 18px; background: linear-gradient(160deg, #FFF7ED, #F5F0FF); border: 1px solid #FED7AA; }
+.soon-box .soon-chip { left: 1.1rem; top: 1rem; }
+.soon-box b { font-size: 1.05rem; } .soon-box p { margin: 0; font-weight: 700; color: #4C1D95; }
+.soon-box .btn { width: 100%; justify-content: center; }
+.soon-hint { font-size: .76rem; text-align: center; }
+.remind-ok { text-align: center; }
+.remind-ok .push-ic { margin: 0 auto .8rem; width: 64px; height: 64px; border-radius: 20px; }
+.wait-card .list-item { border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { .btn-remind .ic, .soon-chip i, .pc-soon i { animation: none; } }
+
+/* =========================================================
+   VIDEO PELATIHAN
+   ========================================================= */
+.vthumb { --vc: #6D28D9; position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, var(--vc), #1E1240) center / cover; display: grid; place-items: center; isolation: isolate; }
+.vthumb::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, rgba(10, 5, 25, .55)); }
+.vthumb-t { position: absolute; left: .8rem; right: .8rem; top: .7rem; color: #fff; font-weight: 800; font-size: .85rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vplay { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #6D28D9; background: rgba(255, 255, 255, .92); box-shadow: 0 8px 22px rgba(0, 0, 0, .3); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .3s, color .3s; }
+.vplay .ic { margin-left: 2px; }
+.vdur { position: absolute; right: 8px; bottom: 8px; padding: .12rem .45rem; border-radius: 6px; font-size: .7rem; font-weight: 700; color: #fff; background: rgba(0, 0, 0, .7); }
+.vnum { position: absolute; left: 8px; bottom: 8px; min-width: 24px; height: 24px; padding: 0 .4rem; border-radius: 8px; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: #fff; background: rgba(124, 58, 237, .9); }
+.vthumb.seen::before { content: '✓ Ditonton'; position: absolute; left: 8px; top: 8px; z-index: 1; padding: .15rem .5rem; border-radius: 99px; font-size: .66rem; font-weight: 800; color: #fff; background: #10B981; }
+.vthumb.sm { width: 112px; flex: none; border-radius: 10px; }
+.vthumb.sm .vplay { width: 28px; height: 28px; } .vthumb.sm .vplay .ic { width: 12px; height: 12px; } .vthumb.sm .vthumb-t { display: none; } .vthumb.sm .vdur { font-size: .6rem; right: 4px; bottom: 4px; }
+.vthumb.xs { width: 72px; border-radius: 8px; } .vthumb.xs .vplay { width: 22px; height: 22px; } .vthumb.xs .vplay .ic { width: 10px; height: 10px; } .vthumb.xs .vthumb-t, .vthumb.xs .vdur { display: none; }
+/* strip di ruang kelas */
+.vstrip { margin: .2rem 0 1.4rem; padding: 1rem; border-radius: 20px; background: linear-gradient(160deg, #F7F3FF, #FFF); border: 1px solid #EEE8FB; }
+.vstrip-h { margin-bottom: .8rem; gap: .6rem; flex-wrap: wrap; }
+.vs-eye { color: #7C3AED !important; }
+.vstrip-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; }
+.vcard { display: flex; flex-direction: column; gap: .35rem; color: inherit; text-decoration: none !important; }
+.vcard b { font-size: .86rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vcard small { color: var(--muted); font-size: .74rem; }
+.vcard:hover .vplay, .vm-card:hover .vplay, .vitem:hover .vplay { transform: scale(1.12); background: #7C3AED; color: #fff; }
+/* teater */
+.vtheater { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.3rem; align-items: start; }
+.vback { display: inline-flex; align-items: center; gap: .3rem; margin-bottom: .7rem; font-size: .85rem; font-weight: 700; color: #6D28D9; text-decoration: none; }
+.vplayer-wrap { border-radius: 20px; overflow: hidden; background: #0E0820; box-shadow: 0 24px 50px rgba(30, 10, 70, .25); }
+.vplayer-wrap .embed { margin: 0; border-radius: 0; }
+.vplayer-wrap .embed video { width: 100%; height: 100%; background: #000; }
+.vinfo { padding: 1.1rem .2rem; }
+.vinfo h2 { margin: .6rem 0 .4rem; font-size: 1.45rem; }
+.vinfo p { color: var(--muted); }
+.vnav { margin-top: 1rem; flex-wrap: wrap; }
+.vlist { position: sticky; top: 90px; border-radius: 20px; background: #fff; border: 1px solid #EEE8FB; box-shadow: 0 10px 28px rgba(76, 29, 149, .07); overflow: hidden; }
+.vlist-h { padding: 1rem 1rem .8rem; border-bottom: 1px solid #F0EBFA; }
+.vlist-h b { display: block; } .vlist-h small { color: var(--muted); font-size: .8rem; }
+.vprog { height: 6px; margin-top: .5rem; border-radius: 99px; background: #EEE8FB; overflow: hidden; }
+.vprog i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8B5CF6, #10B981); }
+.vlist-items { max-height: calc(100vh - 230px); overflow: auto; padding: .4rem; }
+.vitem { display: flex; align-items: center; gap: .7rem; padding: .5rem; border-radius: 14px; color: inherit; text-decoration: none !important; transition: background .25s; }
+.vitem:hover { background: #F8F6FD; }
+.vitem.on { background: linear-gradient(90deg, rgba(167, 139, 250, .18), rgba(167, 139, 250, .04)); box-shadow: inset 3px 0 0 #7C3AED; }
+.vitem-b { flex: 1; min-width: 0; }
+.vitem-b small { display: block; color: var(--muted); font-size: .7rem; }
+.vitem-b b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.3; }
+.vcheck { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.vitem.seen .vcheck { background: #10B981; }
+.vitem.on .vcheck { background: #7C3AED; }
+@media (max-width: 980px) { .vtheater { grid-template-columns: 1fr; } .vlist { position: static; } .vlist-items { max-height: none; } }
+/* kelola video */
+.vm-top { margin-bottom: 1.1rem; display: flex; flex-direction: column; gap: .5rem; }
+.vm-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.vm-card { padding: .7rem !important; display: flex; flex-direction: column; gap: .7rem; }
+.vm-card.off { opacity: .65; }
+.vm-b { display: flex; flex-direction: column; gap: .35rem; padding: 0 .2rem .2rem; }
+.vm-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vm-act { gap: .3rem; flex-wrap: wrap; margin-top: .3rem; }
+.vm-prev { grid-column: 1 / -1; }
+.vm-prev .embed { margin-top: .4rem; max-width: 520px; }
+.vteaser-row { display: flex; gap: .4rem; margin-top: .5rem; }
+.vstrip-h .vs-eye { display: flex; margin-bottom: .2rem; }
+
+/* =========================================================
+   IKLAN v2 — warna lembut, transisi halus
+   ========================================================= */
+.ad-card { color: #1B1033; animation: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 9%, #fff) 0%, #fff 55%, color-mix(in srgb, var(--ac) 5%, #FFF7FB) 100%);
+  border: 1px solid color-mix(in srgb, var(--ac) 16%, #fff);
+  box-shadow: 0 1px 0 #fff inset, 0 18px 44px color-mix(in srgb, var(--ac) 13%, transparent), 0 2px 6px rgba(30, 16, 70, .04); }
+.ad-card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #fff inset, 0 26px 56px color-mix(in srgb, var(--ac) 20%, transparent), 0 2px 6px rgba(30, 16, 70, .05); }
+.ad-card::after { background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 40%, color-mix(in srgb, var(--ac) 20%, #fff)); }
+.ad-card h3 { color: #1B1033; }
+.ad-card p { color: #5E5776; }
+/* gambar: poster utuh di atas latar blur dari gambar yang sama (tidak terpotong kasar) */
+.ad-img { overflow: hidden; background: color-mix(in srgb, var(--ac) 10%, #fff); }
+.ad-img::after { display: none; }
+.ad-blur, .ad-pic { position: absolute; inset: 0; background-position: center; }
+.ad-blur { background-size: cover; filter: blur(22px) saturate(1.1); transform: scale(1.2); opacity: .55; }
+.ad-pic { background-size: contain; background-repeat: no-repeat; transition: transform 7s cubic-bezier(.2, .6, .2, 1); }
+.ad-card:hover .ad-img { transform: none; }
+.ad-card:hover .ad-pic { transform: scale(1.03); }
+.ad-img.gen { background: radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--ac) 22%, #fff), transparent 55%), linear-gradient(135deg, color-mix(in srgb, var(--ac) 14%, #fff), color-mix(in srgb, var(--ac) 28%, #fff)); }
+.ad-img.gen span { color: var(--ac); background: rgba(255, 255, 255, .75); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 14px 34px color-mix(in srgb, var(--ac) 22%, transparent); }
+.ad-shape { border-color: color-mix(in srgb, var(--ac) 25%, #fff); }
+.ad-shape.s2 { background: rgba(255, 255, 255, .45); }
+/* isi */
+.ad-body::before { content: ''; position: absolute; z-index: -1; width: 260px; height: 260px; left: -90px; top: -110px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--ac) 14%, transparent), transparent 70%); pointer-events: none; }
+.ad-badge { color: color-mix(in srgb, var(--ac) 85%, #000); background: color-mix(in srgb, var(--ac) 10%, #fff); border: 1px solid color-mix(in srgb, var(--ac) 20%, #fff); }
+.ad-price, .ad-until { color: #3B2F5C; background: #fff; border: 1px solid #EEE8FB; box-shadow: 0 2px 8px rgba(76, 29, 149, .05); }
+.ad-price.pz b { color: color-mix(in srgb, var(--ac) 80%, #000); }
+.ad-cta { color: #fff; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, var(--ac), color-mix(in srgb, var(--ac) 65%, #C084FC));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ac) 30%, transparent); transition: transform .45s cubic-bezier(.22, 1, .36, 1), gap .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s; }
+.ad-cta.wa { background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, #22C55E, #16A34A); box-shadow: 0 10px 24px rgba(22, 163, 74, .28); }
+.ad-card:hover .ad-cta { box-shadow: 0 14px 30px color-mix(in srgb, var(--ac) 38%, transparent); }
+@media (min-width: 761px) {
+  .ad-card.big { grid-template-columns: 1fr 1.1fr; min-height: 320px; }
+  .ad-card.big .ad-img { margin: 12px 12px 12px 0; border-radius: 20px; }
+  .ad-card.big .ad-img::after { display: none; }
+  .ad-card.big .ad-body { padding: 2.2rem 1.6rem 2rem 2.4rem; }
+}
+@media (max-width: 760px) { .ad-card .ad-img { margin: 10px 10px 0; border-radius: 18px; aspect-ratio: 16 / 10; } }
+
+/* slider: crossfade lembut + teks muncul berurutan */
+.ad-slider { border-radius: 28px; }
+.ad-slide { transform: none !important; transition: opacity .9s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .9s; }
+.ad-slide.on { transition: opacity .9s cubic-bezier(.4, 0, .2, 1), visibility 0s; }
+.ad-slide .ad-pic { transform: scale(1.05); transition: transform 6.5s cubic-bezier(.2, .6, .2, 1); }
+.ad-slide.on .ad-pic { transform: scale(1); }
+.ad-slide .ad-body > * { opacity: 0; translate: 0 12px; transition: opacity .6s ease, translate .8s cubic-bezier(.22, 1, .36, 1); }
+.ad-slide.on .ad-body > * { opacity: 1; translate: 0 0; }
+.ad-slide.on .ad-body > :nth-child(1) { transition-delay: .18s; } .ad-slide.on .ad-body > :nth-child(2) { transition-delay: .26s; }
+.ad-slide.on .ad-body > :nth-child(3) { transition-delay: .34s; } .ad-slide.on .ad-body > :nth-child(4) { transition-delay: .42s; }
+.ad-nav { width: 42px; height: 42px; color: #4C1D95; background: rgba(255, 255, 255, .82); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 8px 22px rgba(76, 29, 149, .14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .4s, transform .4s cubic-bezier(.22, 1, .36, 1), background .3s, color .3s; }
+.ad-nav.prev { left: 14px; } .ad-nav.next { right: 14px; }
+.ad-slider:hover .ad-nav, .ad-nav:focus-visible { opacity: 1; }
+.ad-nav:hover { background: #fff; color: #7C3AED; transform: scale(1.08); }
+.ad-dots { margin-top: 1.1rem; }
+.ad-dots button { width: 10px; height: 10px; background: #E6DEF8; transition: width .6s cubic-bezier(.22, 1, .36, 1), background .4s; }
+.ad-dots button.on { width: 42px; background: #EDE6FB; }
+.ad-dots button i { background: linear-gradient(90deg, #A78BFA, #C084FC); }
+@media (hover: none) { .ad-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ad-slide .ad-body > * { opacity: 1; translate: none; transition: none; } .ad-slide .ad-pic { transform: none; } }
+
   </style>
 </head>
 <body>
@@ -2180,8 +2347,8 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   }
   var CloudFiles = {
     put: function (blob, id) {
-      var im = /^image\/(\w+)/.exec(blob.type || '');
-      var ext = blob.type === 'application/pdf' ? '.pdf' : im ? '.' + im[1] : '';
+      var im = /^(?:image|video)\/(\w+)/.exec(blob.type || '');
+      var ext = blob.type === 'application/pdf' ? '.pdf' : blob.type === 'video/quicktime' ? '.mov' : im ? '.' + im[1] : '';
       id = id || uid('file') + ext;
       return fetch(API + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(id), {
         method: 'POST', headers: apiHeaders({ 'Content-Type': blob.type || 'application/octet-stream', 'x-upsert': 'false' }), body: blob
@@ -2307,6 +2474,14 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         description: 'Workshop praktis memetakan 9 blok Business Model Canvas, menguji asumsi, dan menyusun rencana aksi pengembangan usaha.',
         objectives: ['Memahami 9 blok Business Model Canvas', 'Memetakan model bisnis usaha sendiri', 'Menyusun rencana aksi pengembangan'],
         status: 'published', featured: true, trainerId: 'u_enp', thumbnail: null, color: '#8B5CF6', isFree: false, price: 'Rp150.000', priceAmount: 150000, payVerify: 'manual', payQris: null, waGroup: ''
+      },
+      {
+        id: 'p_foto', categoryId: 'c_dm', title: 'Foto Produk Pakai HP untuk UMKM', level: 'Pemula', duration: '3 modul • ±5 jam',
+        summary: 'Hasilkan foto produk yang menggoda pembeli hanya dengan HP dan cahaya alami.',
+        description: 'Kelas praktik memotret produk: tata cahaya rumahan, komposisi, latar sederhana, dan editing cepat di HP.',
+        objectives: ['Mengatur cahaya alami untuk foto produk', 'Menyusun komposisi & latar yang menjual', 'Mengedit foto cepat di HP'],
+        status: 'published', featured: false, trainerId: 'u_trn2', thumbnail: null, color: '#DB2777', isFree: false, price: 'Rp75.000', priceAmount: 75000, priceOld: 150000, promoLabel: 'Harga early bird',
+        payVerify: 'auto', payQris: null, waGroup: '', comingSoon: true, launchAt: daysFromNow(12, 9), soonNote: 'Kelas baru! Klik "Ingatkan saya" agar tidak ketinggalan pembukaan pendaftaran.'
       },
       {
         id: 'p_prod', categoryId: 'c_copy', title: 'Menulis Deskripsi Produk Marketplace', level: 'Pemula', duration: '2 modul • ±3 jam',
@@ -2491,7 +2666,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       settings: settings, users: users, categories: categories, programs: programs, classes: classes,
       modules: modules, lessons: lessons, assessments: assessments, enrollments: enrollments, progress: progress,
       attempts: attempts, submissions: submissions, certificates: certificates, payments: [], articles: articles,
-      testimonials: testimonials, faqs: faqs, announcements: announcements, ads: seedAds(),
+      testimonials: testimonials, faqs: faqs, announcements: announcements, ads: seedAds(), interests: [], videos: [], vwatch: [],
       notifications: [
         { id: uid('n'), userId: 'u_lrn', text: 'Selamat datang di InsanAsia LMS! Lanjutkan kelas Copywriting for UMKM Anda.', link: '#/my-learning', read: false, date: daysFromNow(-1) },
         { id: uid('n'), userId: 'u_lrn', text: 'Sesi live "Live Q&A: Rumus 4P" akan berlangsung 3 hari lagi.', link: '#/dashboard', read: false, date: daysFromNow(0) },
@@ -2513,7 +2688,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   /* ===== Mode online: muat, sinkronkan, inisialisasi ===== */
   var TOKEN = 'insanasia_lms_token';
   var COLLS = ['users', 'categories', 'programs', 'classes', 'modules', 'lessons', 'assessments', 'payments', 'enrollments', 'progress', 'attempts',
-    'submissions', 'certificates', 'articles', 'testimonials', 'faqs', 'announcements', 'notifications', 'logs', 'messages', 'ads'];
+    'submissions', 'certificates', 'articles', 'testimonials', 'faqs', 'announcements', 'notifications', 'logs', 'messages', 'ads', 'interests', 'videos', 'vwatch'];
   var snap = {}, meId = null, lastLoad = 0, syncTimer = null, syncing = null, stats = {};
   function getToken() { return sessionStorage.getItem(TOKEN) || localStorage.getItem(TOKEN); }
   function setToken(t, remember) { clearToken(); (remember ? localStorage : sessionStorage).setItem(TOKEN, t); }
@@ -2609,6 +2784,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     if (!data || !data.meta || data.meta.version !== 3) { data = seed(); save(); }
     if (!data.payments) data.payments = [];
     if (!data.ads) { data.ads = seedAds(); save(); }
+    if (!data.interests) data.interests = [];
+    if (!data.videos) data.videos = [];
+    if (!data.vwatch) data.vwatch = [];
     return Promise.resolve();
   }
   function save() {
@@ -2684,6 +2862,16 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     update: function (t, id, patch) { var o = DB.find(t, id); if (o) { Object.assign(o, patch); save(); } return o; },
     remove: function (t, id) { data[t] = data[t].filter(function (x) { return x.id !== id; }); save(); },
     settings: function () { return data.settings; },
+    /* --- Video pelatihan --- */
+    videosOf: function (pid, all) {
+      return (data.videos || []).filter(function (v) { return v.programId === pid && (all || v.visible !== false); })
+        .sort(function (a, b) { return (a.order || 999) - (b.order || 999) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')); });
+    },
+    watched: function (uid, vid) { return (data.vwatch || []).some(function (w) { return w.userId === uid && w.videoId === vid; }); },
+    /* --- Pelatihan "segera hadir" & pengingat peminat --- */
+    isSoon: function (p) { return !!(p && p.comingSoon && (!p.launchAt || new Date(p.launchAt) > new Date())); },
+    interestOf: function (uid, pid) { return (data.interests || []).filter(function (x) { return x.userId === uid && x.programId === pid; })[0] || null; },
+    interestCount: function (pid) { return (data.interests || []).filter(function (x) { return x.programId === pid; }).length; },
     /* --- Iklan / promo --- */
     adActive: function (a) {
       if (!a || !a.visible) return false;
@@ -3239,9 +3427,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   /* ---------- Layout aplikasi (setelah login) ---------- */
   var MENUS = {
     learner: [['#/dashboard', 'Dashboard', 'grid'], ['#/my-learning', 'Kelas Saya', 'book'], ['#/my-assessments', 'Kuis & Tugas', 'quiz'], ['#/results', 'Hasil Belajar', 'chart'], ['#/certificates', 'Sertifikat Saya', 'award'], ['#/programs', 'Jelajahi Program', 'search']],
-    trainer: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Progres Peserta', 'users'], ['#/schedule', 'Jadwal Mengajar', 'cal'], ['#/reminders', 'Pengingat Peserta', 'bell']],
+    trainer: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/manage/videos', 'Video Pelatihan', 'play'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Progres Peserta', 'users'], ['#/schedule', 'Jadwal Mengajar', 'cal'], ['#/reminders', 'Pengingat Peserta', 'bell']],
     coach: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Peserta & Progres', 'users'], ['#/payments', 'Pembayaran', 'wallet'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan', 'chart']],
-    admin: [['#/dashboard', 'Dashboard', 'grid'], ['#/admin/users', 'Pengguna & Role', 'users'], ['#/admin/programs', 'Program & Kategori', 'book'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/payments', 'Pembayaran', 'wallet'], ['#/admin/certificates', 'Sertifikat', 'award'], ['#/admin/cms', 'Konten Website', 'news'], ['#/admin/ads', 'Iklan & Promo', 'mega'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan & Analitik', 'chart'], ['#/admin/logs', 'Log Aktivitas', 'activity'], ['#/admin/settings', 'Pengaturan Website', 'cog']],
+    admin: [['#/dashboard', 'Dashboard', 'grid'], ['#/admin/users', 'Pengguna & Role', 'users'], ['#/admin/programs', 'Program & Kategori', 'book'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/manage/videos', 'Video Pelatihan', 'play'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/payments', 'Pembayaran', 'wallet'], ['#/admin/certificates', 'Sertifikat', 'award'], ['#/admin/cms', 'Konten Website', 'news'], ['#/admin/ads', 'Iklan & Promo', 'mega'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan & Analitik', 'chart'], ['#/admin/logs', 'Log Aktivitas', 'activity'], ['#/admin/settings', 'Pengaturan Website', 'cog']],
     executive: [['#/dashboard', 'Executive Dashboard', 'grid'], ['#/reports', 'Laporan Kinerja', 'chart']]
   };
   /* Sidebar: badge angka per menu (pembayaran menunggu, tugas belum dinilai) */
@@ -3502,7 +3690,8 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         (function () {
           var pr = UI.promoOf(p);
           return '<span class="pc-price ' + (paid ? 'paid' : 'free') + (pr ? ' promo' : '') + '">' + (pr ? '<s>' + esc(UI.rupiah(pr.old)) + '</s> ' : (paid ? icon('wallet', 12) + ' ' : '')) + esc(UI.priceLabel(p)) + '</span>' +
-            (pr ? '<span class="pc-disc"><b>-' + pr.pct + '%</b>' + (pr.label ? '<small>' + esc(pr.label) + '</small>' : '') + '</span>' : '');
+            (DB.isSoon(p) ? '<span class="pc-soon"><i></i>Segera hadir' + (p.launchAt ? ' · ' + esc(new Date(p.launchAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })) : '') + '</span>' :
+            pr ? '<span class="pc-disc"><b>-' + pr.pct + '%</b>' + (pr.label ? '<small>' + esc(pr.label) + '</small>' : '') + '</span>' : '');
         })() + '</div>' +
       '<div class="pc-body">' +
         '<div class="pc-tags"><span class="pc-lv">' + icon('chart', 12) + ' ' + esc(p.level || 'Semua level') + '</span>' + (p.featured ? '<span class="pc-hot">★ Unggulan</span>' : '') + '</div>' +
@@ -3518,8 +3707,8 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   function adVisual(a) {
     var p = a.targetType === 'program' ? DB.find('programs', a.programId) : null;
     var img = a.image || (p && p.thumbnail);
-    return img ? '<div class="ad-img" style="background-image:url(' + img + ')"></div>'
-      : '<div class="ad-img gen" style="--ac:' + esc(a.color || '#6D28D9') + '"><i class="ad-shape s1"></i><i class="ad-shape s2"></i><span>' + icon(a.targetType === 'wa' ? 'phone' : a.targetType === 'gform' ? 'task' : 'award', 46) + '</span></div>';
+    return img ? '<div class="ad-img"><i class="ad-blur" style="background-image:url(' + img + ')"></i><i class="ad-pic" style="background-image:url(' + img + ')"></i></div>'
+      : '<div class="ad-img gen"><i class="ad-shape s1"></i><i class="ad-shape s2"></i><span>' + icon(a.targetType === 'wa' ? 'phone' : a.targetType === 'gform' ? 'task' : 'award', 42) + '</span></div>';
   }
   function adAttrs(a) {
     var t = DB.adTarget(a);
@@ -3583,6 +3772,68 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     App.render(UI.publicLayout(html, 'promo'));
   };
 
+  /* ---------- Pelatihan segera hadir + "Ingatkan saya" ---------- */
+  function soonWhen(p) {
+    if (!p.launchAt) return 'Segera dibuka';
+    var d = new Date(p.launchAt);
+    return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+  }
+  function remindBtn(p, big) {
+    var u = Auth.user(), on = u && DB.interestOf(u.id, p.id);
+    return '<button type="button" class="btn ' + (on ? 'btn-reminded' : 'btn-remind') + (big ? ' btn-lg' : '') + '" data-remind="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      icon(on ? 'check' : 'bell', 16) + ' ' + (on ? 'Pengingat aktif' : 'Ingatkan saya') + '</button>';
+  }
+  Pages.remindBtn = remindBtn;
+  function soonCard(p) {
+    var cat = DB.find('categories', p.categoryId), pr = UI.promoOf(p);
+    return '<div class="soon-card">' +
+      '<a class="soon-media" href="#/program/' + esc(p.id) + '">' + UI.programThumb(p) + '<span class="soon-chip"><i></i>SEGERA HADIR</span></a>' +
+      '<div class="soon-body"><small class="soon-cat">' + esc(cat ? cat.name : '') + '</small><a href="#/program/' + esc(p.id) + '"><h3>' + esc(p.title) + '</h3></a>' +
+      '<div class="soon-when">' + icon('cal', 14) + ' Dibuka ' + esc(soonWhen(p)) + '</div>' +
+      (p.launchAt ? '<div class="soon-cd" data-cd="' + esc(p.launchAt) + '"><div><b data-u="d">00</b><small>hari</small></div><div><b data-u="h">00</b><small>jam</small></div><div><b data-u="m">00</b><small>mnt</small></div><div><b data-u="s">00</b><small>dtk</small></div></div>' : '') +
+      '<div class="soon-foot">' + (DB.isPaid(p) ? UI.priceHTML(p, 'soon-price') : '<span class="pz soon-price"><b>Gratis</b></span>') + remindBtn(p) + '</div></div></div>';
+  }
+  function soonSection() {
+    var list = pubPrograms().filter(DB.isSoon).sort(function (a, b) { return String(a.launchAt || '9').localeCompare(String(b.launchAt || '9')); });
+    if (!list.length) return '';
+    return '<section class="section soon-sec"><div class="container"><div class="sec-head row between" style="max-width:none"><div><div class="eyebrow">Segera hadir</div><h2>Pelatihan yang akan datang</h2><p>Klik <b>Ingatkan saya</b> — kami kabari lewat notifikasi saat pendaftaran dibuka.</p></div></div>' +
+      '<div class="soon-grid">' + list.slice(0, 4).map(soonCard).join('') + '</div></div></section>';
+  }
+  Pages.soonSection = soonSection;
+  /* Tekan "Ingatkan saya" */
+  Pages.toggleInterest = function (pid) {
+    var u = Auth.user(), p = DB.find('programs', pid); if (!p) return;
+    if (!u) {
+      try { sessionStorage.setItem('ia_pending_interest', pid); } catch (e) { }
+      UI.toast('Masuk atau buat akun gratis dulu — pengingat langsung aktif setelahnya.', 'info');
+      location.hash = '#/register'; return;
+    }
+    if (u.role !== 'learner') return UI.toast('Pengingat pelatihan hanya untuk akun peserta.', 'error');
+    var on = DB.interestOf(u.id, pid);
+    if (on) { DB.remove('interests', on.id); UI.toast('Pengingat untuk "' + p.title + '" dimatikan.'); App.refresh(); return; }
+    DB.insert('interests', { userId: u.id, programId: pid, createdAt: new Date().toISOString() });
+    DB.notify(u.id, 'Pengingat aktif: kami kabari saat "' + p.title + '" dibuka' + (p.launchAt ? ' (' + UI.fmtDate(p.launchAt, true) + ')' : '') + '.', '#/program/' + pid);
+    App.refresh();
+    var canPush = window.Push && Push.ready() && Push.supported() && Notification.permission !== 'denied';
+    Push.current && Push.current().then(function (sub) {
+      if (sub && Notification.permission === 'granted') return UI.toast('Pengingat aktif! Notifikasi akan masuk ke perangkat ini.');
+      UI.modal({
+        title: 'Pengingat aktif 🔔',
+        body: '<div class="remind-ok"><div class="push-ic">' + icon('bell', 26) + '</div><p>Kami akan mengabari Anda saat <b>' + esc(p.title) + '</b> dibuka' + (p.launchAt ? ' pada <b>' + esc(soonWhen(p)) + '</b>' : '') + ', dan sehari sebelumnya.</p>' +
+          (canPush ? '<p class="muted">Agar pengingat langsung masuk ke HP/laptop ini (bukan hanya di lonceng website), aktifkan notifikasi perangkat.</p>' : '<p class="muted">Pengingat akan muncul di lonceng notifikasi akun Anda.</p>') + '</div>',
+        footer: '<button class="btn btn-ghost" data-close>Nanti saja</button>' + (canPush ? '<button class="btn btn-primary" id="rpush">' + icon('bell', 15) + ' Aktifkan notifikasi HP</button>' : ''),
+        onOpen: function (w) {
+          var b = w.querySelector('#rpush'); if (!b) return;
+          b.onclick = function () { b.disabled = true; Push.enable().then(function () { UI.closeModal(); UI.toast('Notifikasi HP aktif.'); }).catch(function (err) { b.disabled = false; UI.toast(err.message, 'error'); }); };
+        }
+      });
+    });
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-remind]'); if (!b) return;
+    e.preventDefault(); Pages.toggleInterest(b.dataset.remind);
+  });
+
   /* ---------- Beranda ---------- */
   Pages.home = function () {
     var s = DB.settings();
@@ -3614,7 +3865,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         return '<a class="card hover cat-card" href="#/programs?cat=' + esc(c.id) + '"><div class="cat-ic">' + icon(catIcon(c.slug), 22) + '</div><h3>' + esc(c.name) + '</h3><p class="muted">' + esc(c.description) + '</p><small class="muted">' + n + ' program</small></a>';
       }).join('') + '</div></div></section>' +
 
-      adSlider() +
+      adSlider() + soonSection() +
       '<section class="section alt"><div class="container"><div class="row between sec-head" style="max-width:none"><div><div class="eyebrow">Program Unggulan</div><h2>Mulai dari program favorit peserta</h2></div><a href="#/programs" class="btn btn-ghost">Lihat semua program ' + icon('arrow', 16) + '</a></div>' +
       '<div class="cards">' + (featured.map(programCard).join('') || UI.empty('Belum ada program dipublikasikan.')) + '</div></div></section>' +
 
@@ -3645,7 +3896,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
           '</div></div></section>';
       })();
     App.render(UI.publicLayout(html, 'home'));
-    bindAdSlider(); adPopup();
+    bindAdSlider(); adPopup(); Pages.bindCountdown();
   };
 
   function articleCard(a) {
@@ -3721,6 +3972,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       (en && en.status === 'pending_payment' ? '<div class="notice warn mb">' + icon('clock', 16) + ' Bukti pembayaran Anda sedang diverifikasi admin.</div><a class="btn btn-primary" style="width:100%" href="#/learn/' + esc(p.id) + '">Lihat Status Pembayaran</a>' :
        en && en.status === 'payment_rejected' ? '<div class="notice mb" style="background:var(--red-bg);border-color:#F5C2BE">' + icon('x', 16) + ' Pembayaran ditolak. Silakan kirim ulang bukti pembayaran.</div><a class="btn btn-primary" style="width:100%" href="#/learn/' + esc(p.id) + '">Kirim Ulang Bukti</a>' :
        en ? '<div class="notice mb">' + icon('check', 16) + ' Anda sudah terdaftar di program ini.</div><a class="btn btn-primary" style="width:100%" href="#/learn/' + esc(p.id) + '">Masuk Ruang Kelas</a>' :
+       DB.isSoon(p) ? '<div class="soon-box"><span class="soon-chip"><i></i>SEGERA HADIR</span><b>Pendaftaran dibuka</b><p>' + esc(soonWhen(p)) + '</p>' +
+         (p.launchAt ? '<div class="soon-cd" data-cd="' + esc(p.launchAt) + '"><div><b data-u="d">00</b><small>hari</small></div><div><b data-u="h">00</b><small>jam</small></div><div><b data-u="m">00</b><small>mnt</small></div><div><b data-u="s">00</b><small>dtk</small></div></div>' : '') +
+         (p.soonNote ? '<small class="muted">' + esc(p.soonNote) + '</small>' : '') + remindBtn(p, true) + '<small class="muted soon-hint">Kami kabari lewat notifikasi saat dibuka & sehari sebelumnya.</small></div>' :
         '<h3>Jadwal & Pendaftaran</h3>' + batches) +
       '<dl class="kv mt"><dt>Level</dt><dd>' + esc(p.level) + '</dd><dt>Durasi</dt><dd>' + esc(p.duration) + '</dd><dt>Biaya</dt><dd>' + esc(UI.priceLabel(p)) + '</dd><dt>Sertifikat</dt><dd>E-sertifikat + kode verifikasi</dd></dl></div>';
 
@@ -3731,6 +3985,12 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       '<h2 class="mt2">Tentang program</h2><p>' + esc(p.description) + '</p>' +
       '<h2 class="mt2">Tujuan belajar</h2><ul class="objectives">' + (p.objectives || []).map(function (o) { return '<li>' + icon('check') + '<span>' + esc(o) + '</span></li>'; }).join('') + '</ul>' +
       Pages.resourcesTeaser(p, !!(u && u.role === 'learner' && DB.accessOf(u.id, p.id) === 'active')) +
+      (function () {
+        var vs = DB.videosOf(p.id); if (!vs.length) return '';
+        var has = !!(u && u.role === 'learner' && DB.accessOf(u.id, p.id) === 'active');
+        return '<div class="res-teaser vteaser">' + icon(has ? 'play' : 'lock', 20) + '<div class="grow"><b>' + vs.length + ' video pelatihan</b><small>' + (has ? 'Tonton kapan saja dari ruang kelas.' : 'Terbuka setelah Anda terdaftar' + (DB.isPaid(p) ? ' & pembayaran diterima.' : '.')) + '</small>' +
+          '<div class="vteaser-row">' + vs.slice(0, 4).map(function (v) { return Pages.videoThumb(v, '', ' xs'); }).join('') + '</div></div>' + (has ? '<a class="btn btn-primary btn-sm" href="#/videos/' + esc(p.id) + '">Tonton</a>' : '') + '</div>';
+      })() +
       '<h2 class="mt2">Kurikulum</h2><div class="curriculum">' + (mods.map(function (m) {
         var ls = DB.lessonsOf(m.id);
         var qa = assess.filter(function (a) { return a.moduleId === m.id; });
@@ -3747,7 +4007,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         }).join('') + '</div>';
       })() +
       '</div><aside>' + side + '</aside></div></section>';
-    App.render(UI.publicLayout(html, 'programs'));
+    App.render(UI.publicLayout(html, 'programs')); Pages.bindCountdown();
     UI.$$('[data-enroll]').forEach(function (b) { b.onclick = function () { Pages.enroll(p.id, b.dataset.enroll); }; });
   };
 
@@ -3756,6 +4016,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     if (!u) { UI.toast('Silakan masuk atau buat akun terlebih dahulu.', 'info'); location.hash = '#/login?next=' + encodeURIComponent('#/program/' + pid); return; }
     if (u.role !== 'learner') { UI.toast('Pendaftaran kelas hanya untuk akun Learner (peserta).', 'error'); return; }
     var k = DB.find('classes', kid), p = DB.find('programs', pid);
+    if (DB.isSoon(p)) return UI.toast('Pendaftaran belum dibuka. Tekan "Ingatkan saya" agar dikabari.', 'info');
     if (DB.enrollment(u.id, pid)) return location.hash = '#/learn/' + pid;
     if (enrolledCount(kid) >= k.capacity) return UI.toast('Kuota kelas sudah penuh.', 'error');
     if (DB.isPaid(p)) return Pages.payModal(p, k, null);
@@ -4254,7 +4515,11 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       (certs.length ? '<div class="list">' + certs.map(function (c) { var p = DB.find('programs', c.programId); return '<div class="list-item"><div class="li-ic">' + icon('award') + '</div><div class="li-b"><b>' + esc(p ? p.title : '') + '</b><small>' + esc(c.number) + '</small></div><a class="btn btn-soft btn-sm" href="#/certificate/' + esc(c.id) + '">Lihat</a></div>'; }).join('') + '</div>' : UI.empty('Selesaikan program untuk mendapatkan sertifikat.')) + '</div></div>' +
       (rec.length ? '<div><h3>Rekomendasi Program</h3><div class="cards">' + rec.map(Pages.programCard).join('') + '</div></div>' : '');
     var liveIds = ens.filter(function (e) { return DB.accessOf(u.id, e.programId) === 'active'; }).map(function (e) { return e.classId; });
-    html = Push.card(true) + Pages.liveHero(liveItems(liveIds), { compact: true, showProgram: true }) + html;
+    var waits = DB.where('interests', function (x) { return x.userId === u.id; }).map(function (x) { return DB.find('programs', x.programId); }).filter(function (pp) { return pp && DB.isSoon(pp); });
+    var waitHTML = waits.length ? '<div class="card wait-card"><div class="card-title"><h3>' + icon('bell', 18) + ' Pelatihan yang Anda tunggu</h3></div>' + waits.map(function (pp) {
+      return '<a class="list-item" href="#/program/' + esc(pp.id) + '"><div class="li-ic">' + icon('clock') + '</div><div class="li-b"><b>' + esc(pp.title) + '</b><small>' + (pp.launchAt ? 'Dibuka ' + UI.fmtDate(pp.launchAt, true) : 'Segera dibuka') + ' · pengingat aktif</small></div>' + icon('arrow', 16) + '</a>';
+    }).join('') + '</div>' : '';
+    html = Push.card(true) + Pages.liveHero(liveItems(liveIds), { compact: true, showProgram: true }) + waitHTML + html;
     App.render(UI.appLayout(html, { title: 'Dashboard Peserta', subtitle: UI.fmtDate(new Date().toISOString()) }));
     Push.bindCard(); Pages.bindCountdown();
   };
@@ -4411,6 +4676,83 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     if (d) d.onclick = function () { UI.openStoredFile(l.fileId, l.fileName, true); };
   }
   Pages.lessonBody = lessonBody; Pages.mountLessonFile = mountLessonFile;
+  Pages.embedVideo = embedVideo;
+  /* ---------- Video pelatihan: bantuan bersama ---------- */
+  function ytId(url) { var m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/); return m ? m[1] : ''; }
+  function videoThumb(v) {
+    if (v.thumb) return v.thumb;
+    var y = ytId(v.url); if (y) return 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg';
+    return '';
+  }
+  function videoSrcLabel(v) {
+    if (v.fileId) return 'Upload';
+    if (ytId(v.url)) return 'YouTube';
+    if (/drive\.google/.test(v.url || '')) return 'Google Drive';
+    if (/vimeo/.test(v.url || '')) return 'Vimeo';
+    return v.locked ? 'Terkunci' : 'Link';
+  }
+  function thumbHTML(v, n, extra) {
+    var t = videoThumb(v), p = DB.find('programs', v.programId) || {};
+    return '<div class="vthumb' + (extra || '') + '"' + (t ? ' style="background-image:url(' + esc(t) + ')"' : ' style="--vc:' + esc(p.color || '#6D28D9') + '"') + '>' +
+      (t ? '' : '<span class="vthumb-t">' + esc(v.title) + '</span>') + '<span class="vplay">' + icon('play', 18) + '</span>' +
+      (v.duration ? '<span class="vdur">' + esc(v.duration) + '</span>' : '') + (n ? '<span class="vnum">' + n + '</span>' : '') + '</div>';
+  }
+  Pages.videoThumb = thumbHTML; Pages.ytId = ytId; Pages.videoSrcLabel = videoSrcLabel;
+  /* pasang video unggahan ke elemen <video> */
+  Pages.mountVideoFile = function (el, fileId) {
+    if (!el || !fileId) return;
+    if (DB.Files.url) { el.src = DB.Files.url(fileId); return; }
+    DB.Files.get(fileId).then(function (b) { if (b) el.src = URL.createObjectURL(b); });
+  };
+  /* ---------- Video pelatihan untuk peserta ---------- */
+  function videoAccess(u, p) {
+    if (!u || !p) return false;
+    if (['admin', 'trainer', 'coach'].indexOf(u.role) > -1) return true;
+    return DB.accessOf(u.id, p.id) === 'active';
+  }
+  Pages.videoStrip = function (p) {
+    var vids = DB.videosOf(p.id); if (!vids.length) return '';
+    var u = me(), seen = vids.filter(function (v) { return DB.watched(u.id, v.id); }).length;
+    return '<div class="vstrip"><div class="row between vstrip-h"><div><div class="lh-eye vs-eye">' + icon('play', 13) + ' Video pelatihan</div><b>' + vids.length + ' video · ' + seen + ' sudah ditonton</b></div><a class="btn btn-primary btn-sm" href="#/videos/' + esc(p.id) + '">' + icon('play', 14) + ' Tonton semua</a></div>' +
+      '<div class="vstrip-row">' + vids.slice(0, 4).map(function (v, i) {
+        return '<a class="vcard" href="#/videos/' + esc(p.id) + '?v=' + esc(v.id) + '">' + thumbHTML(v, i + 1, DB.watched(u.id, v.id) ? ' seen' : '') + '<b>' + esc(v.title) + '</b>' + (v.chapter ? '<small>' + esc(v.chapter) + '</small>' : '') + '</a>';
+      }).join('') + '</div></div>';
+  };
+  Pages.videos = function (params, q) {
+    var u = me(), p = DB.find('programs', params.id);
+    if (!p) return Pages.notFound();
+    if (!videoAccess(u, p)) {
+      UI.toast(DB.enrollment(u.id, p.id) ? 'Video terbuka setelah pembayaran diterima.' : 'Daftar pelatihan ini dulu untuk menonton videonya.', 'info');
+      location.hash = DB.enrollment(u.id, p.id) ? '#/learn/' + p.id : '#/program/' + p.id; return;
+    }
+    var vids = DB.videosOf(p.id, ['admin', 'trainer', 'coach'].indexOf(u.role) > -1);
+    if (!vids.length) return App.render(UI.appLayout('<div class="card">' + UI.empty('Belum ada video untuk pelatihan ini.', '<a class="btn btn-ghost" href="#/learn/' + esc(p.id) + '">Kembali ke kelas</a>') + '</div>', { title: 'Video Pelatihan', subtitle: p.title }));
+    var cur = vids.filter(function (v) { return v.id === q.v; })[0] || vids.filter(function (v) { return !DB.watched(u.id, v.id); })[0] || vids[0];
+    var idx = vids.indexOf(cur), prev = vids[idx - 1], next = vids[idx + 1];
+    // tandai sudah ditonton
+    if (u.role === 'learner' && !DB.watched(u.id, cur.id)) DB.insert('vwatch', { userId: u.id, videoId: cur.id, programId: p.id, at: new Date().toISOString() });
+    var seen = vids.filter(function (v) { return DB.watched(u.id, v.id); }).length, pct = Math.round(seen / vids.length * 100);
+    var player = cur.locked ? '<div class="linkbox">' + icon('lock', 28) + '<div class="grow"><b>Video terkunci</b><br><small class="muted">Muat ulang halaman setelah akses Anda aktif.</small></div></div>'
+      : cur.fileId ? '<div class="embed"><video controls playsinline id="vplayer"' + (videoThumb(cur) ? ' poster="' + esc(videoThumb(cur)) + '"' : '') + '></video></div>' : Pages.embedVideo(cur.url);
+    var html = '<div class="vtheater"><div class="vmain">' +
+      '<a class="vback" href="#/learn/' + esc(p.id) + '">' + icon('chevronL', 14) + ' Kembali ke ruang kelas</a>' +
+      '<div class="vplayer-wrap">' + player + '</div>' +
+      '<div class="vinfo"><div class="row" style="gap:.4rem">' + (cur.chapter ? UI.badge(cur.chapter, 'purple') : '') + UI.badge('Video ' + (idx + 1) + ' dari ' + vids.length, 'gray') + (cur.duration ? UI.badge(cur.duration, 'gray') : '') + (cur.visible === false ? UI.badge('Disembunyikan', 'amber') : '') + '</div>' +
+      '<h2>' + esc(cur.title) + '</h2>' + (cur.desc ? '<p>' + esc(cur.desc) + '</p>' : '') +
+      '<div class="row vnav">' + (prev ? '<a class="btn btn-ghost" href="#/videos/' + esc(p.id) + '?v=' + esc(prev.id) + '">' + icon('chevronL', 15) + ' Sebelumnya</a>' : '') + '<span class="grow"></span>' +
+      (next ? '<a class="btn btn-primary" href="#/videos/' + esc(p.id) + '?v=' + esc(next.id) + '">Video berikutnya ' + icon('chevronR', 15) + '</a>' : '<a class="btn btn-primary" href="#/learn/' + esc(p.id) + '">' + icon('check', 15) + ' Selesai — kembali ke kelas</a>') + '</div></div></div>' +
+      '<aside class="vlist"><div class="vlist-h"><b>Daftar video</b><small>' + seen + ' / ' + vids.length + ' ditonton</small><div class="vprog"><i style="width:' + pct + '%"></i></div></div><div class="vlist-items">' +
+      vids.map(function (v, i) {
+        var on = v.id === cur.id, w = DB.watched(u.id, v.id);
+        return '<a class="vitem' + (on ? ' on' : '') + (w ? ' seen' : '') + '" href="#/videos/' + esc(p.id) + '?v=' + esc(v.id) + '"' + (on ? ' aria-current="true"' : '') + '>' + thumbHTML(v, '', ' sm') +
+          '<div class="vitem-b"><small>' + (v.chapter ? esc(v.chapter) + ' · ' : '') + 'Video ' + (i + 1) + '</small><b>' + esc(v.title) + '</b>' + (v.duration ? '<small>' + esc(v.duration) + '</small>' : '') + '</div>' +
+          '<span class="vcheck">' + (on ? icon('play', 13) : w ? icon('check', 13) : '') + '</span></a>';
+      }).join('') + '</div></aside></div>';
+    App.render(UI.appLayout(html, { title: 'Video Pelatihan', subtitle: p.title }));
+    if (cur.fileId) Pages.mountVideoFile(UI.$('#vplayer'), cur.fileId);
+    var on = UI.$('.vitem.on'); if (on && on.scrollIntoView && window.innerWidth > 980) on.scrollIntoView({ block: 'nearest' });
+  };
+
 
   function syllabus(p, u, curLid, preview) {
     var mods = DB.modulesOf(p.id), as = DB.assessmentsOf(p.id), allLes = DB.programLessons(p.id);
@@ -4461,6 +4803,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       var wa = DB.waLink(p, en.classId);
       var payPending = DB.isPaid(p) && DB.where('payments', function (x) { return x.userId === u.id && x.programId === p.id; }).slice(-1).some(function (x) { return x.status === 'pending'; });
       view = '<div class="viewer"><h2>' + esc(p.title) + '</h2><p class="muted">' + esc(k ? k.name + ' • ' + k.mode + ' • ' + (k.location || '') : '') + '</p>' +
+        Pages.videoStrip(p) +
         (payPending ? '<div class="notice mb" style="font-size:.88rem">' + icon('clock', 14) + ' Pembayaran Anda sedang dicek admin. Anda tetap bisa belajar seperti biasa.</div>' : '') +
         (function () {
           var gf = DB.formLink(p, en.classId);
@@ -4720,6 +5063,97 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     var pids = scopePrograms(u).map(function (p) { return p.id; });
     return DB.where('classes', function (k) { return DB.classTrainers(k).indexOf(u.id) > -1 || pids.indexOf(k.programId) > -1; });
   }
+  var thumbHTML = function (v, n, x) { return Pages.videoThumb(v, n, x); }, videoSrcLabel = function (v) { return Pages.videoSrcLabel(v); };
+  /* ---------- Kelola Video Pelatihan (Admin & Trainer) ---------- */
+  Pages.manageVideos = function (params, q) {
+    var u = me(), progs = scopePrograms(u);
+    if (!progs.length) return App.render(UI.appLayout('<div class="card">' + UI.empty('Belum ada program yang ditugaskan kepada Anda.') + '</div>', { title: 'Video Pelatihan' }));
+    var p = DB.find('programs', q.p) || progs[0]; if (progs.indexOf(p) === -1) p = progs[0];
+    var vids = DB.videosOf(p.id, true);
+    var html = '<div class="card flat vm-top"><div class="row"><label for="vpsel"><b>Program:</b></label><select id="vpsel" style="max-width:420px">' + progs.map(function (x) {
+        return '<option value="' + esc(x.id) + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.title) + ' (' + DB.videosOf(x.id, true).length + ' video)</option>';
+      }).join('') + '</select><span class="grow"></span><a class="btn btn-ghost btn-sm" href="#/videos/' + esc(p.id) + '">' + icon('eye', 14) + ' Lihat sebagai peserta</a></div>' +
+      '<small class="muted">' + icon('lock', 12) + ' Video hanya bisa ditonton peserta yang sudah terdaftar' + (DB.isPaid(p) ? ' & pembayarannya diterima' : '') + '. Pengunjung lain hanya melihat judul & gambar.</small></div>' +
+      (vids.length ? '<div class="vm-grid">' + vids.map(function (v, i) {
+        var hidden = v.visible === false, by = DB.find('users', v.createdBy);
+        return '<div class="card vm-card' + (hidden ? ' off' : '') + '">' + thumbHTML(v, i + 1) +
+          '<div class="vm-b"><div class="row" style="gap:.35rem">' + UI.badge(videoSrcLabel(v), 'purple') + (v.chapter ? UI.badge(v.chapter, 'gray') : '') + (hidden ? UI.badge('Disembunyikan', 'amber') : '') + '</div>' +
+          '<b>' + esc(v.title) + '</b>' + (v.desc ? '<small class="muted vm-desc">' + esc(v.desc) + '</small>' : '') +
+          '<small class="muted">' + (by ? 'Ditambahkan ' + esc(by.name) : '') + (v.createdAt ? ' · ' + UI.fmtDate(v.createdAt) : '') + '</small>' +
+          '<div class="row vm-act"><button class="btn btn-soft btn-xs" data-vedit="' + esc(v.id) + '">' + icon('edit', 13) + ' Ubah</button>' +
+          '<button class="btn btn-ghost btn-xs" data-vhide="' + esc(v.id) + '">' + (hidden ? 'Tampilkan' : 'Sembunyikan') + '</button>' +
+          '<button class="btn btn-ghost btn-xs" data-vmove="' + esc(v.id) + '|-1"' + (i ? '' : ' disabled') + ' aria-label="Naikkan">↑</button><button class="btn btn-ghost btn-xs" data-vmove="' + esc(v.id) + '|1"' + (i < vids.length - 1 ? '' : ' disabled') + ' aria-label="Turunkan">↓</button>' +
+          '<button class="btn btn-ghost btn-xs" data-vdel="' + esc(v.id) + '" aria-label="Hapus">' + icon('trash', 13) + '</button></div></div></div>';
+      }).join('') + '</div>' : '<div class="card">' + UI.empty('Belum ada video untuk program ini. Tambahkan video pembelajaran pertama Anda.', '<button class="btn btn-primary" data-vnew>' + icon('plus', 15) + ' Tambah Video</button>') + '</div>');
+    App.render(UI.appLayout(html, { title: 'Video Pelatihan', subtitle: p.title, actions: '<button class="btn btn-primary" data-vnew>' + icon('plus', 16) + ' Tambah Video</button>' }));
+    UI.$('#vpsel').onchange = function () { location.hash = '#/manage/videos?p=' + encodeURIComponent(this.value); };
+    UI.$$('[data-vnew]').forEach(function (b) { b.onclick = function () { videoForm(p, null); }; });
+    UI.$$('[data-vedit]').forEach(function (b) { b.onclick = function () { videoForm(p, DB.find('videos', b.dataset.vedit)); }; });
+    UI.$$('[data-vhide]').forEach(function (b) { b.onclick = function () { var v = DB.find('videos', b.dataset.vhide); DB.update('videos', v.id, { visible: v.visible === false }); App.refresh(); }; });
+    UI.$$('[data-vmove]').forEach(function (b) {
+      b.onclick = function () {
+        var parts = b.dataset.vmove.split('|'), j = vids.findIndex(function (x) { return x.id === parts[0]; }), k = j + (+parts[1]);
+        if (k < 0 || k >= vids.length) return;
+        var t = vids[j]; vids[j] = vids[k]; vids[k] = t;
+        vids.forEach(function (x, n) { DB.update('videos', x.id, { order: n + 1 }); }); App.refresh();
+      };
+    });
+    UI.$$('[data-vdel]').forEach(function (b) { b.onclick = function () { UI.confirm('Hapus video ini?', function () { DB.remove('videos', b.dataset.vdel); DB.log('Menghapus video pelatihan', 'content'); UI.toast('Video dihapus.'); App.refresh(); }, 'Hapus'); }; });
+  };
+  function videoForm(p, v) {
+    var pendingThumb = v ? v.thumb || null : null;
+    UI.formModal({
+      title: v ? 'Ubah Video' : 'Tambah Video Pelatihan', size: 'lg',
+      fields: [
+        { name: 'title', label: 'Judul video', value: v ? v.title : '', required: true, full: true, placeholder: 'contoh: Bab 1 – Mengenal Rumus AIDA' },
+        { name: 'chapter', label: 'Bab / kelompok (opsional)', value: v ? v.chapter || '' : '', placeholder: 'contoh: Modul 1' },
+        { name: 'duration', label: 'Durasi (opsional)', value: v ? v.duration || '' : '', placeholder: 'contoh: 12:30' },
+        { name: 'desc', label: 'Deskripsi singkat', type: 'textarea', rows: 3, value: v ? v.desc || '' : '', full: true, placeholder: 'Apa yang dipelajari di video ini…' },
+        { name: 'src', label: 'Sumber video', type: 'select', value: v && v.fileId ? 'upload' : 'link', options: [['link', 'Link (YouTube, Google Drive, Vimeo, link .mp4)'], ['upload', 'Upload file video (maks. 50 MB)']], full: true },
+        { name: 'url', label: 'Link video', type: 'url', value: v ? v.url || '' : '', placeholder: 'https://youtu.be/…', full: true, help: 'Saran: unggah ke YouTube sebagai "Tidak publik (Unlisted)" lalu tempel link-nya di sini.', show: function (x) { return x.src === 'link'; } },
+        { name: 'file', label: 'File video (.mp4 / .webm)', type: 'file', accept: 'video/mp4,video/webm,video/quicktime', current: v && v.fileId ? v.fileName || 'video tersimpan' : '', full: true, help: 'Maksimal 50 MB. Untuk video panjang, gunakan link YouTube/Drive.', show: function (x) { return x.src === 'upload'; } },
+        { name: 'thumb', label: 'Gambar sampul (opsional)', type: 'file', accept: 'image/*', help: 'Jika kosong & memakai YouTube, sampul diambil otomatis dari YouTube.' },
+        { name: 'visible', label: 'Tampilkan ke peserta', type: 'checkbox', value: v ? v.visible !== false : true },
+        { name: 'notify', label: 'Kabari peserta (notifikasi)', type: 'checkbox', value: !v },
+        { name: 'prev', type: 'html', html: '<div class="vm-prev" id="vmprev"></div>' }
+      ],
+      onOpen: function (w, form) {
+        var draw = function () {
+          var box = w.querySelector('#vmprev'), url = form.elements.url.value.trim();
+          if (form.elements.src.value === 'link' && /^https:\/\//.test(url)) box.innerHTML = '<small class="muted">Pratinjau</small>' + Pages.embedVideo(url);
+          else box.innerHTML = '';
+        };
+        form.addEventListener('change', draw); form.elements.url.addEventListener('input', function () { clearTimeout(draw.t); draw.t = setTimeout(draw, 500); });
+        draw();
+      },
+      onSubmit: function (x) {
+        var useUp = x.src === 'upload';
+        if (!useUp && !/^https:\/\//i.test(x.url || '')) { UI.toast('Isi link video yang diawali https://', 'error'); return false; }
+        if (useUp && !(x.file || (v && v.fileId))) { UI.toast('Pilih file video untuk diunggah.', 'error'); return false; }
+        if (x.file && !/^video\//.test(x.file.type) && !/\.(mp4|webm|mov)$/i.test(x.file.name)) { UI.toast('File harus berupa video (.mp4/.webm).', 'error'); return false; }
+        UI.toast(x.file ? 'Mengunggah video… mohon tunggu.' : 'Menyimpan…', 'info');
+        return Promise.all([useUp && x.file ? UI.storeFile(x.file, { maxMB: 50 }) : Promise.resolve(null), UI.readImage(x.thumb, 1280, 'image/jpeg')]).then(function (r) {
+          var st = r[0], img = r[1];
+          var patch = { title: x.title.trim(), chapter: (x.chapter || '').trim(), duration: (x.duration || '').trim(), desc: (x.desc || '').trim(), visible: !!x.visible };
+          if (useUp) { patch.url = ''; if (st) { patch.fileId = st.id; patch.fileName = st.name; } }
+          else { patch.url = x.url.trim(); patch.fileId = null; patch.fileName = ''; }
+          if (img) patch.thumb = img; else if (!v) patch.thumb = pendingThumb;
+          var saved;
+          if (v) { DB.update('videos', v.id, patch); saved = v; }
+          else { patch.programId = p.id; patch.order = DB.videosOf(p.id, true).length + 1; patch.createdBy = me().id; patch.createdAt = new Date().toISOString(); saved = DB.insert('videos', patch); }
+          if (x.notify && patch.visible) {
+            var ids = DB.where('enrollments', function (e) { return e.programId === p.id && e.status === 'active'; }).map(function (e) { return e.userId; });
+            var t = 'Video baru: ' + patch.title, link = '#/videos/' + p.id + '?v=' + (saved && saved.id || '');
+            if (DB.online && ids.length) DB.rpc('lms_push_send', { p_user_ids: ids, p_title: t, p_body: p.title, p_url: link, p_send_at: null }).catch(function () { });
+            else ids.forEach(function (id) { DB.notify(id, t + ' — ' + p.title, link); });
+          }
+          DB.log((v ? 'Mengubah' : 'Menambah') + ' video "' + patch.title + '" (' + p.title + ')', 'content');
+          UI.toast('Video disimpan.'); App.refresh();
+        }).catch(function (err) { UI.toast(err.message || 'Gagal menyimpan video.', 'error'); return false; });
+      }
+    });
+  }
+
   /* ---------- Pengingat: notifikasi push + WhatsApp ---------- */
   function waNum(p) { p = String(p || '').replace(/[^0-9]/g, ''); if (!p) return ''; if (p.charAt(0) === '0') p = '62' + p.slice(1); else if (p.charAt(0) === '8') p = '62' + p; return p.length >= 10 ? p : ''; }
   function fmtWIB(iso) { try { return new Date(iso).toLocaleString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
@@ -5542,7 +5976,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     }
     html += '<div class="cards">' + DB.all('programs').map(function (p) {
       var cat = DB.find('categories', p.categoryId), n = DB.where('enrollments', function (e) { return e.programId === p.id; }).length;
-      return '<div class="card pcard">' + UI.programThumb(p) + '<div class="pc-body"><div class="row">' + UI.statusBadge(p.status) + (p.featured ? UI.badge('Unggulan', 'dark') : '') + UI.badge(UI.priceLabel(p), p.isFree === false ? 'amber' : 'green') + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(cat ? cat.name : '') + ' • ' + esc(p.level) + ' • ' + n + ' peserta</p>' + trainerLine(p) +
+      return '<div class="card pcard">' + UI.programThumb(p) + '<div class="pc-body"><div class="row">' + UI.statusBadge(p.status) + (DB.isSoon(p) ? UI.badge('Segera hadir · ' + DB.interestCount(p.id) + ' peminat', 'amber') : '') + (p.featured ? UI.badge('Unggulan', 'dark') : '') + UI.badge(UI.priceLabel(p), p.isFree === false ? 'amber' : 'green') + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(cat ? cat.name : '') + ' • ' + esc(p.level) + ' • ' + n + ' peserta</p>' + trainerLine(p) +
         '<div class="row mt"><button class="btn btn-soft btn-xs" data-ep="' + esc(p.id) + '">' + icon('edit', 13) + ' Ubah</button><a class="btn btn-ghost btn-xs" href="#/manage/content/' + esc(p.id) + '">' + icon('layers', 13) + ' Materi</a><a class="btn btn-ghost btn-xs" href="#/program/' + esc(p.id) + '">' + icon('eye', 13) + ' Lihat</a><button class="btn btn-ghost btn-xs" data-dp="' + esc(p.id) + '" aria-label="Hapus">' + icon('trash', 13) + '</button></div></div></div>';
     }).join('') + '</div>';
     App.render(UI.appLayout(html, { title: 'Program & Kategori', actions: '<button class="btn btn-primary" id="addp">' + icon('plus', 16) + ' Tambah Program</button>' }));
@@ -5603,6 +6037,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         { name: 'status', label: 'Status', type: 'select', value: p ? p.status : 'draft', options: [['draft', 'Draft'], ['published', 'Published'], ['closed', 'Pendaftaran ditutup'], ['ongoing', 'Berlangsung'], ['completed', 'Selesai']] },
         { name: 'isFree', label: 'Biaya', type: 'select', value: p && p.isFree === false ? 'paid' : 'free', options: [['free', 'Gratis'], ['paid', 'Berbayar']] },
         { name: 'price', label: 'Harga (Rp)', value: p ? (p.priceAmount || String(p.price || '').replace(/[^\d]/g, '')) : '', placeholder: 'contoh: 150000', required: true, help: 'Angka saja. Peserta wajib membayar & diverifikasi sebelum bisa masuk kelas.', show: function (v) { return v.isFree === 'paid'; } },
+        { name: 'soon', label: 'Status pendaftaran', type: 'select', value: p && p.comingSoon ? 'soon' : 'open', options: [['open', 'Dibuka — peserta bisa mendaftar'], ['soon', 'Segera hadir — tampil di beranda + tombol "Ingatkan saya"']], full: true },
+        { name: 'launchAt', label: 'Pendaftaran dibuka pada', type: 'datetime-local', value: p && p.launchAt ? UI.toLocalInput(p.launchAt) : '', help: 'Saat waktu ini tiba, pendaftaran terbuka otomatis & peminat mendapat notifikasi. Kosongkan untuk membuka manual.', show: function (v) { return v.soon === 'soon'; } },
+        { name: 'soonNote', label: 'Teks teaser (opsional)', value: p ? p.soonNote || '' : '', placeholder: 'contoh: Kuota terbatas 30 peserta!', full: true, show: function (v) { return v.soon === 'soon'; } },
         { name: 'priceOld', label: 'Harga normal sebelum diskon (opsional)', value: p && p.priceOld ? String(p.priceOld) : '', placeholder: 'contoh: 100000', help: 'Jika diisi & lebih besar dari harga, tampil dicoret: Rp100.000 → Rp20.000 (-80%).', show: function (v) { return v.isFree === 'paid'; } },
         { name: 'promoLabel', label: 'Nama promo (opsional)', value: p ? p.promoLabel || '' : '', placeholder: 'contoh: Promo Akhir Tahun', show: function (v) { return v.isFree === 'paid'; } },
         { name: 'promoUntil', label: 'Promo berakhir (opsional)', type: 'date', value: p ? p.promoUntil || '' : '', help: 'Setelah tanggal ini, harga coret otomatis hilang.', show: function (v) { return v.isFree === 'paid'; } },
@@ -5670,6 +6107,9 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
           var oldP = Number(String(v.priceOld || '').replace(/[^\d]/g, '')) || 0;
           if (v.isFree === 'paid' && oldP && oldP <= amount) { UI.toast('Harga normal (dicoret) harus lebih besar dari harga promo.', 'error'); return false; }
           patch.priceOld = v.isFree === 'paid' && oldP ? oldP : null; patch.promoLabel = v.isFree === 'paid' ? (v.promoLabel || '').trim() : ''; patch.promoUntil = v.isFree === 'paid' ? (v.promoUntil || '') : '';
+          var wasSoon = p ? DB.isSoon(p) : false;
+          patch.comingSoon = v.soon === 'soon'; patch.launchAt = v.soon === 'soon' && v.launchAt ? new Date(v.launchAt).toISOString() : ''; patch.soonNote = v.soon === 'soon' ? (v.soonNote || '').trim() : '';
+          if (p && wasSoon && !DB.isSoon(Object.assign({}, p, patch))) notifyInterested(p, v.title);
           patch.resources = resources;
           patch.resCount = { video: resources.filter(function (r) { return r.kind === 'video'; }).length, pdf: resources.filter(function (r) { return r.kind === 'pdf'; }).length };
           if (img) patch.thumbnail = img; else if (v.removeThumb) patch.thumbnail = null;
@@ -5776,6 +6216,15 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
     UI.$$('[data-vis]').forEach(function (b) { b.onclick = function () { var x = DB.find(tab, b.dataset.vis); if (tab === 'articles') x.status = x.status === 'published' ? 'draft' : 'published'; else x.visible = !x.visible; DB.save(); App.refresh(); }; });
   };
 
+  /* Kabari peminat saat pelatihan "segera hadir" dibuka */
+  function notifyInterested(p, title) {
+    var ids = DB.where('interests', function (x) { return x.programId === p.id && !x.notified; }).map(function (x) { x.notified = true; return x.userId; });
+    if (!ids.length) return;
+    var t = 'Pendaftaran dibuka: ' + title, b = 'Daftar sekarang sebelum kuota penuh!';
+    if (DB.online) DB.rpc('lms_push_send', { p_user_ids: ids, p_title: t, p_body: b, p_url: '#/program/' + p.id, p_send_at: null }).catch(function () { });
+    else ids.forEach(function (id) { DB.notify(id, t + ' — ' + b, '#/program/' + p.id); });
+    DB.save(); UI.toast(ids.length + ' peminat diberi tahu bahwa pendaftaran dibuka.');
+  }
   /* ---------- Iklan & Promo (khusus Admin) ---------- */
   var AD_TYPES = [['program', 'Halaman pelatihan di LMS'], ['gform', 'Google Form pendaftaran'], ['wa', 'WhatsApp pendaftaran'], ['url', 'Link lain']];
   function adStatus(a) {
@@ -6774,6 +7223,8 @@ window.PUSH_FN_CODE = "// ======================================================
     ['/certificates', function (p, q) { P.myCertificates(p, q); }, ['learner']],
 
     ['/manage/content', function (p, q) { P.manageContent(p, q); }, STAFF],
+    ['/manage/videos', function (p, q) { P.manageVideos(p, q); }, ['admin', 'trainer']],
+    ['/videos/:id', function (p, q) { P.videos(p, q); }, ['learner', 'admin', 'trainer', 'coach']],
     ['/manage/content/:pid', function (p, q) { P.manageContent(p, q); }, STAFF],
     ['/manage/assessment/:id', function (p, q) { P.editQuestions(p, q); }, STAFF],
     ['/preview/:pid', function (p, q) { P.previewProgram(p, q); }, STAFF.concat(['executive'])],
@@ -6943,6 +7394,15 @@ window.PUSH_FN_CODE = "// ======================================================
       UI.sidebarFx(root);
       UI.tabbarFx(root);
       if (window.Push && Auth.user()) Push.resync();
+      var cu = Auth.user();
+      if (cu && cu.role === 'learner') {
+        var pend = null; try { pend = sessionStorage.getItem('ia_pending_interest'); sessionStorage.removeItem('ia_pending_interest'); } catch (e) { }
+        if (pend && DB.find('programs', pend) && !DB.interestOf(cu.id, pend)) setTimeout(function () { location.hash = '#/program/' + pend; setTimeout(function () { Pages.toggleInterest(pend); }, 600); }, 300);
+        if (!DB.online) DB.where('interests', function (x) { return x.userId === cu.id && !x.notified; }).forEach(function (x) {
+          var pp = DB.find('programs', x.programId);
+          if (pp && !DB.isSoon(pp)) { x.notified = true; DB.notify(cu.id, 'Pendaftaran dibuka: ' + pp.title + ' — daftar sekarang sebelum kuota penuh!', '#/program/' + pp.id); DB.save(); }
+        });
+      }
       var s = DB.settings();
       document.title = s.siteName + ' – ' + s.tagline;
       var fav = document.getElementById('favicon');
