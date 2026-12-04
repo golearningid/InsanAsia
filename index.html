@@ -2476,6 +2476,36 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
   .mainnav .nl-short { display: none; }
 }
 
+/* ===== Video panduan pengguna (beranda) ===== */
+.gd-sec { padding-top: 3.2rem; }
+.gd-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.6rem; align-items: center; }
+.gd-copy h2 { margin: .3rem 0 .6rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; }
+.gd-copy p { color: var(--muted); margin: 0 0 1rem; }
+.gd-steps { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; gap: .45rem; }
+.gd-steps li { display: flex; align-items: center; gap: .55rem; font-weight: 600; color: #3B2F5C; }
+.gd-steps li span { width: 26px; height: 26px; flex: none; border-radius: 9px; display: grid; place-items: center; font-size: .78rem; font-weight: 800; color: #fff; background: var(--grad); }
+.gd-steps li .ic { color: var(--p); }
+.gd-player { position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #0E0922; padding: 0; box-shadow: 0 30px 70px rgba(76, 29, 149, .28), 0 0 0 1px rgba(124, 58, 237, .18); }
+.gd-player video, .gd-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; background: #0E0922; }
+.gd-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .5rem; padding-bottom: 12%; border: 0; cursor: pointer; color: #fff;
+  background: linear-gradient(180deg, transparent 40%, rgba(14, 9, 34, .55)); transition: opacity .35s ease; }
+.gd-play span { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #8B5CF6, #C026D3); box-shadow: 0 14px 34px rgba(192, 38, 211, .45), 0 0 0 10px rgba(255, 255, 255, .14); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.gd-play span .ic { margin-left: 4px; }
+.gd-play b { font-size: .95rem; letter-spacing: .01em; text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.gd-play:hover span { transform: scale(1.07); }
+.gd-play.hide { opacity: 0; pointer-events: none; }
+@media (max-width: 860px) { .gd-grid { grid-template-columns: 1fr; gap: 1.4rem; } .gd-player { order: -1; border-radius: 18px; } .gd-play span { width: 62px; height: 62px; } }
+.gd-play { justify-content: center; padding: 0 1.5rem; gap: .7rem; overflow: hidden; text-align: center;
+  background: radial-gradient(90% 80% at 85% 0%, rgba(192, 38, 211, .45), transparent 60%), radial-gradient(80% 90% at 0% 100%, rgba(124, 58, 237, .55), transparent 60%), #120A2E; }
+.gd-play small { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border-radius: 99px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: #E9D5FF; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); position: relative; }
+.gd-play strong { font-size: clamp(1.3rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; position: relative; }
+.gd-play span, .gd-play b { position: relative; }
+.gd-play b { font-size: .88rem; color: #DDD6FE; font-weight: 600; }
+.gd-orb { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); }
+.gd-orb.o1 { width: 60%; aspect-ratio: 1; right: -18%; top: -35%; } .gd-orb.o2 { width: 40%; aspect-ratio: 1; left: -12%; bottom: -30%; background: rgba(255, 255, 255, .04); }
+.gd-player { clip-path: inset(0 round 24px); isolation: isolate; }
+@media (max-width: 860px) { .gd-player { clip-path: inset(0 round 18px); } .gd-play { gap: .45rem; } .gd-play strong { font-size: 1.15rem; } .gd-play small { font-size: .62rem; } .gd-play b { display: none; } }
+
   </style>
 </head>
 <body>
@@ -4173,7 +4203,7 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       '<div class="hero-cta"><a href="#/programs" class="btn btn-white btn-lg">Jelajahi Pelatihan ' + icon('arrow', 16) + '</a>' +
       (s.allowRegistration !== false && !Auth.user() ? '<a href="#/register" class="btn btn-glass btn-lg">Daftar Gratis</a>' : '') + '</div>' +
       '<div class="hero-meta"><span><b>' + progs.length + '</b> program</span><i></i><span><b>' + learners + '+</b> peserta</span><i></i><span><b>' + certs + '</b> sertifikat terbit</span></div>' +
-      '</div></section>' +
+      '</div></section>' + guideSection(s) +
 
       '<section class="section"><div class="container"><div class="sec-head"><div class="eyebrow">Kategori</div><h2>Pilih bidang yang ingin Anda kuasai</h2><p>Program disusun bertahap, dimulai dari keterampilan yang paling dibutuhkan pelaku UMKM.</p></div>' +
       '<div class="cards c4">' + cats.map(function (c) {
@@ -4471,6 +4501,32 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
       }).catch(function (e) { b.disabled = false; b.textContent = 'Coba Lagi'; UI.$('#ierr').textContent = e.message; });
     };
   };
+
+  /* ---------- Video panduan pengguna (beranda) ---------- */
+  function guideSection(s) {
+    if (s.guideShow === false) return '';
+    var src = String(s.guideVideo == null ? 'panduan.mp4' : s.guideVideo).trim(); if (!src) return '';
+    var yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+    var safe = yt ? '' : (/^(https:\/\/|[\w.\/-]+\.(mp4|webm)$)/i.test(src) ? src : '');
+    if (!yt && !safe) return '';
+    var steps = [['user', 'Daftar akun'], ['book', 'Pilih program'], ['wallet', 'Bayar & unggah bukti'], ['play', 'Belajar & kuis'], ['award', 'Dapat sertifikat']];
+    var player = yt ? '<iframe src="https://www.youtube.com/embed/' + esc(yt[1]) + '?rel=0" title="Video panduan" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>'
+      : '<video id="guidevid" playsinline preload="metadata" src="' + esc(safe) + '"></video><button type="button" class="gd-play" id="gdplay" aria-label="Putar video panduan"><i class="gd-orb o1"></i><i class="gd-orb o2"></i><small>' + icon('play', 12) + ' VIDEO PANDUAN · ±2 MENIT</small><strong>Cara Menggunakan<br>' + esc(s.siteName) + '</strong><span>' + icon('play', 30) + '</span><b>Putar panduan</b></button>';
+    return '<section class="section gd-sec" id="guide-sec"><div class="container gd-grid"><div class="gd-copy"><div class="eyebrow">Panduan Pengguna</div><h2>' + esc(s.guideTitle || 'Baru di sini? Tonton panduan 2 menit') + '</h2>' +
+      '<p>Lihat cara memakai ' + esc(s.siteName) + ' dari awal: daftar akun, memilih pelatihan, membayar, belajar, sampai mendapatkan sertifikat.</p>' +
+      '<ol class="gd-steps">' + steps.map(function (x, i) { return '<li><span>' + (i + 1) + '</span>' + icon(x[0], 16) + ' ' + x[1] + '</li>'; }).join('') + '</ol>' +
+      '<a href="#/help" class="btn btn-ghost">' + icon('help', 16) + ' Pertanyaan umum</a></div>' +
+      '<div class="gd-player' + (yt ? ' yt' : '') + '">' + player + '</div></div></section>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#gdplay'); if (!b) return;
+    var v = document.getElementById('guidevid'); if (!v) return;
+    b.classList.add('hide'); v.controls = true; try { v.currentTime = 0; } catch (x) { } var pr = v.play(); if (pr && pr.catch) pr.catch(function () { });
+  });
+  document.addEventListener('error', function (e) {
+    if (e.target && e.target.id === 'guidevid') { var sec = document.getElementById('guide-sec'); if (sec) sec.remove(); }
+  }, true);
+  document.addEventListener('play', function (e) { if (e.target && e.target.id === 'guidevid') { var b = document.getElementById('gdplay'); if (b) b.classList.add('hide'); } }, true);
 
   Pages.notFound = function () {
     App.render(UI.publicLayout('<section class="section"><div class="container center"><h1>404</h1><p class="muted">Halaman tidak ditemukan atau Anda tidak memiliki akses.</p><a href="#/" class="btn btn-primary">Kembali ke Beranda</a></div></section>', ''));
@@ -6783,7 +6839,10 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
         { name: 'heroTitle', label: 'Headline beranda', value: s.heroTitle, required: true, full: true, help: 'Beri tanda bintang pada kata yang ingin bergaya huruf miring elegan, contoh: Tingkatkan *Skill*, Wujudkan Peluang. Tanpa tanda bintang, kata kedua otomatis dibuat miring.' },
         { name: 'heroDesc', label: 'Deskripsi hero', type: 'textarea', rows: 3, value: s.heroDesc },
         { name: 'heroImage', label: 'Gambar latar hero (opsional, menggantikan latar pita animasi)', type: 'file', accept: 'image/*', full: true },
-        { name: 'removeHero', label: 'Hapus gambar hero', type: 'checkbox', value: false }
+        { name: 'removeHero', label: 'Hapus gambar hero', type: 'checkbox', value: false },
+        { name: 'guideShow', label: 'Tampilkan video panduan di beranda', type: 'checkbox', value: s.guideShow !== false },
+        { name: 'guideVideo', label: 'Video panduan (nama file atau link YouTube)', value: s.guideVideo == null ? 'panduan.mp4' : s.guideVideo, full: true, help: 'Unggah file panduan.mp4 ke GitHub (sejajar index.html) lalu biarkan terisi panduan.mp4 — atau tempel link YouTube.' },
+        { name: 'guideTitle', label: 'Judul bagian video panduan', value: s.guideTitle || 'Baru di sini? Tonton panduan 2 menit', full: true }
       ],
       pay: [
         { name: 'payHolder', label: 'Nama penerima (atas nama)', value: s.payHolder, full: true, help: 'Ditampilkan ke peserta agar yakin transfer ke akun yang benar.' },
