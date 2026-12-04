@@ -2337,68 +2337,123 @@ a.pcard.pc2:hover .pc-media::before, a.pcard.ac2:hover .pc-media::before { trans
 .cx-mid-seal .cx-seal-wrap.sm { position: absolute; left: 50%; bottom: calc(100% - 3.2em); transform: translateX(-50%); margin: 0; z-index: 0; opacity: .95; }
 .cx-mid-seal .cx-sign { padding-top: 0; }
 
-
 /* =========================================================
-   PERBAIKAN POPUP & MODAL DI HP (iOS / Android / Windows)
-   - popup tidak lagi meluber keluar layar
-   - isi popup bisa digulir, tombol tutup & tombol daftar selalu terlihat
-   - tinggi mengikuti layar yang benar-benar terlihat (dvh) + area aman (notch)
+   TOKO DIGITAL — e-book & kelas komunitas
    ========================================================= */
-.modal-wrap { overscroll-behavior: contain; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
-.modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 0; }
-.modal-body { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-html:has(body.no-scroll) { overflow: hidden; }
-
-/* popup iklan: bingkai tetap, isi di dalamnya yang bergulir */
-.modal.ad { display: flex; flex-direction: column; overflow: visible; width: min(820px, 100%); }
-.modal.ad .modal-body { flex: 1 1 auto; min-height: 0; max-height: none; overflow-x: hidden; overflow-y: auto; border-radius: 26px;
-  scrollbar-width: thin; scrollbar-color: rgba(124, 58, 237, .35) transparent; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
-.modal.ad .modal-body::-webkit-scrollbar { width: 6px; }
-.modal.ad .modal-body::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, .35); border-radius: 6px; }
-.modal.ad .modal-head { top: 10px; right: 10px; }
-.modal.ad .modal-head .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; background: rgba(20, 10, 44, .62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
-.ad-pop .ad-card { overflow: hidden; overflow: clip; box-shadow: none; min-height: 0; }
-.ad-pop .ad-card:hover { transform: none; }
-.ad-pop .ad-card:hover .ad-pic { transform: none; }
-.ad-pop .ad-card p { -webkit-line-clamp: unset; display: block; }
-/* tombol daftar menempel di bawah popup saat digulir */
-@media (max-width: 760px) {
-  .modal-wrap:has(.modal.ad) { place-items: center; }
-  /* poster cukup besar untuk dibaca, tapi judul & info di bawahnya tetap kelihatan */
-  .ad-pop .ad-card .ad-img { aspect-ratio: var(--ar); max-height: none; max-width: none; justify-self: center; margin: 10px auto 0;
-    width: min(calc(100% - 20px), calc(52vh * var(--ar))); width: min(calc(100% - 20px), calc(52dvh * var(--ar))); }
-  .ad-pop .ad-body { padding: 1rem 1.15rem 1.15rem; gap: .5rem; }
-  .ad-pop .ad-foot { position: sticky; bottom: 0; z-index: 3; margin: .2rem -1.15rem -1.15rem; padding: .75rem 1.15rem .9rem;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 22%, #fff); }
-  .ad-pop .ad-card h3 { font-size: 1.15rem; }
-  .ad-pop .ad-cta { flex: 1 1 auto; justify-content: center; margin-left: 0; }
+/* sampul buku 3D */
+.bk { --bc: #7C3AED; display: grid; place-items: center; padding: 1.4rem 1rem; perspective: 1200px; }
+.bk-3d { position: relative; width: 62%; aspect-ratio: 3 / 4.1; transform: rotateY(-18deg) rotateX(2deg); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.bk-front { position: absolute; inset: 0; border-radius: 4px 12px 12px 4px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .35rem; padding: 12% 10%; color: #fff;
+  background: radial-gradient(120% 80% at 90% 0%, rgba(255, 255, 255, .28), transparent 55%), linear-gradient(160deg, var(--bc), color-mix(in srgb, var(--bc) 45%, #0E0820));
+  box-shadow: inset 6px 0 0 rgba(0, 0, 0, .18), inset 8px 0 10px rgba(255, 255, 255, .12), 14px 18px 30px rgba(20, 8, 50, .35), 2px 2px 0 rgba(0, 0, 0, .08); }
+.bk-front.img { background-size: cover; background-position: center; }
+.bk-front small { font-size: .62em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.bk-front b { font-size: 1em; line-height: 1.15; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.bk-front span { font-size: .62em; opacity: .85; }
+.bk-orb { position: absolute; width: 70%; aspect-ratio: 1; right: -20%; top: -12%; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); }
+.bk-pages { position: absolute; top: 2%; bottom: 2%; right: -9px; width: 10px; border-radius: 0 4px 4px 0; transform: translateZ(-1px);
+  background: repeating-linear-gradient(90deg, #fff 0 1px, #E9E4F5 1px 2px); box-shadow: 4px 6px 14px rgba(20, 8, 50, .18); }
+.st-card:hover .bk-3d, .st-dvis:hover .bk-3d { transform: rotateY(-6deg) rotateX(0) translateY(-4px); }
+.bk.sm { padding: .4rem; } .bk.sm .bk-3d { width: 100%; font-size: .55rem; }
+.bk.lg .bk-3d { width: 64%; font-size: 1.5rem; }
+/* banner kelas komunitas */
+.clb { --bc: #16A34A; position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; }
+.clb-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.clb-gen { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(110% 90% at 85% 10%, rgba(255, 255, 255, .35), transparent 55%), linear-gradient(140deg, color-mix(in srgb, var(--bc) 85%, #fff), color-mix(in srgb, var(--bc) 60%, #0E0820)); }
+.clb-r { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); }
+.clb-r.r1 { width: 70%; aspect-ratio: 1; right: -18%; top: -30%; } .clb-r.r2 { width: 45%; aspect-ratio: 1; left: -12%; bottom: -25%; background: rgba(255, 255, 255, .08); }
+.clb-ic { width: 84px; height: 84px; border-radius: 26px; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .4); box-shadow: 0 14px 30px rgba(0, 0, 0, .18); }
+.clb-plat { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border-radius: 99px; font-size: .7rem; font-weight: 800; color: var(--pc); background: rgba(255, 255, 255, .92); box-shadow: 0 6px 14px rgba(0, 0, 0, .15); }
+/* kartu katalog */
+.st-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.st-card { --bc: #7C3AED; position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 26px; color: inherit; text-decoration: none !important;
+  background: linear-gradient(180deg, #fff, #FDFBFF); border: 1px solid #EEE8FB; box-shadow: 0 10px 28px rgba(76, 29, 149, .07); transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s, border-color .45s; }
+.st-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--bc) 35%, #fff); box-shadow: 0 24px 50px color-mix(in srgb, var(--bc) 18%, transparent); }
+.st-media { position: relative; border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--bc) 10%, #fff), color-mix(in srgb, var(--bc) 18%, #F8F5FF)); min-height: 200px; display: grid; align-content: center; }
+.st-card.club .st-media { background: none; min-height: 0; }
+.st-own, .st-wait { position: absolute; z-index: 2; right: 10px; top: 10px; display: inline-flex; gap: .3rem; align-items: center; padding: .3rem .6rem; border-radius: 99px; font-size: .7rem; font-weight: 800; color: #fff; }
+.st-own { background: #10B981; } .st-wait { background: #F59E0B; }
+.st-body { display: flex; flex-direction: column; gap: .45rem; padding: 1rem .6rem .4rem; flex: 1; }
+.st-kind { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 800; color: color-mix(in srgb, var(--bc) 85%, #000); text-transform: uppercase; letter-spacing: .04em; }
+.st-body h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.st-body p { margin: 0; font-size: .87rem; color: var(--muted); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.st-sched { display: inline-flex; align-self: flex-start; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; padding: .25rem .6rem; border-radius: 9px; background: color-mix(in srgb, var(--bc) 8%, #fff); color: color-mix(in srgb, var(--bc) 80%, #000); }
+.st-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .7rem; border-top: 1px dashed #ECE6F8; }
+.st-price b { font-size: 1.1rem; color: #1B1033; }
+.st-go { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .9rem; border-radius: 99px; font-size: .84rem; font-weight: 800; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, var(--bc), color-mix(in srgb, var(--bc) 60%, #C084FC)); box-shadow: 0 8px 18px color-mix(in srgb, var(--bc) 30%, transparent); transition: gap .35s; }
+.st-card:hover .st-go { gap: .6rem; }
+/* halaman toko */
+.st-tabs { display: inline-flex; gap: .3rem; margin-top: 1.2rem; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); flex-wrap: wrap; }
+.st-tabs a { padding: .5rem 1rem; border-radius: 10px; color: #E9E3FF; font-weight: 700; font-size: .88rem; text-decoration: none; transition: background .3s, color .3s; }
+.st-tabs a b { margin-left: .25rem; padding: .05rem .45rem; border-radius: 99px; font-size: .72rem; background: rgba(255, 255, 255, .18); }
+.st-tabs a.on { color: #4C1D95; background: #fff; } .st-tabs a.on b { background: #EDE9FE; }
+.st-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.4rem; }
+.st-how > div { display: flex; flex-direction: column; gap: .2rem; padding: 1.1rem 1.2rem; border-radius: 20px; background: linear-gradient(160deg, #F7F3FF, #fff); border: 1px solid #EEE8FB; }
+.st-how span { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--grad); margin-bottom: .3rem; }
+.st-how small { color: var(--muted); }
+/* detail */
+.st-dgrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2.4rem; align-items: start; margin-top: .8rem; }
+.st-dvis { position: sticky; top: 100px; border-radius: 28px; background: radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--bc, #7C3AED) 16%, #fff), #F7F3FF); border: 1px solid #EEE8FB; padding: 1.4rem; }
+.st-dvis .clb { aspect-ratio: 16 / 11; }
+.st-dinfo h1 { margin: .4rem 0 .2rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; }
+.st-author { margin: 0 0 .6rem; color: var(--muted); }
+.st-sum { font-size: 1.02rem; color: #4A4362; }
+.st-specs { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0 1.1rem; }
+.st-specs span { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; border-radius: 10px; font-size: .82rem; font-weight: 600; background: #F8F6FD; border: 1px solid #F0EBFA; color: #4A4362; }
+.st-pricecard { display: flex; flex-direction: column; gap: .5rem; padding: 1.2rem 1.3rem; border-radius: 22px; background: linear-gradient(160deg, #fff, #FBF8FF); border: 1px solid #EEE8FB; box-shadow: 0 14px 36px rgba(76, 29, 149, .09); }
+.st-big { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; color: #1B1033; }
+.st-buy { width: 100%; justify-content: center; margin-top: .3rem; }
+.st-note { display: block; text-align: center; }
+.st-owned { display: flex; flex-direction: column; gap: .6rem; padding: .9rem; border-radius: 16px; background: #ECFDF5; border: 1px solid #A7F3D0; }
+.st-owned > b { display: flex; align-items: center; gap: .4rem; color: #047857; }
+.st-owned .btn { justify-content: center; }
+.st-wait-box { display: flex; gap: .8rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 16px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+.st-wait-box small { display: block; color: #92400E; opacity: .85; }
+.st-ben, .st-desc { margin-top: 1.4rem; }
+.st-ben h3, .st-desc h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.st-ben ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.st-ben li { display: flex; align-items: flex-start; gap: .55rem; font-weight: 600; color: #3B2F5C; }
+.st-ben li .ic { flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #10B981, #059669); margin-top: 1px; }
+.btn-join { color: #fff !important; border: 0; justify-content: center; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%), var(--pc) !important; box-shadow: 0 10px 24px color-mix(in srgb, var(--pc) 35%, transparent); }
+.btn-join:hover { transform: translateY(-2px); }
+/* checkout */
+.co-sum { display: flex; gap: 1rem; align-items: center; padding: .7rem; border-radius: 16px; background: #F8F6FD; border: 1px solid #EEE8FB; }
+.co-vis { flex: none; width: 92px; } .co-vis .clb { border-radius: 12px; } .co-vis .clb-ic { width: 40px; height: 40px; border-radius: 12px; } .co-vis .clb-ic .ic { width: 20px; height: 20px; } .co-vis .clb-plat { display: none; }
+.co-sum small { color: var(--muted); font-size: .76rem; font-weight: 700; text-transform: uppercase; }
+.co-sum b { display: block; margin: .1rem 0 .2rem; }
+.co-steps { grid-column: 1 / -1; margin: 0; padding-left: 1.2rem; display: grid; gap: .25rem; font-size: .88rem; color: #4A4362; }
+.co-done { text-align: center; padding: .5rem 0; }
+.co-ic { width: 72px; height: 72px; margin: 0 auto .8rem; border-radius: 24px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 14px 30px rgba(234, 88, 12, .35); }
+.co-ic.ok { background: linear-gradient(135deg, #10B981, #059669); box-shadow: 0 14px 30px rgba(16, 185, 129, .35); animation: badgePop .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+.co-done h3 { margin: 0 0 .3rem; }
+.co-redir { font-weight: 700; color: #4C1D95; }
+.co-acts { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: .8rem; }
+.co-acts .row { justify-content: center; }
+/* pembelian saya */
+.pur-list { display: grid; gap: .8rem; }
+.pur-row { display: grid !important; grid-template-columns: 96px 1fr auto; gap: 1rem; align-items: center; padding: .8rem 1rem !important; }
+.pur-row.club-ok { border-color: #A7F3D0 !important; box-shadow: 0 10px 28px rgba(16, 185, 129, .12) !important; }
+.pur-vis .bk { padding: 0; } .pur-vis .bk-3d { width: 72%; font-size: .45rem; } .pur-vis .clb { border-radius: 12px; } .pur-vis .clb-ic { width: 40px; height: 40px; border-radius: 12px; } .pur-vis .clb-plat { display: none; }
+.pur-b { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.pur-act { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+.pur-act .row { justify-content: flex-end; }
+/* admin */
+.st-admin { display: grid; gap: .8rem; margin-top: 1rem; }
+.st-arow { display: grid !important; grid-template-columns: 120px 1fr; gap: 1.1rem; align-items: center; padding: .8rem 1rem !important; }
+.st-arow.off { opacity: .65; }
+.st-avis .bk { padding: 0; } .st-avis .bk-3d { width: 66%; font-size: .5rem; } .st-avis .clb-ic { width: 44px; height: 44px; border-radius: 14px; }
+.st-ab { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.st-live { grid-column: 1 / -1; padding: .8rem; border-radius: 18px; background: #F6F3FF; border: 1px dashed #D8CCFB; }
+.st-live #stprev { max-width: 300px; margin-top: .4rem; }
+.st-live .st-card { pointer-events: none; }
+@media (max-width: 860px) {
+  .st-dgrid { grid-template-columns: 1fr; gap: 1.2rem; } .st-dvis { position: static; }
+  .st-how { grid-template-columns: 1fr; }
+  .pur-row { grid-template-columns: 72px 1fr; } .pur-act { grid-column: 1 / -1; align-items: stretch; } .pur-act .btn { justify-content: center; }
+  .st-arow { grid-template-columns: 84px 1fr; }
 }
-/* laptop dengan layar pendek */
-@media (min-width: 761px) and (max-height: 640px) {
-  .ad-pop .ad-card.big .ad-img { height: min(clamp(280px, 30vw, 380px), calc(100dvh - 80px)); }
-}
-/* poster tidak muncul saat masih diukur → hindari kedip / loncatan tata letak */
-.ad-pop .ad-img[data-src="measure"] { --ar: .8; }
-@media (prefers-reduced-motion: reduce) { .ad-pop .ad-card { animation: none; } }
 
-/* animasi di luar layar dijeda (lihat pauseOffscreen) */
-.anim-off, .anim-off *, .anim-off ::before, .anim-off ::after { animation-play-state: paused !important; }
-
-/* tinggi layar yang benar di HP (iOS Safari / Chrome Android: bilah alamat muncul-hilang) */
-@supports (height: 100dvh) {
-  .app, .auth { min-height: 100dvh; }
-  .sidebar { height: 100dvh; }
-  .syllabus { max-height: calc(100dvh - 110px); }
-  .vlist-items { max-height: calc(100dvh - 230px); }
-  .hero { min-height: min(100svh, 880px); }
-  @media (max-width: 980px) { .mainnav { max-height: calc(100dvh - 140px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; } }
-}
-
-/* video panduan di beranda */
-.tut-video { max-width: 980px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #0B0716;
-  box-shadow: 0 30px 70px -20px rgba(76, 29, 149, .45), 0 0 0 1px rgba(124, 58, 237, .18); }
-.tut-video video { width: 100%; height: 100%; display: block; object-fit: cover; background: #0B0716; }
-@media (max-width: 640px) { .tut-video { border-radius: 14px; } }
   </style>
 </head>
 <body>
@@ -2587,6 +2642,38 @@ html:has(body.no-scroll) { overflow: hidden; }
 
   /* ---------- Data awal (demo) ---------- */
   /* Contoh iklan / promo pelatihan */
+  /* Contoh e-book & kelas komunitas (Toko Digital) */
+  function seedEbooks() {
+    return [
+      { id: 'eb1', title: '50 Template Caption Jualan untuk UMKM', author: 'Tim InsanAsia', category: 'Copywriting', pages: 64, format: 'PDF',
+        summary: 'Kumpulan caption siap pakai untuk Instagram, WhatsApp, dan marketplace — tinggal ganti nama produk.',
+        description: 'E-book praktis berisi 50 template caption yang sudah teruji untuk berbagai jenis produk UMKM: kuliner, fashion, kerajinan, dan jasa. Dilengkapi rumus AIDA & 4P, contoh sebelum–sesudah, serta checklist sebelum posting.',
+        benefits: ['50 template caption siap pakai', 'Rumus AIDA & 4P dengan contoh', 'Checklist sebelum posting', 'Bonus 20 ide hook pembuka'],
+        isFree: false, price: 'Rp49.000', priceAmount: 49000, priceOld: 99000, promoLabel: 'Harga perkenalan', cover: null, color: '#7C3AED',
+        payVerify: 'auto', fileId: null, url: 'https://example.com/ebook-caption.pdf', previewUrl: '', featured: true, visible: true, order: 1, createdAt: nowISO() },
+      { id: 'eb2', title: 'Panduan Foto Produk Pakai HP', author: 'Roro Ayu Laksmi', category: 'Digital Marketing', pages: 38, format: 'PDF',
+        summary: 'Teknik cahaya alami, komposisi, dan editing cepat agar foto produk terlihat profesional.',
+        description: 'Panduan bergambar langkah demi langkah memotret produk hanya dengan HP: memilih spot cahaya, membuat latar sederhana, sudut terbaik, dan alur edit 5 menit.',
+        benefits: ['Panduan bergambar langkah demi langkah', 'Preset edit siap pakai', 'Contoh foto sebelum–sesudah'],
+        isFree: true, price: 'Gratis', priceAmount: 0, cover: null, color: '#DB2777', payVerify: 'auto', fileId: null, url: 'https://example.com/ebook-foto.pdf', previewUrl: '', featured: true, visible: true, order: 2, createdAt: nowISO() }
+    ];
+  }
+  function seedClubs() {
+    return [
+      { id: 'cb1', title: 'Kelas Mentoring Copywriting – Grup Eksklusif', platform: 'wa', category: 'Copywriting',
+        summary: 'Belajar bareng tiap minggu di grup WhatsApp: review caption, live tanya-jawab, dan tugas mingguan.',
+        description: 'Kelas komunitas berbayar selama 4 minggu. Setiap Senin ada materi singkat, Rabu review karya peserta, dan Jumat sesi tanya-jawab bersama trainer.',
+        benefits: ['Akses grup WhatsApp eksklusif 4 minggu', 'Review caption langsung oleh trainer', 'Live tanya-jawab mingguan', 'Rekaman & materi PDF'],
+        schedule: 'Mulai 15 Des 2026 · 4 minggu', quota: 30, isFree: false, price: 'Rp99.000', priceAmount: 99000, priceOld: 199000, promoLabel: 'Early bird',
+        cover: null, color: '#16A34A', payVerify: 'manual', link: 'https://chat.whatsapp.com/CONTOH', joinNote: 'Perkenalkan diri Anda setelah bergabung ya!', featured: true, visible: true, order: 1, createdAt: nowISO() },
+      { id: 'cb2', title: 'Komunitas UMKM Go Digital', platform: 'telegram', category: 'Bisnis',
+        summary: 'Komunitas Telegram untuk berbagi strategi jualan online, info pelatihan, dan networking sesama pelaku UMKM.',
+        description: 'Ruang diskusi aktif dengan kanal topik: marketplace, konten, iklan berbayar, dan legalitas usaha.',
+        benefits: ['Akses grup Telegram seumur hidup', 'Info pelatihan lebih dulu', 'Networking sesama UMKM'],
+        schedule: 'Akses langsung setelah bayar', quota: 0, isFree: false, price: 'Rp25.000', priceAmount: 25000, cover: null, color: '#0284C7',
+        payVerify: 'auto', link: 'https://t.me/CONTOH', joinNote: '', featured: true, visible: true, order: 2, createdAt: nowISO() }
+    ];
+  }
   function seedAds() {
     return [
       { id: 'ad1', title: 'Batch 2 Copywriting for UMKM Dibuka!', subtitle: 'Belajar menulis caption & iklan yang menjual bersama trainer praktisi. Kuota terbatas.', badge: 'Pendaftaran dibuka', cta: 'Lihat Pelatihan', targetType: 'program', programId: 'p_copy', url: '', waNumber: '', waText: '', image: null, color: '#6D28D9', slider: true, popup: true, page: true, visible: true, order: 1, startDate: '', endDate: '', createdAt: nowISO() },
@@ -2833,7 +2920,7 @@ html:has(body.no-scroll) { overflow: hidden; }
       settings: settings, users: users, categories: categories, programs: programs, classes: classes,
       modules: modules, lessons: lessons, assessments: assessments, enrollments: enrollments, progress: progress,
       attempts: attempts, submissions: submissions, certificates: certificates, payments: [], articles: articles,
-      testimonials: testimonials, faqs: faqs, announcements: announcements, ads: seedAds(), interests: [], videos: [], vwatch: [],
+      testimonials: testimonials, faqs: faqs, announcements: announcements, ads: seedAds(), interests: [], videos: [], vwatch: [], ebooks: seedEbooks(), clubs: seedClubs(), orders: [],
       notifications: [
         { id: uid('n'), userId: 'u_lrn', text: 'Selamat datang di InsanAsia LMS! Lanjutkan kelas Copywriting for UMKM Anda.', link: '#/my-learning', read: false, date: daysFromNow(-1) },
         { id: uid('n'), userId: 'u_lrn', text: 'Sesi live "Live Q&A: Rumus 4P" akan berlangsung 3 hari lagi.', link: '#/dashboard', read: false, date: daysFromNow(0) },
@@ -2855,7 +2942,7 @@ html:has(body.no-scroll) { overflow: hidden; }
   /* ===== Mode online: muat, sinkronkan, inisialisasi ===== */
   var TOKEN = 'insanasia_lms_token';
   var COLLS = ['users', 'categories', 'programs', 'classes', 'modules', 'lessons', 'assessments', 'payments', 'enrollments', 'progress', 'attempts',
-    'submissions', 'certificates', 'articles', 'testimonials', 'faqs', 'announcements', 'notifications', 'logs', 'messages', 'ads', 'interests', 'videos', 'vwatch'];
+    'submissions', 'certificates', 'articles', 'testimonials', 'faqs', 'announcements', 'notifications', 'logs', 'messages', 'ads', 'interests', 'videos', 'vwatch', 'ebooks', 'clubs', 'orders'];
   var snap = {}, meId = null, lastLoad = 0, syncTimer = null, syncing = null, stats = {};
   function getToken() { return sessionStorage.getItem(TOKEN) || localStorage.getItem(TOKEN); }
   function setToken(t, remember) { clearToken(); (remember ? localStorage : sessionStorage).setItem(TOKEN, t); }
@@ -2954,6 +3041,7 @@ html:has(body.no-scroll) { overflow: hidden; }
     if (!data.interests) data.interests = [];
     if (!data.videos) data.videos = [];
     if (!data.vwatch) data.vwatch = [];
+    if (!data.ebooks) { data.ebooks = seedEbooks(); data.clubs = seedClubs(); data.orders = []; save(); }
     return Promise.resolve();
   }
   function save() {
@@ -3029,6 +3117,16 @@ html:has(body.no-scroll) { overflow: hidden; }
     update: function (t, id, patch) { var o = DB.find(t, id); if (o) { Object.assign(o, patch); save(); } return o; },
     remove: function (t, id) { data[t] = data[t].filter(function (x) { return x.id !== id; }); save(); },
     settings: function () { return data.settings; },
+    /* --- Toko digital: e-book & kelas komunitas --- */
+    owns: function (uid, type, id) { return (data.orders || []).some(function (o) { return o.userId === uid && o.itemType === type && o.itemId === id && o.status === 'paid'; }); },
+    orderOf: function (uid, type, id) {
+      return (data.orders || []).filter(function (o) { return o.userId === uid && o.itemType === type && o.itemId === id; })
+        .sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); })[0] || null;
+    },
+    storeItems: function (type, all) {
+      return (data[type === 'ebook' ? 'ebooks' : 'clubs'] || []).filter(function (x) { return all || x.visible !== false; })
+        .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    },
     /* --- Video pelatihan --- */
     videosOf: function (pid, all) {
       return (data.videos || []).filter(function (v) { return v.programId === pid && (all || v.visible !== false); })
@@ -3543,7 +3641,7 @@ html:has(body.no-scroll) { overflow: hidden; }
   /* ---------- Layout publik ---------- */
   function publicLayout(content, active) {
     var s = DB.settings(), u = Auth.user();
-    var nav = [['#/', 'Beranda', 'home'], ['#/programs', 'Program Pelatihan', 'programs'], ['#/promo', 'Promo', 'promo'], ['#/trainers', 'Trainer', 'trainers'], ['#/articles', 'Artikel', 'articles'], ['#/about', 'Tentang Kami', 'about'], ['#/help', 'Bantuan', 'help']];
+    var nav = [['#/', 'Beranda', 'home'], ['#/programs', 'Program Pelatihan', 'programs'], ['#/promo', 'Promo', 'promo'], ['#/store', 'Toko', 'store'], ['#/trainers', 'Trainer', 'trainers'], ['#/articles', 'Artikel', 'articles'], ['#/about', 'Tentang Kami', 'about'], ['#/help', 'Bantuan', 'help']];
     var NIC = { home: 'home', programs: 'book', trainers: 'users', articles: 'news', about: 'shield', help: 'help' };
     var navHTML = nav.map(function (n, i) { return '<a href="' + n[0] + '" class="' + (active === n[2] ? 'active' : '') + '" style="--i:' + i + '"><span class="nav-ic">' + icon(NIC[n[2]], 18) + '</span><span>' + n[1] + '</span></a>'; }).join('');
     var actions = u ? '<a href="#/dashboard" class="btn btn-primary btn-sm">' + icon('grid', 16) + ' Dashboard</a>'
@@ -3593,16 +3691,17 @@ html:has(body.no-scroll) { overflow: hidden; }
 
   /* ---------- Layout aplikasi (setelah login) ---------- */
   var MENUS = {
-    learner: [['#/dashboard', 'Dashboard', 'grid'], ['#/my-learning', 'Kelas Saya', 'book'], ['#/my-assessments', 'Kuis & Tugas', 'quiz'], ['#/results', 'Hasil Belajar', 'chart'], ['#/certificates', 'Sertifikat Saya', 'award'], ['#/programs', 'Jelajahi Program', 'search']],
+    learner: [['#/dashboard', 'Dashboard', 'grid'], ['#/my-learning', 'Kelas Saya', 'book'], ['#/my-assessments', 'Kuis & Tugas', 'quiz'], ['#/results', 'Hasil Belajar', 'chart'], ['#/certificates', 'Sertifikat Saya', 'award'], ['#/purchases', 'Pembelian Saya', 'wallet'], ['#/programs', 'Jelajahi Program', 'search'], ['#/store', 'Toko E-book & Kelas', 'book']],
     trainer: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/manage/videos', 'Video Pelatihan', 'play'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Progres Peserta', 'users'], ['#/schedule', 'Jadwal Mengajar', 'cal'], ['#/reminders', 'Pengingat Peserta', 'bell']],
-    coach: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Peserta & Progres', 'users'], ['#/payments', 'Pembayaran', 'wallet'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan', 'chart']],
-    admin: [['#/dashboard', 'Dashboard', 'grid'], ['#/admin/users', 'Pengguna & Role', 'users'], ['#/admin/programs', 'Program & Kategori', 'book'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/manage/videos', 'Video Pelatihan', 'play'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/payments', 'Pembayaran', 'wallet'], ['#/admin/certificates', 'Sertifikat', 'award'], ['#/admin/cms', 'Konten Website', 'news'], ['#/admin/ads', 'Iklan & Promo', 'mega'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan & Analitik', 'chart'], ['#/admin/logs', 'Log Aktivitas', 'activity'], ['#/admin/settings', 'Pengaturan Website', 'cog']],
+    coach: [['#/dashboard', 'Dashboard', 'grid'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/manage/learners', 'Peserta & Progres', 'users'], ['#/payments', 'Pembayaran', 'wallet'], ['#/orders', 'Pesanan Toko', 'wallet'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan', 'chart']],
+    admin: [['#/dashboard', 'Dashboard', 'grid'], ['#/admin/users', 'Pengguna & Role', 'users'], ['#/admin/programs', 'Program & Kategori', 'book'], ['#/manage/classes', 'Kelas & Jadwal', 'cal'], ['#/manage/content', 'Materi, Kuis & Assessment', 'layers'], ['#/manage/videos', 'Video Pelatihan', 'play'], ['#/grading', 'Penilaian Tugas', 'task'], ['#/payments', 'Pembayaran', 'wallet'], ['#/admin/store', 'Toko Digital', 'book'], ['#/orders', 'Pesanan Toko', 'wallet'], ['#/admin/certificates', 'Sertifikat', 'award'], ['#/admin/cms', 'Konten Website', 'news'], ['#/admin/ads', 'Iklan & Promo', 'mega'], ['#/reminders', 'Pengingat Peserta', 'bell'], ['#/reports', 'Laporan & Analitik', 'chart'], ['#/admin/logs', 'Log Aktivitas', 'activity'], ['#/admin/settings', 'Pengaturan Website', 'cog']],
     executive: [['#/dashboard', 'Executive Dashboard', 'grid'], ['#/reports', 'Laporan Kinerja', 'chart']]
   };
   /* Sidebar: badge angka per menu (pembayaran menunggu, tugas belum dinilai) */
   function menuBadge(href, u) {
     try {
       if (href === '#/payments') return DB.where('payments', function (x) { return x.status === 'pending'; }).length;
+      if (href === '#/orders') return DB.where('orders', function (x) { return x.status === 'pending'; }).length;
     } catch (e) {}
     return 0;
   }
@@ -4053,10 +4152,6 @@ html:has(body.no-scroll) { overflow: hidden; }
       '<div class="hero-meta"><span><b>' + progs.length + '</b> program</span><i></i><span><b>' + learners + '+</b> peserta</span><i></i><span><b>' + certs + '</b> sertifikat terbit</span></div>' +
       '</div></section>' +
 
-      /* Video panduan untuk pengunjung baru */
-      '<section class="section tut-sec" id="panduan"><div class="container"><div class="sec-head center"><div class="eyebrow">Panduan</div><h2>Baru pertama kali? Tonton cara pakainya</h2><p>Video singkat ±1,5 menit: dari mencari program, mendaftar, belajar, sampai mendapatkan sertifikat.</p></div>' +
-      '<div class="tut-video"><video controls playsinline preload="none" poster="tutorial-poster.jpg" aria-label="Video panduan penggunaan website"><source src="tutorial-insanasia.mp4" type="video/mp4">Browser Anda tidak mendukung video.</video></div></div></section>' +
-
       '<section class="section"><div class="container"><div class="sec-head"><div class="eyebrow">Kategori</div><h2>Pilih bidang yang ingin Anda kuasai</h2><p>Program disusun bertahap, dimulai dari keterampilan yang paling dibutuhkan pelaku UMKM.</p></div>' +
       '<div class="cards c4">' + cats.map(function (c) {
         var n = progs.filter(function (p) { return p.categoryId === c.id; }).length;
@@ -4067,6 +4162,7 @@ html:has(body.no-scroll) { overflow: hidden; }
       '<section class="section alt"><div class="container"><div class="row between sec-head" style="max-width:none"><div><div class="eyebrow">Program Unggulan</div><h2>Mulai dari program favorit peserta</h2></div><a href="#/programs" class="btn btn-ghost">Lihat semua program ' + icon('arrow', 16) + '</a></div>' +
       '<div class="cards">' + (featured.map(programCard).join('') || UI.empty('Belum ada program dipublikasikan.')) + '</div></div></section>' +
 
+      Pages.storeSection() +
       '<section class="section dark why-sec"><div class="why-fx" aria-hidden="true"><div class="why-aurora"></div><i class="w1"></i><i class="w2"></i><div class="why-grid"></div><span class="why-spot"></span></div>' +
       '<div class="container"><div class="sec-head center"><div class="eyebrow why-eye"><span></span>Keunggulan</div><h2>Kenapa belajar di <span class="why-grad">' + esc(s.siteName) + '</span>?</h2><p>Belajar praktis yang langsung bisa diterapkan untuk usaha dan karier Anda.</p></div>' +
       '<div class="cards c4 why-cards">' + [['layers', 'Materi terstruktur', 'Modul bertahap yang mudah dipahami, dari dasar hingga praktik.'], ['edit', 'Latihan langsung', 'Tugas praktik yang dapat langsung diterapkan pada produk Anda.'], ['users', 'Feedback trainer', 'Trainer praktisi memberikan masukan personal pada hasil kerja Anda.'], ['chart', 'Progres terpantau', 'Pantau progres, nilai, dan sertifikat melalui akun peserta.']].map(function (f, i) {
@@ -7021,6 +7117,401 @@ html:has(body.no-scroll) { overflow: hidden; }
 })();
 
   </script>
+  <script>/* pages-store.js */
+/* =========================================================
+   TOKO DIGITAL — E-book & Kelas Komunitas berbayar
+   - Publik: katalog, detail, beli (QRIS / e-wallet + bukti bayar)
+   - Peserta: Pembelian Saya (unduh e-book, gabung grup)
+   - Admin: kelola e-book & kelas komunitas; Admin/Coach: verifikasi pesanan
+   ========================================================= */
+(function () {
+  'use strict';
+  var Pages = window.Pages;
+  var esc = UI.esc, icon = UI.icon;
+  function me() { return Auth.user(); }
+  var COLL = { ebook: 'ebooks', club: 'clubs' };
+  var TYPE_LABEL = { ebook: 'E-book', club: 'Kelas Komunitas' };
+
+  /* ---------- Platform grup ---------- */
+  var PLAT = {
+    wa: { name: 'WhatsApp', color: '#16A34A', path: 'M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z' },
+    telegram: { name: 'Telegram', color: '#0284C7', path: 'M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1 1.3 11.6c-1.1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z' },
+    discord: { name: 'Discord', color: '#5865F2', path: 'M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18 18 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 006 3l1.3-2a12.8 12.8 0 01-2-1l.5-.4a14.1 14.1 0 0011.8 0l.5.4a12.8 12.8 0 01-2 1l1.3 2a19.7 19.7 0 006-3c.4-5.2-.7-9.6-3.4-13.6zM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z' },
+    other: { name: 'Grup', color: '#7C3AED', path: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8' }
+  };
+  function platIcon(p, s) { var x = PLAT[p] || PLAT.other; return '<svg class="ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="' + (p === 'other' ? 'none' : 'currentColor') + '" stroke="' + (p === 'other' ? 'currentColor' : 'none') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + x.path + '"/></svg>'; }
+  Pages.platIcon = platIcon;
+
+  function price(it) { return Number(it.priceAmount || String(it.price || '').replace(/[^\d]/g, '')) || 0; }
+  function isFree(it) { return it.isFree === true || !price(it); }
+  function asProduct(it) { return Object.assign({}, it, { isFree: isFree(it) ? true : false, price: isFree(it) ? 'Gratis' : UI.rupiah(price(it)), priceAmount: price(it) }); }
+
+  /* ---------- Visual: sampul e-book & banner kelas ---------- */
+  function bookCover(it, size) {
+    return '<div class="bk' + (size ? ' ' + size : '') + '" style="--bc:' + esc(it.color || '#7C3AED') + '"><div class="bk-3d">' +
+      (it.cover ? '<div class="bk-front img" style="background-image:url(' + it.cover + ')"></div>'
+        : '<div class="bk-front"><small>' + esc(it.category || 'E-BOOK') + '</small><b>' + esc(it.title) + '</b><span>' + esc(it.author || '') + '</span><i class="bk-orb"></i></div>') +
+      '<div class="bk-pages"></div></div></div>';
+  }
+  function clubBanner(it) {
+    var pl = PLAT[it.platform] || PLAT.other;
+    return '<div class="clb" style="--bc:' + esc(it.color || pl.color) + '">' + (it.cover ? '<div class="clb-img" style="background-image:url(' + it.cover + ')"></div>'
+      : '<div class="clb-gen"><i class="clb-r r1"></i><i class="clb-r r2"></i><span class="clb-ic">' + platIcon(it.platform, 40) + '</span></div>') +
+      '<span class="clb-plat" style="--pc:' + pl.color + '">' + platIcon(it.platform, 13) + ' Grup ' + pl.name + '</span></div>';
+  }
+  function visual(type, it, size) { return type === 'ebook' ? bookCover(it, size) : clubBanner(it); }
+  Pages.storeVisual = visual;
+
+  function ownedState(type, it) {
+    var u = me(); if (!u) return null;
+    if (DB.owns(u.id, type, it.id)) return 'paid';
+    var o = DB.orderOf(u.id, type, it.id); return o ? o.status : null;
+  }
+
+  /* ---------- Kartu katalog ---------- */
+  function card(type, it) {
+    var st = ownedState(type, it), p = asProduct(it);
+    var tag = st === 'paid' ? '<span class="st-own">' + icon('check', 12) + ' Dimiliki</span>' : st === 'pending' ? '<span class="st-wait">' + icon('clock', 12) + ' Menunggu verifikasi</span>' : '';
+    return '<a class="st-card ' + type + '" href="#/store/' + type + '/' + esc(it.id) + '" style="--bc:' + esc(it.color || '#7C3AED') + '">' +
+      '<div class="st-media">' + visual(type, it) + tag + '</div>' +
+      '<div class="st-body"><small class="st-kind">' + (type === 'ebook' ? icon('book', 12) + ' E-book' + (it.pages ? ' · ' + it.pages + ' hlm' : '') : platIcon(it.platform, 12) + ' Kelas Komunitas') + '</small>' +
+      '<h3>' + esc(it.title) + '</h3><p>' + esc(it.summary || '') + '</p>' +
+      (type === 'club' && it.schedule ? '<span class="st-sched">' + icon('cal', 13) + ' ' + esc(it.schedule) + '</span>' : '') +
+      '<div class="st-foot">' + UI.priceHTML(p, 'st-price') + '<span class="st-go">' + (st === 'paid' ? (type === 'ebook' ? 'Baca' : 'Gabung') : isFree(it) ? 'Ambil' : 'Beli') + ' ' + icon('arrow', 14) + '</span></div></div></a>';
+  }
+  Pages.storeCard = card;
+
+  /* Seksi beranda */
+  Pages.storeSection = function () {
+    var items = DB.storeItems('ebook').filter(function (x) { return x.featured; }).map(function (x) { return ['ebook', x]; })
+      .concat(DB.storeItems('club').filter(function (x) { return x.featured; }).map(function (x) { return ['club', x]; })).slice(0, 4);
+    if (!items.length) return '';
+    return '<section class="section st-sec"><div class="container"><div class="sec-head row between" style="max-width:none"><div><div class="eyebrow">Toko Digital</div><h2>E-book & Kelas Komunitas</h2><p>Belajar mandiri lewat e-book praktis, atau gabung grup eksklusif bersama trainer.</p></div><a href="#/store" class="btn btn-ghost">Lihat semua ' + icon('arrow', 16) + '</a></div>' +
+      '<div class="st-grid">' + items.map(function (x) { return card(x[0], x[1]); }).join('') + '</div></div></section>';
+  };
+
+  /* ---------- Halaman Toko ---------- */
+  Pages.store = function (params, q) {
+    var tab = q.tab === 'club' ? 'club' : q.tab === 'ebook' ? 'ebook' : 'all';
+    var eb = DB.storeItems('ebook'), cl = DB.storeItems('club');
+    var list = (tab !== 'club' ? eb.map(function (x) { return ['ebook', x]; }) : []).concat(tab !== 'ebook' ? cl.map(function (x) { return ['club', x]; }) : []);
+    var html = '<section class="page-hero st-hero"><div class="hero-bg">' + '</div><div class="container"><div class="eyebrow">Toko Digital</div><h1>E-book & Kelas Komunitas</h1><p>Materi praktis yang bisa langsung dipakai, dan grup belajar eksklusif bersama trainer ' + esc(DB.settings().siteName) + '.</p>' +
+      '<div class="st-tabs" role="tablist">' + [['all', 'Semua', eb.length + cl.length], ['ebook', 'E-book', eb.length], ['club', 'Kelas Komunitas', cl.length]].map(function (t) {
+        return '<a role="tab" class="' + (tab === t[0] ? 'on' : '') + '" href="#/store' + (t[0] === 'all' ? '' : '?tab=' + t[0]) + '">' + t[1] + ' <b>' + t[2] + '</b></a>';
+      }).join('') + '</div></div></section>' +
+      '<section class="section"><div class="container">' + (list.length ? '<div class="st-grid">' + list.map(function (x) { return card(x[0], x[1]); }).join('') + '</div>' : UI.empty('Belum ada produk di kategori ini.')) +
+      '<div class="st-how"><div><span>1</span><b>Pilih produk</b><small>E-book atau kelas komunitas</small></div><div><span>2</span><b>Bayar QRIS / e-wallet</b><small>Unggah bukti pembayaran</small></div><div><span>3</span><b>Akses langsung</b><small>Unduh e-book atau gabung grup</small></div></div>' +
+      '</div></section>';
+    App.render(UI.publicLayout(html, 'store'));
+  };
+
+  /* ---------- Detail produk ---------- */
+  Pages.storeDetail = function (params) {
+    var type = params.type === 'club' ? 'club' : 'ebook', it = DB.find(COLL[type], params.id);
+    if (!it || (it.visible === false && !(me() && me().role === 'admin'))) return Pages.notFound();
+    var st = ownedState(type, it), p = asProduct(it), pr = UI.promoOf(p), u = me();
+    var pl = PLAT[it.platform] || PLAT.other;
+    var action;
+    if (st === 'paid') action = type === 'ebook'
+      ? '<div class="st-owned"><b>' + icon('check', 16) + ' E-book ini milik Anda</b><div class="row">' + readButtons(it, true) + '</div></div>'
+      : '<div class="st-owned"><b>' + icon('check', 16) + ' Anda sudah terdaftar</b>' + joinButton(it, true) + '</div>';
+    else if (st === 'pending') action = '<div class="st-wait-box">' + icon('clock', 18) + '<div><b>Menunggu verifikasi admin</b><small>Bukti pembayaran Anda sedang dicek. Anda akan mendapat notifikasi setelah disetujui.</small></div></div>';
+    else action = (st === 'rejected' ? '<div class="notice warn">Pembayaran sebelumnya ditolak. Silakan kirim ulang bukti yang benar.</div>' : '') +
+      '<button class="btn btn-primary btn-lg st-buy" data-buy="' + type + '|' + esc(it.id) + '">' + (isFree(it) ? icon('download', 17) + ' Ambil Gratis' : icon('wallet', 17) + ' Beli Sekarang') + '</button>' +
+      (type === 'club' && !isFree(it) ? '<small class="muted st-note">Setelah pembayaran ' + (it.payVerify === 'auto' ? 'dikirim' : 'disetujui') + ', Anda langsung diarahkan ke grup ' + pl.name + '.</small>' : '') +
+      (type === 'ebook' && !isFree(it) ? '<small class="muted st-note">File e-book bisa diunduh ' + (it.payVerify === 'auto' ? 'langsung setelah bukti dikirim' : 'setelah pembayaran disetujui') + '.</small>' : '');
+    var html = '<section class="section st-detail"><div class="container"><a class="vback" href="#/store' + (type === 'club' ? '?tab=club' : '?tab=ebook') + '">' + icon('chevronL', 14) + ' Kembali ke Toko</a>' +
+      '<div class="st-dgrid"><div class="st-dvis">' + visual(type, it, 'lg') + '</div>' +
+      '<div class="st-dinfo"><small class="st-kind">' + (type === 'ebook' ? icon('book', 13) + ' E-book' : platIcon(it.platform, 13) + ' Kelas Komunitas · Grup ' + pl.name) + (it.category ? ' · ' + esc(it.category) : '') + '</small>' +
+      '<h1>' + esc(it.title) + '</h1>' + (it.author ? '<p class="st-author">oleh <b>' + esc(it.author) + '</b></p>' : '') +
+      '<p class="st-sum">' + esc(it.summary || '') + '</p>' +
+      '<div class="st-specs">' + (type === 'ebook' ? (it.format ? '<span>' + icon('file', 14) + ' ' + esc(it.format) + '</span>' : '') + (it.pages ? '<span>' + icon('book', 14) + ' ' + it.pages + ' halaman</span>' : '') + '<span>' + icon('download', 14) + ' Akses selamanya</span>'
+        : (it.schedule ? '<span>' + icon('cal', 14) + ' ' + esc(it.schedule) + '</span>' : '') + (it.quota ? '<span>' + icon('users', 14) + ' Kuota ' + it.quota + ' orang</span>' : '') + '<span>' + platIcon(it.platform, 14) + ' ' + pl.name + '</span>') + '</div>' +
+      '<div class="st-pricecard">' + (pr ? '<div class="pt-row"><s>' + esc(UI.rupiah(pr.old)) + '</s><span class="pt-pct">Hemat ' + pr.pct + '%</span>' + (pr.label ? '<span class="pt-label">' + esc(pr.label) + '</span>' : '') + '</div>' : '') +
+      '<b class="st-big">' + (isFree(it) ? 'Gratis' : esc(UI.rupiah(price(it)))) + '</b>' + (pr && pr.until ? '<small class="pt-save">Promo berakhir ' + UI.fmtDate(pr.until) + '</small>' : '') + action + '</div>' +
+      ((it.benefits || []).length ? '<div class="st-ben"><h3>Yang Anda dapatkan</h3><ul>' + it.benefits.map(function (b) { return '<li>' + icon('check', 14) + esc(b) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (it.description ? '<div class="st-desc"><h3>Deskripsi</h3>' + UI.md(it.description) + '</div>' : '') +
+      (type === 'ebook' && it.previewUrl ? '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + UI.safeUrl(it.previewUrl) + '">' + icon('eye', 15) + ' Lihat contoh halaman</a>' : '') +
+      '</div></div></div></section>';
+    App.render(UI.publicLayout(html, 'store'));
+    if (!u || u.role !== 'learner') return;
+    var pend = null; try { pend = sessionStorage.getItem('ia_pending_buy'); } catch (e) { }
+    if (pend === type + '|' + it.id && !st) { try { sessionStorage.removeItem('ia_pending_buy'); } catch (e) { } setTimeout(function () { Pages.buy(type, it.id); }, 400); }
+  };
+
+  /* ---------- Tombol akses ---------- */
+  function readButtons(it, big) {
+    var c = big ? ' btn-lg' : ' btn-sm';
+    if (it.fileId) return '<button class="btn btn-primary' + c + '" data-ebread="' + esc(it.id) + '">' + icon('eye', 15) + ' Baca</button><button class="btn btn-ghost' + c + '" data-ebdl="' + esc(it.id) + '">' + icon('download', 15) + ' Unduh</button>';
+    if (it.url) return '<a class="btn btn-primary' + c + '" target="_blank" rel="noopener" href="' + UI.safeUrl(it.url) + '">' + icon('download', 15) + ' Buka / Unduh E-book</a>';
+    return '<span class="muted">File sedang disiapkan admin.</span>';
+  }
+  function joinButton(it, big) {
+    var pl = PLAT[it.platform] || PLAT.other;
+    if (!it.link) return '<span class="muted">Link grup sedang disiapkan admin.</span>';
+    return '<a class="btn btn-join' + (big ? ' btn-lg' : ' btn-sm') + '" style="--pc:' + pl.color + '" target="_blank" rel="noopener" href="' + UI.safeUrl(it.link) + '">' + platIcon(it.platform, 17) + ' Gabung Grup ' + pl.name + '</a>' +
+      (it.joinNote && big ? '<small class="muted st-note">' + esc(it.joinNote) + '</small>' : '');
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest && e.target.closest('[data-ebread],[data-ebdl],[data-buy]'); if (!r) return;
+    if (r.dataset.buy) { e.preventDefault(); var x = r.dataset.buy.split('|'); Pages.buy(x[0], x[1]); return; }
+    var it = DB.find('ebooks', r.dataset.ebread || r.dataset.ebdl); if (!it || !it.fileId) return;
+    UI.openStoredFile(it.fileId, it.fileName || (it.title + '.pdf'), !!r.dataset.ebdl);
+  });
+
+  /* ---------- Beli ---------- */
+  var WALLETS = [['payDana', 'DANA'], ['payOvo', 'OVO'], ['payGopay', 'GoPay'], ['payShopeepay', 'ShopeePay'], ['payLinkaja', 'LinkAja']];
+  function methods(it) {
+    var s = DB.settings(), m = [];
+    if (it.payQris || s.payQris) m.push(['QRIS', 'QRIS']);
+    WALLETS.forEach(function (w) { if (s[w[0]]) m.push([w[1], w[1]]); });
+    if (s.payBankAccount) m.push(['Transfer Bank', 'Transfer Bank' + (s.payBankName ? ' ' + s.payBankName : '')]);
+    if (!m.length) m.push(['Lainnya', 'Lainnya']);
+    return m;
+  }
+  Pages.buy = function (type, id) {
+    var it = DB.find(COLL[type], id), u = me();
+    if (!it) return;
+    if (!u) {
+      try { sessionStorage.setItem('ia_pending_buy', type + '|' + id); sessionStorage.setItem('ia_after_login', '#/store/' + type + '/' + id); } catch (e) { }
+      UI.toast('Masuk atau buat akun gratis dulu untuk melanjutkan pembelian.', 'info'); location.hash = '#/register'; return;
+    }
+    if (u.role !== 'learner') return UI.toast('Pembelian hanya untuk akun peserta.', 'error');
+    if (DB.owns(u.id, type, id)) return UI.toast('Anda sudah memiliki produk ini.');
+    if (isFree(it)) {
+      var o = DB.insert('orders', { userId: u.id, itemType: type, itemId: id, itemTitle: it.title, amount: 0, method: 'Gratis', status: 'paid', mode: 'free', createdAt: new Date().toISOString() });
+      DB.notify(u.id, (type === 'ebook' ? 'E-book gratis ditambahkan: ' : 'Anda terdaftar di ') + it.title, '#/purchases');
+      return success(type, it, o, true);
+    }
+    var p = asProduct(it);
+    UI.formModal({
+      title: 'Checkout – ' + TYPE_LABEL[type], size: 'lg', submitLabel: 'Kirim Bukti Pembayaran',
+      fields: [
+        { name: 'sum', type: 'html', html: '<div class="co-sum"><div class="co-vis">' + visual(type, it, 'sm') + '</div><div><small>' + TYPE_LABEL[type] + '</small><b>' + esc(it.title) + '</b>' + UI.priceHTML(p, 'co-price') + '</div></div>' },
+        { name: 'info', type: 'html', html: Pages.payInfo(p) },
+        { name: 'steps', type: 'html', html: '<ol class="co-steps"><li>Bayar sesuai nominal lewat QRIS / e-wallet / transfer di atas.</li><li>Screenshot bukti pembayaran.</li><li>Unggah di bawah, lalu klik <b>Kirim Bukti Pembayaran</b>.</li></ol>' },
+        { name: 'method', label: 'Metode yang Anda gunakan', type: 'select', options: methods(it), required: true },
+        { name: 'senderName', label: 'Nama pengirim / pemilik akun', value: u.name, required: true },
+        { name: 'proof', label: 'Bukti pembayaran (gambar atau PDF, maks. 5 MB)', type: 'file', accept: 'image/png,image/jpeg,image/webp,application/pdf', required: true, full: true },
+        { name: 'note', label: 'Catatan (opsional)', type: 'textarea', rows: 2, placeholder: 'contoh: transfer pukul 10.15 WIB' }
+      ],
+      onOpen: function (w) {
+        UI.$$('[data-copy]', w).forEach(function (b) { b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () { UI.toast('Disalin: ' + b.dataset.copy); }).catch(function () { UI.toast('Salin manual: ' + b.dataset.copy, 'info'); }); }; });
+      },
+      onSubmit: function (v) {
+        if (!v.proof) { UI.toast('Unggah bukti pembayaran terlebih dahulu.', 'error'); return false; }
+        if (!/^(image\/(png|jpeg|webp)|application\/pdf)$/.test(v.proof.type)) { UI.toast('Bukti harus berupa gambar (PNG/JPG/WEBP) atau PDF.', 'error'); return false; }
+        return UI.storeFile(v.proof, { maxMB: 5 }).then(function (f) {
+          var auto = it.payVerify === 'auto';
+          var o = DB.insert('orders', { userId: u.id, itemType: type, itemId: id, itemTitle: it.title, amount: price(it), method: v.method, senderName: v.senderName, note: v.note || '',
+            proofFileId: f.id, proofName: f.name, status: auto ? 'paid' : 'pending', mode: auto ? 'auto' : 'manual', createdAt: new Date().toISOString() });
+          DB.notify(u.id, auto ? 'Pembayaran diterima: ' + it.title + (type === 'club' ? ' — gabung grup sekarang.' : ' — e-book siap diunduh.') : 'Bukti pembayaran ' + it.title + ' terkirim. Menunggu verifikasi admin.', '#/purchases');
+          DB.where('users', function (x) { return x.role === 'admin' || x.role === 'coach'; }).forEach(function (x) { DB.notify(x.id, (auto ? 'Pembelian (otomatis): ' : 'Pesanan perlu verifikasi: ') + it.title + ' oleh ' + u.name, '#/orders'); });
+          DB.log('Membeli ' + TYPE_LABEL[type].toLowerCase() + ' "' + it.title + '"', 'payment');
+          if (auto && DB.online) return DB.reload ? DB.reload().then(function () { success(type, DB.find(COLL[type], id) || it, o, true); }) : success(type, it, o, true);
+          success(type, it, o, auto);
+        });
+      }
+    });
+  };
+  /* Layar sukses: unduh e-book / diarahkan ke grup */
+  function success(type, it, o, paid) {
+    App.refresh();
+    var pl = PLAT[it.platform] || PLAT.other;
+    setTimeout(function () {
+      if (!paid) {
+        UI.modal({ title: 'Bukti pembayaran terkirim', body: '<div class="co-done wait"><div class="co-ic">' + icon('clock', 30) + '</div><h3>Menunggu verifikasi admin</h3><p>Kami akan mengabari Anda lewat notifikasi setelah pembayaran <b>' + esc(it.title) + '</b> disetujui. ' + (type === 'club' ? 'Link grup ' + pl.name + ' akan langsung terbuka di halaman Pembelian Saya.' : 'E-book akan langsung bisa diunduh.') + '</p></div>',
+          footer: '<button class="btn btn-ghost" data-close>Tutup</button><a class="btn btn-primary" href="#/purchases" data-close>Lihat Pembelian Saya</a>' });
+        return;
+      }
+      var fresh = DB.find(COLL[type], it.id) || it;
+      var body = '<div class="co-done"><div class="co-ic ok">' + icon('check', 32) + '</div><h3>' + (type === 'ebook' ? 'E-book siap dibaca!' : 'Pembayaran berhasil!') + '</h3><p><b>' + esc(fresh.title) + '</b> sekarang milik Anda.</p>' +
+        (type === 'club' && fresh.link ? '<p class="co-redir" id="coredir">Mengarahkan ke grup ' + pl.name + ' dalam <b id="cocount">5</b> detik…</p><div class="co-acts">' + joinButton(fresh, true) + '<button type="button" class="btn btn-ghost btn-sm" id="cocancel">Batalkan pengalihan</button></div>'
+          : type === 'club' ? '<p class="muted">Link grup akan muncul di Pembelian Saya.</p>' : '<div class="co-acts">' + readButtons(fresh, true) + '</div>') + '</div>';
+      UI.modal({ title: 'Terima kasih!', body: body, footer: '<a class="btn btn-ghost" href="#/purchases" data-close>Pembelian Saya</a>',
+        onOpen: function (w) {
+          if (!(type === 'club' && fresh.link)) return;
+          var n = 5, cnt = w.querySelector('#cocount'), t = setInterval(function () {
+            if (!document.body.contains(w)) return clearInterval(t);
+            n--; if (cnt) cnt.textContent = n;
+            if (n <= 0) { clearInterval(t); window.location.href = fresh.link; }
+          }, 1000);
+          w.querySelector('#cocancel').onclick = function () { clearInterval(t); w.querySelector('#coredir').textContent = 'Pengalihan dibatalkan. Klik tombol di bawah kapan saja.'; this.remove(); };
+        } });
+    }, 120);
+  }
+
+  /* ---------- Pembelian Saya (peserta) ---------- */
+  Pages.purchases = function () {
+    var u = me(), list = DB.where('orders', function (o) { return o.userId === u.id; }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    var row = function (o) {
+      var type = o.itemType, it = DB.find(COLL[type], o.itemId) || { id: o.itemId, title: o.itemTitle || '(produk dihapus)' };
+      var stb = o.status === 'paid' ? UI.badge('Lunas', 'green') : o.status === 'pending' ? UI.badge('Menunggu verifikasi', 'amber') : UI.badge('Ditolak', 'red');
+      var act = o.status === 'paid' ? (type === 'ebook' ? readButtons(it) : joinButton(it))
+        : o.status === 'rejected' ? '<button class="btn btn-soft btn-sm" data-buy="' + type + '|' + esc(it.id) + '">Kirim ulang bukti</button>' : '<small class="muted">Kami kabari setelah disetujui</small>';
+      return '<div class="card pur-row' + (o.status === 'paid' && type === 'club' ? ' club-ok' : '') + '"><div class="pur-vis">' + visual(type, it, 'sm') + '</div><div class="pur-b"><small class="st-kind">' + (type === 'ebook' ? icon('book', 12) + ' E-book' : platIcon(it.platform, 12) + ' Kelas Komunitas') + '</small>' +
+        '<b>' + esc(it.title) + '</b><div class="row" style="gap:.4rem">' + stb + '<small class="muted">' + UI.fmtDate(o.createdAt, true) + (o.amount ? ' · ' + esc(UI.rupiah(o.amount)) : ' · Gratis') + '</small></div>' +
+        (o.status === 'rejected' && o.rejectReason ? '<small class="err">Alasan: ' + esc(o.rejectReason) + '</small>' : '') + '</div><div class="pur-act">' + act + '</div></div>';
+    };
+    var html = list.length ? '<div class="pur-list">' + list.map(row).join('') + '</div>'
+      : '<div class="card">' + UI.empty('Belum ada pembelian. Jelajahi e-book dan kelas komunitas kami.', '<a class="btn btn-primary" href="#/store">Buka Toko</a>') + '</div>';
+    App.render(UI.appLayout(html, { title: 'Pembelian Saya', subtitle: 'E-book & kelas komunitas', actions: '<a class="btn btn-ghost" href="#/store">' + icon('book', 15) + ' Buka Toko</a>' }));
+  };
+
+  /* ---------- Admin: kelola Toko Digital ---------- */
+  Pages.adminStore = function (params, q) {
+    var tab = q.tab === 'club' ? 'club' : 'ebook', items = DB.storeItems(tab, true);
+    var sold = function (id) { return DB.where('orders', function (o) { return o.itemType === tab && o.itemId === id && o.status === 'paid'; }).length; };
+    var html = '<div class="tabs">' + [['ebook', 'E-book'], ['club', 'Kelas Komunitas']].map(function (t) { return '<a class="tab ' + (tab === t[0] ? 'on' : '') + '" href="#/admin/store?tab=' + t[0] + '">' + t[1] + ' (' + DB.storeItems(t[0], true).length + ')</a>'; }).join('') + '<a class="tab" href="#/orders">Pesanan</a></div>' +
+      (items.length ? '<div class="st-admin">' + items.map(function (it, i) {
+        return '<div class="card st-arow' + (it.visible === false ? ' off' : '') + '"><div class="st-avis">' + visual(tab, it, 'sm') + '</div><div class="st-ab"><div class="row" style="gap:.35rem">' +
+          (it.visible === false ? UI.badge('Disembunyikan', 'amber') : UI.badge('Tayang', 'green')) + (it.featured ? UI.badge('Tampil di beranda', 'purple') : '') + UI.badge(it.payVerify === 'auto' ? 'Verifikasi otomatis' : 'Verifikasi manual', 'gray') +
+          (tab === 'club' ? UI.badge((PLAT[it.platform] || PLAT.other).name, 'gray') : '') + '</div>' +
+          '<b>' + esc(it.title) + '</b><small class="muted">' + (isFree(it) ? 'Gratis' : esc(UI.rupiah(price(it)))) + ' · ' + sold(it.id) + ' terjual' + (tab === 'ebook' ? (it.fileId ? ' · file terunggah' : it.url ? ' · link file' : ' · <b style="color:#B45309">file belum diisi</b>') : (it.link ? ' · link grup terisi' : ' · <b style="color:#B45309">link grup belum diisi</b>')) + '</small>' +
+          '<div class="row mt" style="gap:.3rem"><button class="btn btn-soft btn-xs" data-sedit="' + esc(it.id) + '">' + icon('edit', 13) + ' Ubah</button><button class="btn btn-ghost btn-xs" data-shide="' + esc(it.id) + '">' + (it.visible === false ? 'Tampilkan' : 'Sembunyikan') + '</button>' +
+          '<button class="btn btn-ghost btn-xs" data-smove="' + esc(it.id) + '|-1"' + (i ? '' : ' disabled') + '>↑</button><button class="btn btn-ghost btn-xs" data-smove="' + esc(it.id) + '|1"' + (i < items.length - 1 ? '' : ' disabled') + '>↓</button>' +
+          '<a class="btn btn-ghost btn-xs" href="#/store/' + tab + '/' + esc(it.id) + '" target="_blank">' + icon('eye', 13) + '</a><button class="btn btn-ghost btn-xs" data-sdel="' + esc(it.id) + '">' + icon('trash', 13) + '</button></div></div></div>';
+      }).join('') + '</div>' : '<div class="card">' + UI.empty('Belum ada ' + TYPE_LABEL[tab].toLowerCase() + '.') + '</div>');
+    App.render(UI.appLayout(html, { title: 'Toko Digital', subtitle: 'E-book & kelas komunitas berbayar', actions: '<a class="btn btn-ghost" href="#/store" target="_blank">' + icon('eye', 16) + ' Lihat Toko</a><button class="btn btn-primary" id="snew">' + icon('plus', 16) + ' Tambah ' + TYPE_LABEL[tab] + '</button>' }));
+    UI.$('#snew').onclick = function () { itemForm(tab, null); };
+    UI.$$('[data-sedit]').forEach(function (b) { b.onclick = function () { itemForm(tab, DB.find(COLL[tab], b.dataset.sedit)); }; });
+    UI.$$('[data-shide]').forEach(function (b) { b.onclick = function () { var it = DB.find(COLL[tab], b.dataset.shide); DB.update(COLL[tab], it.id, { visible: it.visible === false }); App.refresh(); }; });
+    UI.$$('[data-smove]').forEach(function (b) {
+      b.onclick = function () {
+        var x = b.dataset.smove.split('|'), j = items.findIndex(function (z) { return z.id === x[0]; }), k = j + (+x[1]);
+        if (k < 0 || k >= items.length) return; var t = items[j]; items[j] = items[k]; items[k] = t;
+        items.forEach(function (z, n) { DB.update(COLL[tab], z.id, { order: n + 1 }); }); App.refresh();
+      };
+    });
+    UI.$$('[data-sdel]').forEach(function (b) { b.onclick = function () { UI.confirm('Hapus produk ini? Pembeli lama kehilangan akses.', function () { DB.remove(COLL[tab], b.dataset.sdel); UI.toast('Produk dihapus.'); App.refresh(); }, 'Hapus'); }; });
+  };
+  function itemForm(type, it) {
+    var eb = type === 'ebook', pend = { cover: it ? it.cover : null, qris: it ? it.payQris : null };
+    var F = [
+      { name: 'prev', type: 'html', html: '<div class="st-live"><small class="muted">Pratinjau kartu</small><div id="stprev"></div></div>' },
+      { name: 'title', label: 'Judul', value: it ? it.title : '', required: true, full: true },
+      eb ? { name: 'author', label: 'Penulis', value: it ? it.author || '' : '' } : { name: 'platform', label: 'Platform grup', type: 'select', value: it ? it.platform : 'wa', options: [['wa', 'WhatsApp'], ['telegram', 'Telegram'], ['discord', 'Discord'], ['other', 'Lainnya']] },
+      { name: 'category', label: 'Kategori', value: it ? it.category || '' : '', placeholder: 'contoh: Copywriting' },
+      { name: 'summary', label: 'Ringkasan singkat (tampil di kartu)', type: 'textarea', rows: 2, value: it ? it.summary || '' : '', full: true },
+      { name: 'description', label: 'Deskripsi lengkap', type: 'textarea', rows: 4, value: it ? it.description || '' : '', full: true },
+      { name: 'benefits', label: 'Yang didapat (1 per baris)', type: 'textarea', rows: 3, value: it ? (it.benefits || []).join('\n') : '', full: true },
+      eb ? { name: 'pages', label: 'Jumlah halaman', type: 'number', value: it ? it.pages || '' : '' } : { name: 'schedule', label: 'Jadwal / durasi', value: it ? it.schedule || '' : '', placeholder: 'contoh: Mulai 15 Des · 4 minggu' },
+      eb ? { name: 'format', label: 'Format', value: it ? it.format || 'PDF' : 'PDF' } : { name: 'quota', label: 'Kuota (opsional)', type: 'number', value: it ? it.quota || '' : '' },
+      { name: 'h1', type: 'html', html: '<div class="ad-sec-h">' + icon('wallet', 15) + ' <b>Harga & pembayaran</b></div>' },
+      { name: 'isFree', label: 'Gratis', type: 'checkbox', value: it ? isFree(it) : false },
+      { name: 'price', label: 'Harga (Rp)', value: it && price(it) ? String(price(it)) : '', placeholder: 'contoh: 49000', show: function (v) { return !v.isFree; } },
+      { name: 'priceOld', label: 'Harga normal / coret (opsional)', value: it && it.priceOld ? String(it.priceOld) : '', placeholder: 'contoh: 99000', show: function (v) { return !v.isFree; } },
+      { name: 'promoLabel', label: 'Nama promo (opsional)', value: it ? it.promoLabel || '' : '', show: function (v) { return !v.isFree; } },
+      { name: 'promoUntil', label: 'Promo berakhir (opsional)', type: 'date', value: it ? it.promoUntil || '' : '', show: function (v) { return !v.isFree; } },
+      { name: 'payVerify', label: 'Setelah bukti bayar dikirim', type: 'select', value: it ? it.payVerify || 'manual' : 'manual', full: true, options: [['manual', 'Tunggu konfirmasi admin/coach (lebih aman)'], ['auto', 'Akses langsung terbuka otomatis']], show: function (v) { return !v.isFree; } },
+      { name: 'qris', label: 'QRIS khusus produk ini (opsional)', type: 'file', accept: 'image/*', help: 'Kosongkan untuk memakai QRIS umum di Pengaturan › Pembayaran.', show: function (v) { return !v.isFree; } },
+      { name: 'h2', type: 'html', html: '<div class="ad-sec-h">' + icon('lock', 15) + ' <b>' + (eb ? 'File e-book' : 'Link grup') + '</b> <small class="muted">— hanya terlihat oleh pembeli yang sudah lunas</small></div>' },
+      eb ? { name: 'src', label: 'Sumber file', type: 'select', value: it && it.fileId ? 'upload' : 'link', options: [['upload', 'Unggah PDF (maks. 50 MB)'], ['link', 'Link Google Drive / lainnya']] }
+        : { name: 'link', label: 'Link undangan grup', type: 'url', value: it ? it.link || '' : '', placeholder: 'https://chat.whatsapp.com/… · https://t.me/… · https://discord.gg/…', full: true },
+      eb ? { name: 'file', label: 'File PDF', type: 'file', accept: 'application/pdf,.pdf,.epub', current: it && it.fileId ? it.fileName || 'file tersimpan' : '', show: function (v) { return v.src === 'upload'; } }
+        : { name: 'joinNote', label: 'Pesan setelah bergabung (opsional)', value: it ? it.joinNote || '' : '', full: true },
+      eb ? { name: 'url', label: 'Link file e-book', type: 'url', value: it ? it.url || '' : '', placeholder: 'https://drive.google.com/…', show: function (v) { return v.src === 'link'; } } : null,
+      eb ? { name: 'previewUrl', label: 'Link contoh halaman (publik, opsional)', type: 'url', value: it ? it.previewUrl || '' : '', full: true } : null,
+      { name: 'h3', type: 'html', html: '<div class="ad-sec-h">' + icon('edit', 15) + ' <b>Tampilan</b></div>' },
+      { name: 'cover', label: eb ? 'Sampul e-book (potret, mis. 800×1100)' : 'Gambar banner (16:9)', type: 'file', accept: 'image/*', help: 'Kosongkan untuk sampul otomatis dari judul & warna.' },
+      { name: 'removeCover', label: 'Hapus gambar saat ini', type: 'checkbox', value: false },
+      { name: 'color', label: 'Warna', type: 'color', value: it ? it.color || '#7C3AED' : (eb ? '#7C3AED' : '#16A34A') },
+      { name: 'featured', label: 'Tampilkan di beranda', type: 'checkbox', value: it ? !!it.featured : true },
+      { name: 'visible', label: 'Tayang di toko', type: 'checkbox', value: it ? it.visible !== false : true }
+    ].filter(Boolean);
+    UI.formModal({
+      title: (it ? 'Ubah ' : 'Tambah ') + TYPE_LABEL[type], size: 'lg', fields: F,
+      onOpen: function (w, form) {
+        var g = function (n) { var el = form.elements[n]; return el ? (el.type === 'checkbox' ? el.checked : el.value) : ''; };
+        var draw = function () {
+          var free = g('isFree');
+          var x = { id: 'prev', title: g('title') || 'Judul produk', author: g('author'), category: g('category'), summary: g('summary'), platform: g('platform') || 'wa', schedule: g('schedule'), pages: g('pages'), color: g('color'),
+            cover: g('removeCover') ? null : pend.cover, isFree: free, priceAmount: free ? 0 : Number(String(g('price')).replace(/[^\d]/g, '')) || 0, priceOld: Number(String(g('priceOld')).replace(/[^\d]/g, '')) || 0, promoLabel: g('promoLabel'), promoUntil: g('promoUntil') };
+          w.querySelector('#stprev').innerHTML = card(type, x).replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>');
+          var rc = form.querySelector('[data-field="removeCover"]'); if (rc) rc.hidden = !(it && it.cover);
+        };
+        form.addEventListener('input', draw);
+        form.addEventListener('change', function (e) {
+          if (e.target.name === 'cover' && e.target.files[0]) UI.readImage(e.target.files[0], 1200, 'image/jpeg').then(function (img) { pend.cover = img; draw(); });
+          else draw();
+        });
+        draw();
+      },
+      onSubmit: function (v) {
+        var free = !!v.isFree, pr = Number(String(v.price || '').replace(/[^\d]/g, '')) || 0, old = Number(String(v.priceOld || '').replace(/[^\d]/g, '')) || 0;
+        if (!free && !pr) { UI.toast('Isi harga atau centang Gratis.', 'error'); return false; }
+        if (old && old <= pr) { UI.toast('Harga coret harus lebih besar dari harga.', 'error'); return false; }
+        if (!eb && v.link && !/^https:\/\//i.test(v.link)) { UI.toast('Link grup harus diawali https://', 'error'); return false; }
+        if (eb && v.src === 'link' && v.url && !/^https:\/\//i.test(v.url)) { UI.toast('Link file harus diawali https://', 'error'); return false; }
+        if (eb && v.file && !/\.(pdf|epub)$/i.test(v.file.name)) { UI.toast('File e-book harus PDF atau EPUB.', 'error'); return false; }
+        UI.toast(v.file ? 'Mengunggah file… mohon tunggu.' : 'Menyimpan…', 'info');
+        return Promise.all([
+          eb && v.src === 'upload' && v.file ? UI.storeFile(v.file, { maxMB: 50 }) : Promise.resolve(null),
+          UI.readImage(v.cover, 1200, 'image/jpeg'), !free && v.qris ? UI.readImage(v.qris, 1000, 'image/png') : Promise.resolve(null)
+        ]).then(function (r) {
+          var patch = { title: v.title.trim(), category: (v.category || '').trim(), summary: (v.summary || '').trim(), description: (v.description || '').trim(),
+            benefits: String(v.benefits || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 8),
+            isFree: free, priceAmount: free ? 0 : pr, price: free ? 'Gratis' : UI.rupiah(pr), priceOld: free ? 0 : old, promoLabel: free ? '' : (v.promoLabel || '').trim(), promoUntil: free ? '' : v.promoUntil || '',
+            payVerify: v.payVerify || 'manual', color: v.color, featured: !!v.featured, visible: !!v.visible };
+          if (eb) {
+            Object.assign(patch, { author: (v.author || '').trim(), pages: Number(v.pages) || 0, format: (v.format || 'PDF').trim(), previewUrl: (v.previewUrl || '').trim() });
+            if (v.src === 'upload') { patch.url = ''; if (r[0]) { patch.fileId = r[0].id; patch.fileName = r[0].name; } }
+            else { patch.url = (v.url || '').trim(); patch.fileId = null; patch.fileName = ''; }
+          } else Object.assign(patch, { platform: v.platform, schedule: (v.schedule || '').trim(), quota: Number(v.quota) || 0, link: (v.link || '').trim(), joinNote: (v.joinNote || '').trim() });
+          if (r[1]) patch.cover = r[1]; else if (v.removeCover) patch.cover = null;
+          if (r[2]) patch.payQris = r[2];
+          if (it) DB.update(COLL[type], it.id, patch);
+          else { patch.order = DB.storeItems(type, true).length + 1; patch.createdAt = new Date().toISOString(); if (!('cover' in patch)) patch.cover = pend.cover || null; DB.insert(COLL[type], patch); }
+          DB.log((it ? 'Mengubah ' : 'Menambah ') + TYPE_LABEL[type].toLowerCase() + ' "' + patch.title + '"', 'content');
+          UI.toast(TYPE_LABEL[type] + ' disimpan.'); App.refresh();
+        }).catch(function (err) { UI.toast(err.message || 'Gagal menyimpan.', 'error'); return false; });
+      }
+    });
+  }
+
+  /* ---------- Admin & Coach: verifikasi pesanan toko ---------- */
+  Pages.orders = function (params, q) {
+    var f = q.f || 'pending';
+    var all = DB.all('orders').slice().sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    var list = all.filter(function (o) { return f === 'all' || o.status === f; });
+    var cnt = function (s) { return all.filter(function (o) { return o.status === s; }).length; };
+    var income = all.filter(function (o) { return o.status === 'paid'; }).reduce(function (n, o) { return n + (o.amount || 0); }, 0);
+    var html = '<div class="stats">' + UI.stat('Menunggu verifikasi', cnt('pending'), 'clock') + UI.stat('Lunas', cnt('paid'), 'check') + UI.stat('Total pendapatan toko', UI.rupiah(income) || 'Rp0', 'wallet') + UI.stat('Ditolak', cnt('rejected'), 'x') + '</div>' +
+      '<div class="tabs">' + [['pending', 'Menunggu'], ['paid', 'Lunas'], ['rejected', 'Ditolak'], ['all', 'Semua']].map(function (t) { return '<a class="tab ' + (f === t[0] ? 'on' : '') + '" href="#/orders?f=' + t[0] + '">' + t[1] + (t[0] === 'pending' && cnt('pending') ? ' <b class="sb-badge" style="position:static">' + cnt('pending') + '</b>' : '') + '</a>'; }).join('') + '</div>' +
+      (list.length ? '<div class="card"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Pembeli</th><th>Produk</th><th>Nominal</th><th>Metode</th><th>Bukti</th><th>Status</th><th></th></tr></thead><tbody>' + list.map(function (o) {
+        var u = DB.find('users', o.userId) || {}, it = DB.find(COLL[o.itemType], o.itemId) || {};
+        return '<tr><td>' + UI.fmtDate(o.createdAt, true) + '</td><td><b>' + esc(u.name || '-') + '</b><br><small class="muted">' + esc(u.phone || u.email || '') + '</small></td>' +
+          '<td>' + UI.badge(TYPE_LABEL[o.itemType] || '', 'gray') + '<br>' + esc(it.title || o.itemTitle || '-') + '</td><td>' + (o.amount ? esc(UI.rupiah(o.amount)) : 'Gratis') + '</td><td>' + esc(o.method || '-') + (o.senderName ? '<br><small class="muted">a.n. ' + esc(o.senderName) + '</small>' : '') + '</td>' +
+          '<td>' + (o.proofFileId ? '<button class="btn btn-ghost btn-xs" data-oproof="' + esc(o.id) + '">' + icon('eye', 13) + ' Lihat</button>' : '-') + '</td>' +
+          '<td>' + (o.status === 'paid' ? UI.badge(o.mode === 'auto' ? 'Lunas (otomatis)' : o.mode === 'free' ? 'Gratis' : 'Lunas', 'green') : o.status === 'pending' ? UI.badge('Menunggu', 'amber') : UI.badge('Ditolak', 'red')) + '</td>' +
+          '<td class="row" style="gap:.3rem;flex-wrap:nowrap">' + (o.status !== 'paid' ? '<button class="btn btn-primary btn-xs" data-ook="' + esc(o.id) + '">' + icon('check', 13) + ' Setujui</button>' : '') + (o.status !== 'rejected' && o.mode !== 'free' ? '<button class="btn btn-ghost btn-xs" data-ono="' + esc(o.id) + '">Tolak</button>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>' : '<div class="card">' + UI.empty(f === 'pending' ? 'Tidak ada pesanan yang menunggu verifikasi.' : 'Belum ada pesanan.') + '</div>');
+    App.render(UI.appLayout(html, { title: 'Pesanan Toko', subtitle: 'Verifikasi pembelian e-book & kelas komunitas', actions: me().role === 'admin' ? '<a class="btn btn-ghost" href="#/admin/store">' + icon('book', 15) + ' Kelola Toko</a>' : '' }));
+    var notifyBuyer = function (o, ok, reason) {
+      var it = DB.find(COLL[o.itemType], o.itemId) || {}, t = ok ? 'Pembayaran disetujui: ' + (it.title || o.itemTitle) : 'Pembayaran ditolak: ' + (it.title || o.itemTitle);
+      var b = ok ? (o.itemType === 'club' ? 'Gabung grup sekarang dari Pembelian Saya.' : 'E-book siap diunduh.') : (reason || 'Silakan kirim ulang bukti yang benar.');
+      if (DB.online) DB.rpc('lms_push_send', { p_user_ids: [o.userId], p_title: t, p_body: b, p_url: '#/purchases', p_send_at: null }).catch(function () { DB.notify(o.userId, t + ' — ' + b, '#/purchases'); });
+      else DB.notify(o.userId, t + ' — ' + b, '#/purchases');
+    };
+    UI.$$('[data-oproof]').forEach(function (b) {
+      b.onclick = function () {
+        var o = DB.find('orders', b.dataset.oproof), pdf = /\.pdf$/i.test(o.proofName || '');
+        if (pdf) return UI.openStoredFile(o.proofFileId, o.proofName);
+        UI.modal({ title: 'Bukti pembayaran', body: '<img id="oprimg" alt="Bukti" style="width:100%;border-radius:14px">' + (o.note ? '<p class="muted mt">Catatan: ' + esc(o.note) + '</p>' : ''),
+          onOpen: function (w) { var img = w.querySelector('#oprimg'); if (DB.Files.url) img.src = DB.Files.url(o.proofFileId); else DB.Files.get(o.proofFileId).then(function (bl) { if (bl) img.src = URL.createObjectURL(bl); }); } });
+      };
+    });
+    UI.$$('[data-ook]').forEach(function (b) { b.onclick = function () { var o = DB.find('orders', b.dataset.ook); DB.update('orders', o.id, { status: 'paid', verifiedBy: me().id, verifiedAt: new Date().toISOString(), rejectReason: '' }); notifyBuyer(o, true); DB.log('Menyetujui pesanan toko', 'payment'); UI.toast('Pesanan disetujui, pembeli diberi tahu.'); App.refresh(); }; });
+    UI.$$('[data-ono]').forEach(function (b) {
+      b.onclick = function () {
+        UI.formModal({ title: 'Tolak pembayaran', fields: [{ name: 'reason', label: 'Alasan (dikirim ke pembeli)', type: 'textarea', rows: 2, value: 'Nominal/bukti tidak sesuai.', full: true }], submitLabel: 'Tolak',
+          onSubmit: function (v) { var o = DB.find('orders', b.dataset.ono); DB.update('orders', o.id, { status: 'rejected', rejectReason: v.reason, verifiedBy: me().id, verifiedAt: new Date().toISOString() }); notifyBuyer(o, false, v.reason); UI.toast('Pesanan ditolak.'); App.refresh(); } });
+      };
+    });
+  };
+})();
+
+  </script>
   <script>/* certificate.js */
 /* =========================================================
    Sertifikat: desain profesional + editor khusus Admin
@@ -7486,6 +7977,11 @@ window.PUSH_FN_CODE = "// ======================================================
     ['/', function () { P.home(); }, null],
     ['/programs', P.programs, null],
     ['/promo', P.promo, null],
+    ['/store', function (p, q) { P.store(p, q); }, null],
+    ['/store/:type/:id', function (p, q) { P.storeDetail(p, q); }, null],
+    ['/purchases', function (p, q) { P.purchases(p, q); }, ['learner']],
+    ['/admin/store', function (p, q) { P.adminStore(p, q); }, ['admin']],
+    ['/orders', function (p, q) { P.orders(p, q); }, ['admin', 'coach']],
     ['/program/:id', P.program, null],
     ['/trainers', P.trainers, null],
     ['/articles', P.articles, null],
@@ -7565,7 +8061,6 @@ window.PUSH_FN_CODE = "// ======================================================
     } else fn();
   }
   function route() {
-    if (!App.ready) return; /* data belum termuat (mis. koneksi gagal) → jangan render halaman */
     if (DB.online && DB.needsInit) return P.setup();
     if (busy) return;
     var stale = DB.refreshIfStale();
@@ -7606,16 +8101,6 @@ window.PUSH_FN_CODE = "// ======================================================
   }
   window.addEventListener('scroll', function () { if (!navTick) { navTick = true; requestAnimationFrame(updateNav); } }, { passive: true });
 
-  /* ===== Hemat baterai & anti-lag: animasi di bagian yang tidak terlihat dijeda ===== */
-  var animIO = null;
-  function pauseOffscreen(root) {
-    if (!('IntersectionObserver' in window)) return;
-    if (animIO) animIO.disconnect();
-    animIO = new IntersectionObserver(function (list) {
-      list.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); });
-    }, { rootMargin: '120px 0px' });
-    UI.$$('section, .hero, .page-hero, footer, .footer', root || document).forEach(function (el) { animIO.observe(el); });
-  }
   /* ===== Efek scroll & interaksi ===== */
   var Motion = (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7692,13 +8177,14 @@ window.PUSH_FN_CODE = "// ======================================================
       UI.animate(root, fresh, { first: !App.booted, vt: !!App.inTransition });
       updateNav();
       Motion.attach(root);
-      pauseOffscreen(root);
       UI.sidebarFx(root);
       UI.tabbarFx(root);
       if (window.Push && Auth.user()) Push.resync();
       var cu = Auth.user();
       if (cu && cu.role === 'learner') {
         var pend = null; try { pend = sessionStorage.getItem('ia_pending_interest'); sessionStorage.removeItem('ia_pending_interest'); } catch (e) { }
+        var pbuy = null; try { pbuy = sessionStorage.getItem('ia_pending_buy'); } catch (e) { }
+        if (pbuy && /^#\/(dashboard|login|register)?$/.test(location.hash || '#/')) { var pb = pbuy.split('|'); setTimeout(function () { location.hash = '#/store/' + pb[0] + '/' + pb[1]; }, 300); }
         if (pend && DB.find('programs', pend) && !DB.interestOf(cu.id, pend)) setTimeout(function () { location.hash = '#/program/' + pend; setTimeout(function () { Pages.toggleInterest(pend); }, 600); }, 300);
         if (!DB.online) DB.where('interests', function (x) { return x.userId === cu.id && !x.notified; }).forEach(function (x) {
           var pp = DB.find('programs', x.programId);
@@ -7741,21 +8227,11 @@ window.PUSH_FN_CODE = "// ======================================================
 
   window.addEventListener('hashchange', route);
   function bootError(err) {
-    document.getElementById('app').innerHTML = '<div style="min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:2rem;font-family:system-ui"><div style="max-width:560px;text-align:center"><h2>Tidak dapat memuat data</h2><p style="color:#5F5B6E">' + UI.esc(err.message) + '</p><button onclick="location.reload()" style="padding:.7rem 1.2rem;border-radius:10px;border:0;background:#6D28D9;color:#fff;font-weight:700;cursor:pointer">Coba lagi</button><p style="color:#8A85A0;font-size:.85rem;margin-top:1rem">Halaman akan dimuat ulang otomatis saat koneksi kembali.</p></div></div>';
-    /* muat ulang otomatis begitu HP kembali online */
-    window.addEventListener('online', function () { location.reload(); }, { once: true });
-  }
-  /* sinyal HP sering putus-sambung → coba lagi beberapa kali sebelum menyerah */
-  function loadWithRetry(tries, wait) {
-    return DB.load().catch(function (err) {
-      if (tries <= 0) throw err;
-      return new Promise(function (res) { setTimeout(res, wait); }).then(function () { return loadWithRetry(tries - 1, wait * 2); });
-    });
+    document.getElementById('app').innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;padding:2rem;font-family:system-ui"><div style="max-width:560px;text-align:center"><h2>Tidak dapat memuat data</h2><p style="color:#5F5B6E">' + UI.esc(err.message) + '</p><button onclick="location.reload()" style="padding:.7rem 1.2rem;border-radius:10px;border:0;background:#6D28D9;color:#fff;font-weight:700;cursor:pointer">Coba lagi</button></div></div>';
   }
   document.addEventListener('DOMContentLoaded', function () {
     document.body.classList.add('first-load');
-    loadWithRetry(2, 1200).then(function () {
-      App.ready = true;
+    DB.load().then(function () {
       route(); App.booted = true;
       setTimeout(function () { document.body.classList.remove('first-load'); }, 1600);
     }).catch(bootError);
